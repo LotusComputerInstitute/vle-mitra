@@ -774,12 +774,15 @@
                     window.cloudRegisteredUsers = list;
                     localStorage.setItem('vle_mitra_registered_users_cache', JSON.stringify(list));
                     setCloudSyncState(true, "");
+                    if (typeof window.validateActiveSessionAgainstCloud === 'function') {
+                        window.validateActiveSessionAgainstCloud();
+                    }
                 }, (err) => {
                     console.error("Firestore realtime listener error:", err);
                     setCloudSyncState(false, err?.message || "Realtime Sync Error");
                 });
 
-                // Real-time sync for Super Admin Credentials across all devices
+                // Real-time sync for Super Admin Credentials across all devices + instant logout on password change
                 const adminDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'admin_settings', 'super_admin');
                 onSnapshot(adminDocRef, (snap) => {
                     if (snap.exists()) {
@@ -787,6 +790,9 @@
                         if (data && data.adminId && data.adminPass) {
                             window.cloudAdminCreds = { adminId: data.adminId, adminPass: data.adminPass };
                             localStorage.setItem('vle_mitra_admin_cred_v1', JSON.stringify(window.cloudAdminCreds));
+                            if (typeof window.validateActiveSessionAgainstCloud === 'function') {
+                                window.validateActiveSessionAgainstCloud();
+                            }
                         }
                     }
                 }, (err) => {
@@ -1138,7 +1144,12 @@
             }
             const creds = getAdminCreds();
             if (idInput === creds.adminId && passInput === creds.adminPass) {
-                const session = { role: 'admin', userId: creds.adminId, name: 'Super Admin' };
+                const session = {
+                    role: 'admin',
+                    userId: creds.adminId,
+                    name: 'Super Admin',
+                    authPass: creds.adminPass
+                };
                 sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
                 unlockPortalForSession(session);
                 openSection('admin');
@@ -1209,7 +1220,8 @@
                 userId: found.userId,
                 name: found.fullName,
                 centerName: found.centerName,
-                validUntil: found.validUntil
+                validUntil: found.validUntil,
+                authPass: found.password
             };
             sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
             unlockPortalForSession(session);
@@ -1235,6 +1247,67 @@
             }
             if (window.lucide) lucide.createIcons();
         }
+
+        function forceAutoLogout(reasonMsg) {
+            sessionStorage.removeItem(STORAGE_SESSION_KEY);
+            const admInpPass = document.getElementById('login-admin-pass');
+            const vleInpPass = document.getElementById('login-vle-pass');
+            if (admInpPass) admInpPass.value = '';
+            if (vleInpPass) vleInpPass.value = '';
+            document.getElementById('workspace-view')?.classList.add('hidden');
+            document.getElementById('home-view')?.classList.remove('hidden');
+            document.getElementById('auth-gate-screen')?.classList.remove('hidden');
+            showToast(reasonMsg || 'पासवर्ड किंवा खाते माहिती बदलल्यामुळे तुमचे सेशन सुरक्षितपणे लॉगआउट केले आहे.');
+        }
+
+        window.validateActiveSessionAgainstCloud = function() {
+            let session = null;
+            try {
+                session = JSON.parse(sessionStorage.getItem(STORAGE_SESSION_KEY) || 'null');
+            } catch (e) {
+                session = null;
+            }
+            if (!session || !session.userId) return true;
+
+            if (session.role === 'admin') {
+                const cloudAdmin = window.cloudAdminCreds;
+                if (cloudAdmin && cloudAdmin.adminId && cloudAdmin.adminPass) {
+                    if (
+                        session.userId !== cloudAdmin.adminId ||
+                        !session.authPass ||
+                        session.authPass !== cloudAdmin.adminPass
+                    ) {
+                        forceAutoLogout('🔒 Super Admin पासवर्ड बदलला आहे! जुने सेशन आपोआप लॉगआउट केले.');
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            if (session.role === 'user') {
+                const users = getAllRegisteredUsersList();
+                if (!users.length) return true;
+                const found = users.find(u => (u.userId || '').toUpperCase() === (session.userId || '').toUpperCase());
+                const todayStr = new Date().toISOString().slice(0, 10);
+                if (!found) {
+                    forceAutoLogout('🔒 तुमचे युजर खाते काढून टाकले आहे — ऑटो-लॉगआउट केले.');
+                    return false;
+                }
+                if (found.active === false) {
+                    forceAutoLogout('⛔ तुमचे खाते Block केले आहे — ऑटो-लॉगआउट केले.');
+                    return false;
+                }
+                if (found.validUntil && found.validUntil < todayStr) {
+                    forceAutoLogout('⚠️ तुमची Validity संपली आहे — ऑटो-लॉगआउट केले.');
+                    return false;
+                }
+                if (session.authPass && found.password && session.authPass !== found.password) {
+                    forceAutoLogout('🔒 तुमचा पासवर्ड बदलला आहे! कृपया नवीन पासवर्डने लॉगिन करा.');
+                    return false;
+                }
+            }
+            return true;
+        };
 
         function logoutCurrentSession() {
             sessionStorage.removeItem(STORAGE_SESSION_KEY);
@@ -1275,6 +1348,9 @@
         }
 
         function openSection(sectionId) {
+            if (typeof window.validateActiveSessionAgainstCloud === 'function' && !window.validateActiveSessionAgainstCloud()) {
+                return;
+            }
             document.getElementById('home-view').classList.add('hidden');
             document.getElementById('workspace-view').classList.remove('hidden');
             const titleEl = document.getElementById('ws-title');
