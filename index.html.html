@@ -156,113 +156,125 @@
         </div>
     </div>
 
-    <!-- Top Header -->
-    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-lg border-b border-slate-200/80 shadow-2xs no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <button type="button" onclick="toggleQuickNavDrawer()" title="सर्व विभाग मेनू" class="p-2.5 rounded-xl bg-slate-100/90 hover:bg-emerald-50 hover:text-emerald-700 text-slate-800 border border-slate-200/80 transition">
-                    <i data-lucide="menu" class="w-5 h-5"></i>
+    <!-- Top Header (Attractive SaaS Header with Aaple Sarkar / CSC / DigiPay / Tech Logo) -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-teal-950 to-indigo-950 text-white border-b border-white/15 shadow-lg no-print">
+        <div class="max-w-full mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" id="btn-toggle-sidebar" onclick="togglePersistentSidebar()" title="मेनू लपवा / दाखवा" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-amber-300 border border-white/20 transition flex items-center gap-1.5 font-extrabold text-xs shrink-0">
+                    <i data-lucide="panel-left" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline" id="sidebar-toggle-label">मेनू लपवा</span>
                 </button>
-                <div onclick="goHome()" class="cursor-pointer flex items-center gap-3">
-                    <div class="w-12 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-md shrink-0 border border-white/30">
-                        <svg class="w-11 h-10" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="8" width="90" height="58" rx="12" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
-                            <path d="M40 76 H70 M55 66 V76" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
-                            <circle cx="92" cy="16" r="4.5" fill="#FBBF24"/>
-                            <text x="55" y="47" text-anchor="middle" fill="#FFFFFF" font-size="27" font-weight="900" font-family="'Noto Serif Devanagari', serif">मित्र</text>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 id="hdr-center-name" class="text-sm sm:text-base font-black text-slate-900 tracking-tight">VLE MITRA डिजिटल सेवा केंद्र</h1>
-                            <span id="hdr-validity-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">PRO</span>
+
+                <div onclick="goHome()" class="cursor-pointer flex items-center gap-3 min-w-0">
+                    <div class="w-14 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-indigo-600 p-0.5 shadow-lg shrink-0">
+                        <div class="w-full h-full rounded-[14px] bg-slate-950/90 flex items-center justify-center relative overflow-hidden">
+                            <svg class="w-13 h-11" viewBox="0 0 130 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="8" y="6" width="114" height="66" rx="12" stroke="#34D399" stroke-width="3"/>
+                                <path d="M44 84 H86 M65 72 V84" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+                                <rect x="16" y="12" width="28" height="12" rx="4" fill="#F59E0B"/>
+                                <text x="30" y="21" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="900">CSC</text>
+                                <rect x="48" y="12" width="38" height="12" rx="4" fill="#10B981"/>
+                                <text x="67" y="21" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="900">DIGIPAY</text>
+                                <circle cx="106" cy="18" r="6" fill="#6366F1"/>
+                                <circle cx="106" cy="18" r="2.5" fill="#FDE047"/>
+                                <text x="65" y="55" text-anchor="middle" fill="#FFFFFF" font-size="31" font-weight="900" font-family="'Noto Serif Devanagari', serif">मित्र</text>
+                            </svg>
                         </div>
-                        <p id="hdr-center-sub" class="text-[11px] sm:text-xs text-slate-500 font-medium truncate max-w-[220px] sm:max-w-md">
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 id="hdr-center-name" class="text-sm sm:text-base font-black text-white tracking-tight truncate">VLE MITRA डिजिटल सेवा केंद्र</h1>
+                            <span id="hdr-validity-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-black shrink-0">PRO</span>
+                            <span class="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10px] font-bold shrink-0">
+                                आपले सरकार • CSC • DigiPay
+                            </span>
+                        </div>
+                        <p id="hdr-center-sub" class="text-[11px] text-teal-100/80 font-medium truncate">
                             आपले सरकार सेवा केंद्र, महाराष्ट्र
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <button type="button" id="hdr-admin-btn" onclick="openSection('admin')" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="hdr-admin-btn" onclick="openSection('admin')" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold shadow-sm transition">
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                     <span>Admin Panel</span>
                 </button>
-                <button type="button" onclick="goHome()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-                    <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-600"></i> Dashboard
+                <button type="button" onclick="goHome()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-300"></i> Dashboard
                 </button>
-                <button type="button" onclick="openCenterModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold shadow-sm transition">
+                <button type="button" onclick="openCenterModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-black shadow-sm transition">
                     <i data-lucide="settings" class="w-4 h-4"></i>
                     <span class="hidden md:inline">माझे केंद्र & बॅकअप</span>
                 </button>
-                <button type="button" onclick="logoutCurrentSession()" title="Logout" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+                <button type="button" onclick="logoutCurrentSession()" title="Logout" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 text-xs font-bold">
                     <i data-lucide="log-out" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Slide-Over Quick Navigation Drawer -->
-    <div id="quick-nav-drawer" class="fixed inset-0 z-50 hidden no-print">
-        <div onclick="closeQuickNavDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
-        <aside class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl border-r border-slate-200 flex flex-col overflow-y-auto">
-            <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-emerald-600 to-teal-700 text-white">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center font-black">V</div>
+    <!-- Workspace Shell: Persistent Non-Blocking Left Sidebar (Default ON) + Main Portal Area -->
+    <div id="portal-shell" class="flex-1 flex w-full relative">
+        <aside id="quick-nav-drawer" class="w-72 shrink-0 bg-white/95 backdrop-blur border-r border-slate-200 shadow-sm flex flex-col overflow-y-auto no-print transition-all duration-200">
+            <div class="p-3.5 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 text-white">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center font-black text-sm">मित्र</div>
                     <div>
-                        <p class="text-sm font-black">VLE MITRA मेनू</p>
-                        <p class="text-[10px] text-emerald-100">कोणत्याही विभागात थेट प्रवेश</p>
+                        <p class="text-xs font-black">VLE MITRA मेनू</p>
+                        <p class="text-[10px] text-emerald-100">आपले सरकार • CSC • DigiPay</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeQuickNavDrawer()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                <button type="button" onclick="togglePersistentSidebar()" title="मेनू लपवा" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">
+                    ✕
                 </button>
             </div>
 
-            <div class="p-3 space-y-4 text-xs flex-1">
-                <button type="button" onclick="goHome(); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-900 font-extrabold">
+            <div class="p-3 space-y-3.5 text-xs flex-1">
+                <button type="button" onclick="goHome()" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-extrabold border border-emerald-200">
                     <i data-lucide="home" class="w-4 h-4 text-emerald-600"></i> मुख्य डॅशबोर्ड (Home)
                 </button>
 
                 <div class="space-y-1">
                     <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">१. CRM व रोजचा हिशोब</p>
-                    <button type="button" onclick="openSection('crm'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('crm')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-slate-800 font-bold">
                         <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i> ग्राहक नोंदणी, पावती & WhatsApp
                     </button>
-                    <button type="button" onclick="openSection('ledger'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('ledger')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-slate-800 font-bold">
                         <i data-lucide="book-open" class="w-4 h-4 text-teal-600"></i> Daily Transaction (Credit/Debit)
                     </button>
                 </div>
 
                 <div class="space-y-1">
                     <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-amber-700">२. अर्ज, बायोडेटा व CV</p>
-                    <button type="button" onclick="openSection('affidavit'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-amber-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('affidavit')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-amber-50 text-slate-800 font-bold">
                         <i data-lucide="file-text" class="w-4 h-4 text-amber-600"></i> सरकारी प्रतिज्ञापत्रे व अर्ज
                     </button>
-                    <button type="button" onclick="openSection('biodata'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-rose-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('biodata')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-rose-50 text-slate-800 font-bold">
                         <i data-lucide="heart" class="w-4 h-4 text-rose-600"></i> मराठी लग्नाचा बायोडेटा
                     </button>
-                    <button type="button" onclick="openSection('cv'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('cv')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-50 text-slate-800 font-bold">
                         <i data-lucide="briefcase" class="w-4 h-4 text-indigo-600"></i> जॉब रेझ्युमे / CV स्टुडिओ
                     </button>
                 </div>
 
                 <div class="space-y-1">
                     <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-blue-700">३. स्मार्ट कार्ड प्रिंट व टूल्स</p>
-                    <button type="button" onclick="openSection('cards'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-blue-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('cards')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-blue-50 text-slate-800 font-bold">
                         <i data-lucide="credit-card" class="w-4 h-4 text-blue-600"></i> Multi-Card Batch PVC & Aadhaar Print
                     </button>
-                    <button type="button" onclick="openSection('passport'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-sky-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('passport')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-sky-50 text-slate-800 font-bold">
                         <i data-lucide="grid" class="w-4 h-4 text-sky-600"></i> पासपोर्ट फोटो शीट (A4 Print)
                     </button>
-                    <button type="button" onclick="openSection('resize'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-purple-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('resize')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-purple-50 text-slate-800 font-bold">
                         <i data-lucide="crop" class="w-4 h-4 text-purple-600"></i> Photo & Sign KB Resizer
                     </button>
-                    <button type="button" onclick="openSection('nsdlcrop'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-orange-50 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('nsdlcrop')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-orange-50 text-slate-800 font-bold">
                         <i data-lucide="scissors" class="w-4 h-4 text-orange-600"></i> NSDL / UTI PDF Photo & Sign Cropper
                     </button>
-                    <button type="button" onclick="openSection('pdftools'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-800 font-bold">
+                    <button type="button" onclick="openSection('pdftools')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-800 font-bold">
                         <i data-lucide="layers" class="w-4 h-4 text-slate-600"></i> PDF Merge & B&W Scan PDF
                     </button>
                 </div>
@@ -276,19 +288,18 @@
 
                 <div class="space-y-1 pt-2 border-t border-slate-100">
                     <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">माहिती व कंट्रोल</p>
-                    <button type="button" id="drawer-admin-btn" onclick="openSection('admin'); closeQuickNavDrawer();" class="hidden w-full text-left px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 text-xs font-extrabold">🛡️ Super Admin Panel</button>
-                    <button type="button" onclick="openInfoPage('about'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">About Us</button>
-                    <button type="button" onclick="openInfoPage('contact'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Contact Us</button>
-                    <button type="button" onclick="openInfoPage('disclaimer'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Disclaimer & Privacy</button>
-                    <button type="button" onclick="openInfoPage('sitemap'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Sitemap</button>
-                    <button type="button" onclick="logoutCurrentSession(); closeQuickNavDrawer();" class="w-full text-left px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-extrabold mt-1">🚪 लॉगआउट करा (Logout)</button>
+                    <button type="button" id="drawer-admin-btn" onclick="openSection('admin')" class="hidden w-full text-left px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 text-xs font-extrabold">🛡️ Super Admin Panel</button>
+                    <button type="button" onclick="openInfoPage('about')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">About Us</button>
+                    <button type="button" onclick="openInfoPage('contact')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Contact Us</button>
+                    <button type="button" onclick="openInfoPage('disclaimer')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Disclaimer & Privacy</button>
+                    <button type="button" onclick="openInfoPage('sitemap')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Sitemap</button>
+                    <button type="button" onclick="logoutCurrentSession()" class="w-full text-left px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-extrabold mt-1">🚪 लॉगआउट करा (Logout)</button>
                 </div>
             </div>
         </aside>
-    </div>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <main class="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
         <!-- HOME DASHBOARD VIEW -->
         <div id="home-view" class="space-y-8">
@@ -495,6 +506,7 @@
         </div>
 
     </main>
+    </div>
 
     <!-- Footer -->
     <footer class="bg-white/80 backdrop-blur border-t border-slate-200 mt-10 no-print">
@@ -1029,16 +1041,21 @@
             setTimeout(() => t.classList.add('hidden'), 3400);
         }
 
-        function toggleQuickNavDrawer() {
+        function togglePersistentSidebar() {
             const el = document.getElementById('quick-nav-drawer');
+            const lbl = document.getElementById('sidebar-toggle-label');
             if (!el) return;
-            el.classList.toggle('hidden');
+            const isHidden = el.classList.toggle('hidden');
+            if (lbl) lbl.textContent = isHidden ? 'मेनू पहा' : 'मेनू लपवा';
             if (window.lucide) lucide.createIcons();
         }
 
+        function toggleQuickNavDrawer() {
+            togglePersistentSidebar();
+        }
+
         function closeQuickNavDrawer() {
-            const el = document.getElementById('quick-nav-drawer');
-            if (el) el.classList.add('hidden');
+            // Keep sidebar non-blocking
         }
 
         function goHome() {
@@ -2571,9 +2588,7 @@
             `;
         }
 
-        // ================= 6. MULTI-CARD BATCH PVC & FULL-SIZE PRINT STUDIO =================
-        // Calibrated exact coordinates for Indian Govt A4 PDFs (Ayushman, NSDL/Protean e-PAN, MahaSarathi, e-Aadhaar)
-        // Plus Interactive Visual Drag-Crop Overlay on Full PDF so you NEVER need to edit index.html again!
+        // ================= 6. MULTI-CARD BATCH PVC & FULL-SIZE PRINT STUDIO (USER-FRIENDLY LIVE VISUAL CROP FOR ALL 4 CARDS) =================
         const CARD_CROP_PRESETS = {
             ayushman: {
                 label: 'Ayushman Bharat Card (PM-JAY / MJPJAY)',
@@ -2608,6 +2623,7 @@
             front: { ...CARD_CROP_PRESETS.ayushman.front },
             back:  { ...CARD_CROP_PRESETS.ayushman.back }
         };
+        let liveUpdateTimer = null;
 
         function renderCardsSection(container) {
             container.innerHTML = `
@@ -2651,7 +2667,7 @@
 
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="toggleVisualCropCalibrator()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold border border-amber-300">
-                                    ✂️ Visual Crop Adjuster (माऊसने सेट करा)
+                                    ✂️ Visual Crop Box (सर्व कार्ड्ससाठी)
                                 </button>
                                 <button type="button" onclick="clearBatchCardItems()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
                                     🗑️ सर्व काढा
@@ -2662,61 +2678,59 @@
                             </div>
                         </div>
 
-                        <!-- VISUAL INTERACTIVE CROP CALIBRATOR (DRAG GREEN/BLUE BOXES ON PDF PAGE) -->
-                        <div id="visual-crop-panel" class="hidden p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+                        <!-- USER-FRIENDLY LIVE VISUAL CROP PANEL FOR ALL 4 CARDS -->
+                        <div id="visual-crop-panel" class="p-4 rounded-2xl bg-slate-900 text-white space-y-3 border border-slate-700">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <p class="font-black text-sm text-amber-300">✂️ Visual Crop Box — PDF वर हिरवा (Front) व निळा (Back) बॉक्स माऊसने ड्रॅग करा</p>
-                                    <p class="text-[11px] text-slate-300">बॉक्सच्या आतून पकडून हलवा किंवा खालच्या उजव्या कोपऱ्याने साईझ कमी-जास्त करा, आणि नंतर "सर्व कार्ड्सवर लागू करा" दाबा.</p>
+                                    <p class="font-black text-sm text-amber-300">✂️ Live Visual Crop Box — हिरवा (FRONT) व निळा (BACK) बॉक्स ओढून सेट करा</p>
+                                    <p class="text-[11px] text-slate-300">बॉक्स माऊसने ओढताच खालील PVC प्रिव्ह्यू आपोआप अपडेट होतो — कोणत्याही कार्डसाठी (Ayushman, महासारथी, PAN, Aadhaar) सोप्या पद्धतीने सेट करा.</p>
                                 </div>
                                 <div class="flex gap-2">
-                                    <button type="button" onclick="resetPresetCropCoords()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold">↺ Default Reset</button>
-                                    <button type="button" onclick="applyVisualCropToAllCards()" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">✅ सर्व कार्ड्सवर लागू करा</button>
+                                    <button type="button" onclick="resetPresetCropCoords()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold">↺ कार्डनुसार Default सेट करा</button>
                                 </div>
                             </div>
 
-                            <!-- Quick Sliders too -->
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-800 p-3 rounded-xl text-[11px]">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-800/90 p-3 rounded-xl text-[11px]">
                                 <div>
-                                    <label class="font-bold text-emerald-300">वर-खाली (Top Y %): <span id="lbl-fy">30.5</span>%</label>
-                                    <input type="range" min="0" max="90" step="0.5" id="rng-fy" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                    <label class="font-bold text-emerald-300">Front Top Y: <span id="lbl-fy">31.2</span>%</label>
+                                    <input type="range" min="0" max="88" step="0.5" id="rng-fy" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
                                 </div>
                                 <div>
-                                    <label class="font-bold text-emerald-300">उंची (Height %): <span id="lbl-fh">31.5</span>%</label>
-                                    <input type="range" min="10" max="60" step="0.5" id="rng-fh" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                    <label class="font-bold text-emerald-300">Front Left X: <span id="lbl-fx">13.2</span>% | W: <span id="lbl-fw">36.2</span>%</label>
+                                    <input type="range" min="0" max="75" step="0.5" id="rng-fx" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
                                 </div>
                                 <div>
-                                    <label class="font-bold text-emerald-300">Front डावीकडून (X %): <span id="lbl-fx">5.2</span>%</label>
-                                    <input type="range" min="0" max="60" step="0.5" id="rng-fx" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                    <label class="font-bold text-sky-300">Back Top Y: <span id="lbl-by">31.2</span>% | H: <span id="lbl-bh">42.2</span>%</label>
+                                    <input type="range" min="0" max="88" step="0.5" id="rng-by" oninput="onCropSliderInput()" class="w-full accent-sky-400">
                                 </div>
                                 <div>
-                                    <label class="font-bold text-sky-300">Back डावीकडून (X %): <span id="lbl-bx">51.3</span>%</label>
-                                    <input type="range" min="20" max="80" step="0.5" id="rng-bx" oninput="onCropSliderInput()" class="w-full accent-sky-400">
+                                    <label class="font-bold text-sky-300">Back Left X: <span id="lbl-bx">52.5</span>% | W: <span id="lbl-bw">36.2</span>%</label>
+                                    <input type="range" min="0" max="80" step="0.5" id="rng-bx" oninput="onCropSliderInput()" class="w-full accent-sky-400">
                                 </div>
                             </div>
 
-                            <div class="flex justify-center overflow-auto max-h-[520px] bg-slate-950 p-3 rounded-xl">
-                                <div id="visual-crop-stage" class="relative inline-block select-none bg-white shadow-2xl" style="width: 460px;">
-                                    <img id="visual-crop-bg-img" class="w-full h-auto block pointer-events-none" alt="PDF Preview">
-                                    <!-- Green Front Crop Box -->
-                                    <div id="crop-box-front" class="absolute border-2 border-emerald-500 bg-emerald-500/20 cursor-move flex items-start justify-between p-1" style="left:5.2%; top:30.5%; width:43.5%; height:31.5%;">
-                                        <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">FRONT</span>
-                                        <div data-resize="front" class="w-3.5 h-3.5 bg-emerald-500 border border-white cursor-nwse-resize self-end"></div>
+                            <div class="flex justify-center overflow-auto max-h-[540px] bg-slate-950 p-4 rounded-xl">
+                                <div id="visual-crop-stage" class="relative inline-block select-none bg-white shadow-2xl rounded-md overflow-hidden" style="width: 520px; max-width: 100%;">
+                                    <img id="visual-crop-bg-img" class="w-full h-auto block pointer-events-none" alt="PDF Page Preview">
+                                    <div id="visual-crop-empty-placeholder" class="h-64 w-full flex flex-col items-center justify-center bg-slate-100 text-slate-600 p-4 text-center">
+                                        <p class="font-black text-sm text-slate-800">PDF अपलोड केल्यावर तिचे पूर्ण पान इथे दिसेल</p>
+                                        <p class="text-[11px] mt-1">तुम्ही आत्ताच हिरवा (FRONT) व निळा (BACK) बॉक्स ड्रॅग करू शकता किंवा PDF निवडून लगेच लाइव्ह क्रॉप पाहू शकता.</p>
                                     </div>
-                                    <!-- Blue Back Crop Box -->
-                                    <div id="crop-box-back" class="absolute border-2 border-sky-500 bg-sky-500/20 cursor-move flex items-start justify-between p-1" style="left:51.3%; top:30.5%; width:43.5%; height:31.5%;">
-                                        <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black">BACK</span>
-                                        <div data-resize="back" class="w-3.5 h-3.5 bg-sky-500 border border-white cursor-nwse-resize self-end"></div>
+                                    <div id="crop-box-front" class="absolute border-2 border-emerald-500 bg-emerald-500/20 cursor-move flex items-start justify-between p-1" style="left:13.2%; top:31.2%; width:36.2%; height:42.2%;">
+                                        <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black shadow-2xs">FRONT</span>
+                                        <div data-resize="front" title="साईझ बदलण्यासाठी ओढा" class="w-4 h-4 bg-emerald-500 border-2 border-white rounded-xs cursor-nwse-resize self-end"></div>
+                                    </div>
+                                    <div id="crop-box-back" class="absolute border-2 border-sky-500 bg-sky-500/20 cursor-move flex items-start justify-between p-1" style="left:52.5%; top:31.2%; width:36.2%; height:42.2%;">
+                                        <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black shadow-2xs">BACK</span>
+                                        <div data-resize="back" title="साईझ बदलण्यासाठी ओढा" class="w-4 h-4 bg-sky-500 border-2 border-white rounded-xs cursor-nwse-resize self-end"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Uploaded Files Queue -->
                         <div id="batch-cards-queue" class="space-y-2"></div>
                     </div>
 
-                    <!-- Ready-to-Print A4 Sheet Preview -->
                     <div class="bg-slate-200/70 p-3 sm:p-6 rounded-3xl flex flex-col items-center">
                         <div id="print-area" class="w-full max-w-[210mm] space-y-6"></div>
                     </div>
@@ -2742,28 +2756,45 @@
                 bBox.style.width = (activeCropState.back.w * 100) + '%';
                 bBox.style.height = (activeCropState.back.h * 100) + '%';
             }
+            const setLbl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = Number(val).toFixed(1); };
             const fy = document.getElementById('rng-fy');
-            const fh = document.getElementById('rng-fh');
             const fx = document.getElementById('rng-fx');
+            const by = document.getElementById('rng-by');
             const bx = document.getElementById('rng-bx');
-            if (fy) { fy.value = (activeCropState.front.y * 100).toFixed(1); document.getElementById('lbl-fy').textContent = fy.value; }
-            if (fh) { fh.value = (activeCropState.front.h * 100).toFixed(1); document.getElementById('lbl-fh').textContent = fh.value; }
-            if (fx) { fx.value = (activeCropState.front.x * 100).toFixed(1); document.getElementById('lbl-fx').textContent = fx.value; }
-            if (bx) { bx.value = (activeCropState.back.x * 100).toFixed(1); document.getElementById('lbl-bx').textContent = bx.value; }
+            if (fy) { fy.value = activeCropState.front.y * 100; setLbl('lbl-fy', fy.value); }
+            if (fx) { fx.value = activeCropState.front.x * 100; setLbl('lbl-fx', fx.value); setLbl('lbl-fw', activeCropState.front.w * 100); }
+            if (by) { by.value = activeCropState.back.y * 100; setLbl('lbl-by', by.value); setLbl('lbl-bh', activeCropState.back.h * 100); }
+            if (bx) { bx.value = activeCropState.back.x * 100; setLbl('lbl-bx', bx.value); setLbl('lbl-bw', activeCropState.back.w * 100); }
+        }
+
+        function scheduleLiveCropRefresh() {
+            if (liveUpdateTimer) clearTimeout(liveUpdateTimer);
+            liveUpdateTimer = setTimeout(async () => {
+                if (!batchCardItems.length) return;
+                for (const item of batchCardItems) {
+                    if (item.status === 'ready') {
+                        await processSingleCardPdfItem(item);
+                    }
+                }
+                renderBatchCardSheetPreview();
+            }, 120);
         }
 
         function onCropSliderInput() {
-            const yVal = Number(document.getElementById('rng-fy').value) / 100;
-            const hVal = Number(document.getElementById('rng-fh').value) / 100;
-            const fxVal = Number(document.getElementById('rng-fx').value) / 100;
-            const bxVal = Number(document.getElementById('rng-bx').value) / 100;
-            activeCropState.front.y = yVal;
-            activeCropState.back.y = yVal;
-            activeCropState.front.h = hVal;
-            activeCropState.back.h = hVal;
-            activeCropState.front.x = fxVal;
-            activeCropState.back.x = bxVal;
+            const fyEl = document.getElementById('rng-fy');
+            const fxEl = document.getElementById('rng-fx');
+            const byEl = document.getElementById('rng-by');
+            const bxEl = document.getElementById('rng-bx');
+            if (fyEl) activeCropState.front.y = Number(fyEl.value) / 100;
+            if (fxEl) activeCropState.front.x = Number(fxEl.value) / 100;
+            if (byEl) {
+                activeCropState.back.y = Number(byEl.value) / 100;
+                activeCropState.front.h = Math.min(0.95 - activeCropState.front.y, activeCropState.front.h);
+                activeCropState.back.h = Math.min(0.95 - activeCropState.back.y, activeCropState.back.h);
+            }
+            if (bxEl) activeCropState.back.x = Number(bxEl.value) / 100;
             syncCropBoxesToDom();
+            scheduleLiveCropRefresh();
         }
 
         function initVisualCropDragHandlers() {
@@ -2772,7 +2803,7 @@
             const bBox = document.getElementById('crop-box-back');
             if (!stage || !fBox || !bBox) return;
 
-            let dragMode = null; // 'move-front', 'move-back', 'resize-front', 'resize-back'
+            let dragMode = null;
             let startX = 0, startY = 0;
             let origRect = null;
 
@@ -2790,6 +2821,7 @@
                 if (!dragMode) return;
                 const pt = e.touches ? e.touches[0] : e;
                 const rect = stage.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
                 const dx = (pt.clientX - startX) / rect.width;
                 const dy = (pt.clientY - startY) / rect.height;
                 const side = dragMode.endsWith('front') ? 'front' : 'back';
@@ -2798,10 +2830,11 @@
                     activeCropState[side].x = Math.max(0, Math.min(1 - origRect.w, origRect.x + dx));
                     activeCropState[side].y = Math.max(0, Math.min(1 - origRect.h, origRect.y + dy));
                 } else {
-                    activeCropState[side].w = Math.max(0.12, Math.min(1 - origRect.x, origRect.w + dx));
-                    activeCropState[side].h = Math.max(0.10, Math.min(1 - origRect.y, origRect.h + dy));
+                    activeCropState[side].w = Math.max(0.10, Math.min(1 - origRect.x, origRect.w + dx));
+                    activeCropState[side].h = Math.max(0.08, Math.min(1 - origRect.y, origRect.h + dy));
                 }
                 syncCropBoxesToDom();
+                scheduleLiveCropRefresh();
             }
 
             function onUp() { dragMode = null; }
@@ -2832,24 +2865,18 @@
                 else aadhaarWrap.classList.add('hidden');
             }
             syncCropBoxesToDom();
+            scheduleLiveCropRefresh();
         }
 
         function resetPresetCropCoords() {
             onCardPresetChanged();
-            applyVisualCropToAllCards();
+            showToast('निवडलेल्या कार्डचे डिफॉल्ट क्रॉप माप लागू केले!');
         }
 
         function toggleVisualCropCalibrator() {
             const panel = document.getElementById('visual-crop-panel');
             if (!panel) return;
             panel.classList.toggle('hidden');
-            const firstReady = batchCardItems.find(x => x.status === 'ready' && x.fullPageDataUrl);
-            const bgImg = document.getElementById('visual-crop-bg-img');
-            if (firstReady && bgImg) {
-                bgImg.src = firstReady.fullPageDataUrl;
-            } else if (!firstReady) {
-                showToast('आधी किमान १ PDF फाईल अपलोड करा म्हणजे तिचे पूर्ण पान इथे दिसेल!');
-            }
             syncCropBoxesToDom();
         }
 
@@ -2883,7 +2910,6 @@
                 item.fullPageDataUrl = fullCanvas.toDataURL('image/jpeg', 0.94);
 
                 const coords = activeCropState;
-                // Crop Front
                 const fCanvas = document.createElement('canvas');
                 fCanvas.width = 1012;
                 fCanvas.height = 638;
@@ -2897,7 +2923,6 @@
                 );
                 item.frontDataUrl = fCanvas.toDataURL('image/png');
 
-                // Crop Back
                 const bCanvas = document.createElement('canvas');
                 bCanvas.width = 1012;
                 bCanvas.height = 638;
@@ -2918,6 +2943,17 @@
                 item.errorMsg = (err && (err.name === 'PasswordException' || (err.message || '').toLowerCase().includes('password')))
                     ? '🔒 पासवर्ड आवश्यक आहे (उदा. 01011990 किंवा RAVI1998)'
                     : '⚠️ PDF उघडताना त्रुटी — पासवर्ड तपासा';
+            }
+        }
+
+        function updateVisualCropStageBackground() {
+            const firstReady = batchCardItems.find(x => x.status === 'ready' && x.fullPageDataUrl);
+            const bgImg = document.getElementById('visual-crop-bg-img');
+            const ph = document.getElementById('visual-crop-empty-placeholder');
+            if (firstReady && bgImg) {
+                bgImg.src = firstReady.fullPageDataUrl;
+                bgImg.classList.remove('hidden');
+                if (ph) ph.classList.add('hidden');
             }
         }
 
@@ -2946,10 +2982,7 @@
                 batchCardItems.push(item);
             }
             ev.target.value = '';
-            const firstReady = batchCardItems.find(x => x.status === 'ready' && x.fullPageDataUrl);
-            const bgImg = document.getElementById('visual-crop-bg-img');
-            if (firstReady && bgImg) bgImg.src = firstReady.fullPageDataUrl;
-
+            updateVisualCropStageBackground();
             renderBatchCardsQueue();
             renderBatchCardSheetPreview();
             showToast('सर्व उपलब्ध कार्ड्स A4 शीटवर सेट झाली आहेत!');
@@ -2961,19 +2994,11 @@
             if (!item || !inp) return;
             item.password = inp.value.trim();
             await processSingleCardPdfItem(item);
+            updateVisualCropStageBackground();
             renderBatchCardsQueue();
             renderBatchCardSheetPreview();
             if (item.status === 'ready') showToast(`${item.fileName} अनलॉक झाले!`);
             else showToast('चुकीचा पासवर्ड — पुन्हा तपासा!');
-        }
-
-        async function applyVisualCropToAllCards() {
-            for (const item of batchCardItems) {
-                await processSingleCardPdfItem(item);
-            }
-            renderBatchCardsQueue();
-            renderBatchCardSheetPreview();
-            showToast('नवीन क्रॉप सेटिंग सर्व कार्ड्सवर लागू झाली!');
         }
 
         function removeBatchCardItem(itemId) {
