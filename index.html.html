@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VLE MITRA — डिजिटल सेवा पोर्टल, CRM व दस्तावेज स्टुडिओ</title>
     <!-- Custom VLE MITRA SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 18 L32 48 L48 18 L40 18 L32 34 L24 18 Z' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23fbbf24'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23bg)'/%3E%3Crect x='14' y='16' width='92' height='64' rx='12' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M42 94 H78 M60 80 V94' stroke='%23fbbf24' stroke-width='6' stroke-linecap='round'/%3E%3Ctext x='60' y='58' text-anchor='middle' fill='%23ffffff' font-size='32' font-weight='900' font-family='sans-serif'%3E%E0%A4%AE%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0%3C/text%3E%3Ccircle cx='96' cy='24' r='6' fill='%23fbbf24'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -66,10 +66,41 @@
     <div id="auth-gate-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-900 via-teal-950 to-indigo-950 flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white/95 backdrop-blur-xl rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-white/40 space-y-5">
             <div class="text-center space-y-1.5">
-                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-lg">
-                    <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14 16L32 50L50 16H40.5L32 33.5L23.5 16H14Z" fill="white"/>
-                        <circle cx="49" cy="15" r="5" fill="#FBBF24"/>
+                <div class="mx-auto flex flex-col items-center">
+                    <svg class="w-44 h-24 drop-shadow-md" viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="vleTechGrad" x1="0" y1="0" x2="260" y2="130" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#059669"/>
+                                <stop offset="50%" stop-color="#0D9488"/>
+                                <stop offset="100%" stop-color="#4F46E5"/>
+                            </linearGradient>
+                            <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FDE047"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Computer Monitor Frame with Tech Circuit Nodes -->
+                        <rect x="18" y="10" width="224" height="90" rx="22" fill="url(#vleTechGrad)"/>
+                        <rect x="25" y="17" width="210" height="76" rx="16" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="6 4"/>
+                        <!-- Monitor Stand & Base -->
+                        <path d="M114 100 L108 114 H152 L146 100 Z" fill="#0F766E"/>
+                        <rect x="86" y="114" width="88" height="7" rx="3.5" fill="url(#goldAccent)"/>
+                        <!-- Circuit Lines & Nodes Left -->
+                        <path d="M32 42 H48 L56 34" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="42" r="3.5" fill="#FBBF24"/>
+                        <path d="M32 68 H46 L54 76" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="68" r="3.5" fill="#38BDF8"/>
+                        <!-- Circuit Lines & Nodes Right -->
+                        <path d="M228 42 H212 L204 34" stroke="#A5B4FC" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="228" cy="42" r="3.5" fill="#FBBF24"/>
+                        <path d="M228 68 H214 L206 76" stroke="#A5B4FC" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="228" cy="68" r="3.5" fill="#34D399"/>
+                        <!-- VLE Tech Pill -->
+                        <rect x="94" y="21" width="72" height="18" rx="9" fill="rgba(255,255,255,0.18)"/>
+                        <text x="130" y="33.5" text-anchor="middle" fill="#FDE047" font-size="11" font-weight="900" letter-spacing="2.5">VLE TECH</text>
+                        <!-- Artistic Marathi Calligraphy "मित्र" with Flourish -->
+                        <text x="130" y="72" text-anchor="middle" fill="#FFFFFF" font-size="40" font-weight="900" font-family="'Noto Serif Devanagari', 'Noto Sans Devanagari', serif" style="letter-spacing:1px;">मित्र</text>
+                        <path d="M74 81 Q130 92 186 81" stroke="url(#goldAccent)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
                     </svg>
                 </div>
                 <h1 class="text-xl font-black text-slate-900">VLE MITRA डिजिटल सेवा पोर्टल</h1>
@@ -133,10 +164,12 @@
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
                 <div onclick="goHome()" class="cursor-pointer flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
-                        <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M14 16L32 50L50 16H40.5L32 33.5L23.5 16H14Z" fill="white"/>
-                            <circle cx="49" cy="15" r="5" fill="#FBBF24"/>
+                    <div class="w-12 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-md shrink-0 border border-white/30">
+                        <svg class="w-11 h-10" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="8" width="90" height="58" rx="12" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+                            <path d="M40 76 H70 M55 66 V76" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+                            <circle cx="92" cy="16" r="4.5" fill="#FBBF24"/>
+                            <text x="55" y="47" text-anchor="middle" fill="#FFFFFF" font-size="27" font-weight="900" font-family="'Noto Serif Devanagari', serif">मित्र</text>
                         </svg>
                     </div>
                     <div>
@@ -1071,7 +1104,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ================= 1. SMART VLE CRM & RECEIPT =================
+        // ================= 1. SMART VLE CRM & RECEIPT (WITH RETURNING CUSTOMER LOOKUP & PREVIOUS DUE) =================
         let activeReceiptCustomer = null;
 
         function getCustomersList() {
@@ -1116,19 +1149,34 @@
                     <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3.5">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-black text-slate-900">➕ नवीन ग्राहक / कामाची नोंद</h3>
-                            <span id="crm-edit-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">जुना ग्राहक सापडला</span>
+                            <span id="crm-edit-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">जुना ग्राहक निवडला</span>
                         </div>
                         <input type="hidden" id="crm-edit-id" value="">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div>
-                                <label class="font-bold text-slate-700">मोबाईल नंबर *</label>
-                                <input type="text" id="crm-mobile" maxlength="10" oninput="autoFillCustomerByMobile()" placeholder="10 अंकी मोबाईल" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                        <!-- Returning Customer Search & Mobile Input -->
+                        <div class="relative">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="font-bold text-slate-700">मोबाईल नंबर * (जुना ग्राहक शोधा)</label>
+                                    <input type="text" id="crm-mobile" maxlength="10" oninput="onCrmLookupInput('mobile')" placeholder="मोबाईल नंबर टाका..." autocomplete="off" class="mt-1 w-full px-3 py-2 rounded-xl border-2 border-emerald-300 font-bold focus:border-emerald-600 outline-none">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-slate-700">ग्राहकाचे पूर्ण नाव *</label>
+                                    <input type="text" id="crm-name" oninput="onCrmLookupInput('name')" placeholder="उदा. राजेश पाटील" autocomplete="off" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 font-bold focus:border-emerald-600 outline-none">
+                                </div>
                             </div>
+
+                            <!-- Autocomplete Suggestions Dropdown -->
+                            <div id="crm-customer-suggestions" class="hidden absolute left-0 right-0 mt-1 z-30 bg-white rounded-2xl shadow-2xl border-2 border-emerald-400 max-h-52 overflow-y-auto divide-y divide-slate-100"></div>
+                        </div>
+
+                        <!-- Previous Pending Due Alert Banner -->
+                        <div id="crm-prev-due-banner" class="hidden p-3 rounded-2xl bg-rose-50 border-2 border-rose-300 flex items-center justify-between gap-2">
                             <div>
-                                <label class="font-bold text-slate-700">ग्राहकाचे पूर्ण नाव *</label>
-                                <input type="text" id="crm-name" placeholder="उदा. राजेश पाटील" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                                <p class="text-[11px] font-black text-rose-800">⚠️ जुन्या कामांची मागील शिल्लक उधारी (Previous Due):</p>
+                                <p id="crm-prev-due-detail" class="text-[11px] text-rose-700 font-semibold mt-0.5"></p>
                             </div>
+                            <span id="crm-prev-due-amount" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-black text-sm shrink-0">₹0</span>
                         </div>
 
                         <div>
@@ -1154,7 +1202,7 @@
                                 <input type="number" id="crm-paid-fee" value="0" oninput="updateCrmDuePreview()" class="mt-1 w-full px-3 py-2 rounded-xl border border-emerald-400 font-black text-emerald-700">
                             </div>
                             <div>
-                                <label class="font-bold text-slate-700">बाकी उधारी</label>
+                                <label class="font-bold text-slate-700">या कामाची उधारी</label>
                                 <div id="crm-due-box" class="mt-1 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 font-black text-rose-700">₹0</div>
                             </div>
                         </div>
@@ -1232,16 +1280,112 @@
             if (box) box.textContent = '₹' + due;
         }
 
-        function autoFillCustomerByMobile() {
-            const mob = document.getElementById('crm-mobile')?.value.trim();
-            if (mob && mob.length === 10) {
-                const existing = getCustomersList().find(c => c.mobile === mob);
-                if (existing) {
-                    document.getElementById('crm-name').value = existing.name || '';
-                    document.getElementById('crm-village').value = existing.village || '';
-                    document.getElementById('crm-edit-badge').classList.remove('hidden');
+        function getCustomerPreviousDueSummary(mobile, name) {
+            const all = getCustomersList();
+            const matches = all.filter(c =>
+                (mobile && c.mobile === mobile) ||
+                (!mobile && name && (c.name || '').toLowerCase() === name.toLowerCase())
+            );
+            let totalPrevDue = 0;
+            let pendingCount = 0;
+            matches.forEach(m => {
+                const d = Math.max(0, Number(m.totalFee || 0) - Number(m.paidFee || 0));
+                if (d > 0) {
+                    totalPrevDue += d;
+                    pendingCount++;
+                }
+            });
+            return { totalPrevDue, pendingCount, totalVisits: matches.length };
+        }
+
+        function showCustomerPreviousDueBanner(mobile, name) {
+            const banner = document.getElementById('crm-prev-due-banner');
+            const amtEl = document.getElementById('crm-prev-due-amount');
+            const detEl = document.getElementById('crm-prev-due-detail');
+            if (!banner) return;
+
+            const info = getCustomerPreviousDueSummary(mobile, name);
+            if (info.totalPrevDue > 0) {
+                banner.classList.remove('hidden');
+                amtEl.textContent = '₹' + info.totalPrevDue;
+                detEl.textContent = `या ग्राहकाची मागील ${info.pendingCount} कामांची मिळून ₹${info.totalPrevDue} शिल्लक बाकी आहे.`;
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function onCrmLookupInput(sourceField) {
+            const mobVal = (document.getElementById('crm-mobile')?.value || '').trim();
+            const nameVal = (document.getElementById('crm-name')?.value || '').trim();
+            const query = sourceField === 'mobile' ? mobVal : nameVal.toLowerCase();
+            const sugBox = document.getElementById('crm-customer-suggestions');
+            if (!sugBox) return;
+
+            if (query.length < 2) {
+                sugBox.classList.add('hidden');
+                if (mobVal.length === 0 && nameVal.length === 0) {
+                    document.getElementById('crm-prev-due-banner')?.classList.add('hidden');
+                }
+                return;
+            }
+
+            // Build unique customer profiles by mobile+name
+            const all = getCustomersList();
+            const uniqueMap = new Map();
+            all.forEach(c => {
+                const key = (c.mobile || '') + '_' + (c.name || '').toLowerCase();
+                const due = Math.max(0, Number(c.totalFee || 0) - Number(c.paidFee || 0));
+                if (!uniqueMap.has(key)) {
+                    uniqueMap.set(key, { name: c.name, mobile: c.mobile, village: c.village || '', totalDue: due, visits: 1 });
+                } else {
+                    const prev = uniqueMap.get(key);
+                    prev.totalDue += due;
+                    prev.visits += 1;
+                }
+            });
+
+            const matched = Array.from(uniqueMap.values()).filter(u =>
+                (u.mobile || '').includes(query) || (u.name || '').toLowerCase().includes(query)
+            ).slice(0, 6);
+
+            if (!matched.length) {
+                sugBox.classList.add('hidden');
+                return;
+            }
+
+            // If exact 10-digit mobile matched, auto-show previous due banner right away
+            if (sourceField === 'mobile' && mobVal.length === 10) {
+                const exact = matched.find(m => m.mobile === mobVal);
+                if (exact) {
+                    showCustomerPreviousDueBanner(exact.mobile, exact.name);
                 }
             }
+
+            sugBox.innerHTML = matched.map(m => `
+                <button type="button" onclick="selectReturningCustomer('${m.mobile.replace(/'/g, '')}', '${m.name.replace(/'/g, '')}', '${m.village.replace(/'/g, '')}')"
+                    class="w-full text-left px-3.5 py-2.5 hover:bg-emerald-50 flex items-center justify-between gap-2 transition">
+                    <div>
+                        <p class="font-black text-slate-900 text-xs">${m.name} <span class="text-emerald-700 font-bold">(${m.mobile})</span></p>
+                        <p class="text-[11px] text-slate-500">${m.village || 'पत्ता नोंद नाही'} • मागील भेटी: ${m.visits}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        ${m.totalDue > 0
+                            ? `<span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 font-black text-[11px]">मागील बाकी: ₹${m.totalDue}</span>`
+                            : `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 font-bold text-[10px]">✓ बाकी निरंक</span>`}
+                    </div>
+                </button>
+            `).join('');
+            sugBox.classList.remove('hidden');
+        }
+
+        function selectReturningCustomer(mobile, name, village) {
+            document.getElementById('crm-mobile').value = mobile;
+            document.getElementById('crm-name').value = name;
+            document.getElementById('crm-village').value = village;
+            document.getElementById('crm-edit-badge').classList.remove('hidden');
+            document.getElementById('crm-customer-suggestions')?.classList.add('hidden');
+            showCustomerPreviousDueBanner(mobile, name);
+            showToast(`जुना ग्राहक "${name}" निवडला!`);
         }
 
         function resetCrmForm() {
@@ -1251,6 +1395,8 @@
             document.getElementById('crm-village').value = '';
             document.getElementById('crm-paid-fee').value = '0';
             document.getElementById('crm-edit-badge').classList.add('hidden');
+            document.getElementById('crm-prev-due-banner')?.classList.add('hidden');
+            document.getElementById('crm-customer-suggestions')?.classList.add('hidden');
             document.getElementById('crm-services-rows').innerHTML = '';
             addCrmServiceRow('', 0);
         }
@@ -1378,6 +1524,7 @@
             document.getElementById('crm-services-rows').innerHTML = '';
             (c.services || []).forEach(s => addCrmServiceRow(s.name, s.fee));
             updateCrmDuePreview();
+            showCustomerPreviousDueBanner(c.mobile, c.name);
             showToast('ग्राहक माहिती एडिटसाठी लोड केली.');
         }
 
@@ -1970,9 +2117,46 @@
             }
         }
 
-        // ================= 4. MARATHI MARRIAGE BIODATA =================
+        // ================= 4. MARATHI MARRIAGE BIODATA (4 ATTRACTIVE THEMES + GROOM/BRIDE SAMPLES) =================
         let biodataPhotoUrl = '';
         let biodataDragState = { cat: null, index: null };
+        let activeBiodataTheme = 'royal_maroon';
+
+        const BIODATA_THEMES = {
+            royal_maroon: {
+                name: '१. शाही मराठमोळा (Royal Maroon & Gold)',
+                wrapperClass: 'bg-gradient-to-b from-amber-50 via-orange-50/40 to-amber-50 border-[10px] border-double border-rose-900 text-slate-900',
+                headerColor: 'text-rose-900',
+                accentBorder: 'border-rose-800',
+                subTitleBg: 'bg-rose-900 text-amber-200 px-3 py-1 rounded-lg inline-block',
+                photoBorder: 'border-4 border-rose-900 shadow-lg'
+            },
+            saffron_trad: {
+                name: '२. पारंपरिक भगवा-केशरी (Traditional Saffron)',
+                wrapperClass: 'bg-gradient-to-br from-orange-50 via-yellow-50/60 to-orange-50 border-[8px] border-solid border-orange-600 outline outline-2 outline-amber-700 outline-offset-[-14px] text-slate-900',
+                headerColor: 'text-orange-800',
+                accentBorder: 'border-orange-600',
+                subTitleBg: 'bg-orange-700 text-white px-3 py-1 rounded-lg inline-block',
+                photoBorder: 'border-4 border-orange-600 shadow-lg'
+            },
+            modern_teal: {
+                name: '३. आधुनिक मोरपंखी-सोनेरी (Royal Peacock Teal)',
+                wrapperClass: 'bg-gradient-to-b from-teal-50/70 via-white to-emerald-50/60 border-[8px] border-double border-teal-800 text-slate-900',
+                headerColor: 'text-teal-900',
+                accentBorder: 'border-teal-700',
+                subTitleBg: 'bg-teal-800 text-amber-200 px-3 py-1 rounded-lg inline-block',
+                photoBorder: 'border-4 border-teal-800 shadow-lg'
+            },
+            classic_navy: {
+                name: '४. राजेशाही निळा-सोनेरी (Classic Navy & Gold)',
+                wrapperClass: 'bg-gradient-to-b from-slate-50 via-indigo-50/40 to-amber-50/40 border-[9px] border-double border-indigo-950 text-slate-900',
+                headerColor: 'text-indigo-950',
+                accentBorder: 'border-amber-600',
+                subTitleBg: 'bg-indigo-950 text-amber-300 px-3 py-1 rounded-lg inline-block',
+                photoBorder: 'border-4 border-indigo-950 shadow-lg'
+            }
+        };
+
         let biodataPersonalFields = [
             { label: 'पूर्ण नाव', value: 'चि. शुभम राजेंद्र पाटील' },
             { label: 'जन्मतारीख', value: '१५ ऑगस्ट १९९८' },
@@ -1981,30 +2165,101 @@
             { label: 'उंची व रक्तगट', value: '५ फूट ९ इंच | O+' },
             { label: 'गोत्र / देवक', value: 'काश्यप / पंचपल्लव' },
             { label: 'शिक्षण', value: 'B.E. (Computer Engineering)' },
-            { label: 'नोकरी / व्यवसाय', value: 'Software Engineer, Pune' }
+            { label: 'नोकरी / व्यवसाय', value: 'Software Engineer, TCS Pune (पॅकेज: ९.५ लाख)' }
         ];
         let biodataFamilyFields = [
             { label: 'वडिलांचे नाव', value: 'श्री. राजेंद्र बबनराव पाटील (प्रगतशील शेतकरी)' },
             { label: 'आईचे नाव', value: 'सौ. सुनीता राजेंद्र पाटील (गृहिणी)' },
-            { label: 'भाऊ / बहीण', value: '१ बहीण (विवाहित), १ लहान भाऊ' },
+            { label: 'भाऊ / बहीण', value: '१ बहीण (विवाहित), १ लहान भाऊ (शिक्षण सुरू)' },
             { label: 'मामाचे नाव', value: 'श्री. संदीपराव देशमुख (रा. नाशिक)' },
             { label: 'कायमचा पत्ता', value: 'मु. पो. मुंगसे, ता. मालेगाव, जि. नाशिक' },
-            { label: 'संपर्क मोबाईल', value: '9823000000' }
+            { label: 'अपेक्षा', value: 'सुशिक्षित, सुसंस्कृत व समजूतदार जीवनसाथी' },
+            { label: 'संपर्क मोबाईल', value: '9823000000 / 7057163216' }
         ];
 
+        function loadBiodataSample(type) {
+            if (type === 'bride') {
+                biodataPersonalFields = [
+                    { label: 'पूर्ण नाव', value: 'कु. स्नेहल संदीपराव देशमुख' },
+                    { label: 'जन्मतारीख', value: '२२ नोव्हेंबर २०००' },
+                    { label: 'जन्मवेळ', value: 'सकाळी १०:१५ वाजता' },
+                    { label: 'जन्मठिकाण', value: 'नाशिक, महाराष्ट्र' },
+                    { label: 'उंची व रक्तगट', value: '५ फूट ४ इंच | B+' },
+                    { label: 'गोत्र / देवक', value: 'वसिष्ठ / सूर्यफूल' },
+                    { label: 'शिक्षण', value: 'M.Sc. (Computer Science) / MBA' },
+                    { label: 'नोकरी / व्यवसाय', value: 'IT Analyst, Infosys Pune' }
+                ];
+                biodataFamilyFields = [
+                    { label: 'वडिलांचे नाव', value: 'श्री. संदीपराव वसंतराव देशमुख (शासकीय अधिकारी)' },
+                    { label: 'आईचे नाव', value: 'सौ. वैशाली संदीपराव देशमुख (शिक्षिका)' },
+                    { label: 'भाऊ / बहीण', value: '१ मोठा भाऊ (M.E. Civil, विवाहित)' },
+                    { label: 'मामाचे नाव', value: 'श्री. प्रकाशराव जाधव (रा. पुणे)' },
+                    { label: 'कायमचा पत्ता', value: 'गंगापूर रोड, नाशिक, जि. नाशिक' },
+                    { label: 'अपेक्षा', value: 'उच्चशिक्षित, निर्व्यसनी व सुसंस्कृत घराण्यातील स्थळ' },
+                    { label: 'संपर्क मोबाईल', value: '9822000000' }
+                ];
+            } else {
+                biodataPersonalFields = [
+                    { label: 'पूर्ण नाव', value: 'चि. शुभम राजेंद्र पाटील' },
+                    { label: 'जन्मतारीख', value: '१५ ऑगस्ट १९९८' },
+                    { label: 'जन्मवेळ', value: 'सकाळी ०८:३० वाजता' },
+                    { label: 'जन्मठिकाण', value: 'मालेगाव, जि. नाशिक' },
+                    { label: 'उंची व रक्तगट', value: '५ फूट ९ इंच | O+' },
+                    { label: 'गोत्र / देवक', value: 'काश्यप / पंचपल्लव' },
+                    { label: 'शिक्षण', value: 'B.E. (Computer Engineering)' },
+                    { label: 'नोकरी / व्यवसाय', value: 'Software Engineer, TCS Pune (पॅकेज: ९.५ लाख)' }
+                ];
+                biodataFamilyFields = [
+                    { label: 'वडिलांचे नाव', value: 'श्री. राजेंद्र बबनराव पाटील (प्रगतशील शेतकरी)' },
+                    { label: 'आईचे नाव', value: 'सौ. सुनीता राजेंद्र पाटील (गृहिणी)' },
+                    { label: 'भाऊ / बहीण', value: '१ बहीण (विवाहित), १ लहान भाऊ (शिक्षण सुरू)' },
+                    { label: 'मामाचे नाव', value: 'श्री. संदीपराव देशमुख (रा. नाशिक)' },
+                    { label: 'कायमचा पत्ता', value: 'मु. पो. मुंगसे, ता. मालेगाव, जि. नाशिक' },
+                    { label: 'अपेक्षा', value: 'सुशिक्षित, सुसंस्कृत व समजूतदार जीवनसाथी' },
+                    { label: 'संपर्क मोबाईल', value: '9823000000' }
+                ];
+            }
+            renderBiodataCategoryInputs();
+            updateBiodataPreview();
+            showToast(type === 'bride' ? 'मुलीचा सॅम्पल बायोडेटा लोड झाला!' : 'मुलाचा सॅम्पल बायोडेटा लोड झाला!');
+        }
+
+        function setBiodataTheme(themeKey) {
+            activeBiodataTheme = themeKey;
+            updateBiodataPreview();
+        }
+
         function renderBiodataSection(container) {
+            const themeOpts = Object.entries(BIODATA_THEMES).map(([k, v]) =>
+                `<option value="${k}" ${k === activeBiodataTheme ? 'selected' : ''}>${v.name}</option>`
+            ).join('');
+
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
-                    <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4 max-h-[82vh] overflow-y-auto">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4 max-h-[84vh] overflow-y-auto">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                             <div>
-                                <h3 class="text-sm font-black text-rose-700">💍 लग्नाचा बायोडेटा माहिती</h3>
-                                <p class="text-[11px] text-slate-500">फील्ड्स ड्रॅग करा किंवा ↑ ↓ बटणाने वर-खाली लावा</p>
+                                <h3 class="text-sm font-black text-rose-700">💍 लग्नाचा बायोडेटा स्टुडिओ</h3>
+                                <p class="text-[11px] text-slate-500">डिझाईन थीम निवडा, सॅम्पल भरा किंवा फील्ड्स ड्रॅग करा</p>
                             </div>
-                            <label class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold cursor-pointer">
-                                📷 फोटो निवडा
+                            <label class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold cursor-pointer shadow-xs">
+                                📷 फोटो अपलोड
                                 <input type="file" accept="image/*" onchange="onBiodataPhotoUpload(event)" class="hidden">
                             </label>
+                        </div>
+
+                        <!-- Theme Selector & Quick Sample Buttons -->
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <div>
+                                <label class="font-extrabold text-slate-700">🎨 आकर्षक बॉर्डर व डिझाईन थीम निवडा:</label>
+                                <select onchange="setBiodataTheme(this.value)" class="mt-1 w-full px-3 py-2 rounded-xl border-2 border-rose-300 bg-white font-black text-slate-900">
+                                    ${themeOpts}
+                                </select>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="loadBiodataSample('groom')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold border border-indigo-200">👨 मुलाचा सॅम्पल भरा</button>
+                                <button type="button" onclick="loadBiodataSample('bride')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 font-extrabold border border-pink-200">👩 मुलीचा सॅम्पल भरा</button>
+                            </div>
                         </div>
 
                         <div class="p-3.5 rounded-2xl bg-rose-50/50 border border-rose-200 space-y-2.5">
@@ -2017,7 +2272,7 @@
 
                         <div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-2.5">
                             <div class="flex items-center justify-between">
-                                <span class="font-black text-amber-950 text-xs">२. कौटुंबिक व संपर्क माहिती (Family Details)</span>
+                                <span class="font-black text-amber-950 text-xs">२. कौटुंबिक व अपेक्षा माहिती (Family Details)</span>
                                 <button type="button" onclick="addBiodataField('family')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">+ नवीन फील्ड</button>
                             </div>
                             <div id="bio-family-list" class="space-y-2"></div>
@@ -2027,10 +2282,10 @@
                     <div class="lg:col-span-7 space-y-2.5">
                         <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-slate-200 no-print">
                             <span class="font-bold text-slate-700">लाईव्ह बायोडेटा A4 प्रिव्ह्यू</span>
-                            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold">🖨️ Print Biodata</button>
+                            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow">🖨️ Print / Save PDF</button>
                         </div>
                         <div class="bg-slate-200/70 p-3 sm:p-5 rounded-3xl flex justify-center">
-                            <div id="print-area" class="w-full max-w-[210mm] min-h-[297mm] bg-amber-50/40 border-8 border-double border-rose-800 p-8 sm:p-10 text-slate-900 font-notoserif shadow-xl"></div>
+                            <div id="print-area" class="w-full max-w-[210mm] min-h-[297mm] p-8 sm:p-11 font-notoserif shadow-xl transition-all"></div>
                         </div>
                     </div>
                 </div>
@@ -2111,11 +2366,13 @@
         function updateBiodataPreview() {
             const area = document.getElementById('print-area');
             if (!area) return;
+            const theme = BIODATA_THEMES[activeBiodataTheme] || BIODATA_THEMES.royal_maroon;
+            area.className = `w-full max-w-[210mm] min-h-[297mm] p-8 sm:p-11 font-notoserif shadow-xl ${theme.wrapperClass}`;
 
             const personalRows = biodataPersonalFields.filter(x => x.label || x.value).map((x, idx) => `
                 <tr>
                     <td class="py-1.5 font-bold w-44 align-top">${x.label}</td>
-                    <td class="py-1.5 ${idx === 0 ? 'font-bold text-rose-950' : ''}">: ${x.value}</td>
+                    <td class="py-1.5 ${idx === 0 ? 'font-bold text-lg ' + theme.headerColor : ''}">: ${x.value}</td>
                 </tr>
             `).join('');
 
@@ -2127,35 +2384,76 @@
             `).join('');
 
             area.innerHTML = `
-                <div class="text-center space-y-1 border-b-2 border-rose-800 pb-4 mb-5">
-                    <p class="text-sm font-bold text-rose-800">॥ श्री गणेशाय नमः ॥</p>
-                    <h2 class="text-2xl font-black text-rose-950 tracking-wide">परिचय पत्र (BIODATA)</h2>
+                <div class="text-center space-y-1.5 border-b-2 ${theme.accentBorder} pb-4 mb-5">
+                    <div class="text-2xl ${theme.headerColor}">ॐ</div>
+                    <p class="text-sm font-bold ${theme.headerColor}">॥ श्री गणेशाय नमः ॥</p>
+                    <h2 class="text-2xl font-black ${theme.headerColor} tracking-wider">परिचय पत्र (BIODATA)</h2>
                 </div>
                 <div class="mb-2">
-                    <h3 class="text-base font-bold text-rose-900 underline mb-2">वैयक्तिक माहिती</h3>
+                    <h3 class="text-sm font-bold mb-3 ${theme.subTitleBg}">वैयक्तिक माहिती</h3>
                     <div class="flex flex-col sm:flex-row justify-between gap-6 items-start">
                         <table class="w-full text-base">${personalRows}</table>
-                        ${biodataPhotoUrl ? `<img src="${biodataPhotoUrl}" class="w-36 h-44 object-cover rounded-xl border-4 border-rose-800 shrink-0">` : `<div class="w-36 h-44 border-2 border-dashed border-rose-400 rounded-xl flex items-center justify-center text-xs text-rose-700 shrink-0">फोटो</div>`}
+                        ${biodataPhotoUrl ? `<img src="${biodataPhotoUrl}" class="w-36 h-44 object-cover rounded-xl ${theme.photoBorder} shrink-0">` : `<div class="w-36 h-44 border-2 border-dashed ${theme.accentBorder} rounded-xl flex items-center justify-center text-xs ${theme.headerColor} shrink-0">फोटो</div>`}
                     </div>
                 </div>
-                <div class="mt-6 pt-4 border-t-2 border-rose-800">
-                    <h3 class="text-base font-bold text-rose-900 underline mb-2">कौटुंबिक व संपर्क माहिती</h3>
+                <div class="mt-6 pt-4 border-t-2 ${theme.accentBorder}">
+                    <h3 class="text-sm font-bold mb-3 ${theme.subTitleBg}">कौटुंबिक व संपर्क माहिती</h3>
                     <table class="w-full text-base">${familyRows}</table>
                 </div>
             `;
         }
 
-        // ================= 5. JOB CV STUDIO =================
+        // ================= 5. JOB CV STUDIO (3 PROFESSIONAL TEMPLATES + SAMPLE DATA) =================
+        let activeCvTemplate = 'modern_banner';
         let cvCustomFields = [
-            { label: 'Technical Skills', value: 'MS-CIT, Tally Prime, Typing (Marathi & English), Digital Seva Portal' },
-            { label: 'Languages Known', value: 'Marathi, Hindi, English' }
+            { label: 'Technical & Computer Skills', value: 'MS-CIT, Tally Prime with GST, Marathi & English Typing (30/40 WPM), Aaple Sarkar & CSC Portal Operations' },
+            { label: 'Personal Details', value: 'Date of Birth: 15/08/1998 | Languages: Marathi, Hindi, English | Marital Status: Unmarried' }
         ];
+
+        function loadCvSampleData(preset) {
+            if (preset === 'govt_clerk') {
+                document.getElementById('cv-name').value = 'PRIYA SUBHASH DESHMUKH';
+                document.getElementById('cv-contact').value = 'Mob: 9850123456 | Email: priya.deshmukh@email.com | Nashik, Maharashtra';
+                document.getElementById('cv-obj').value = 'Seeking an administrative / back-office executive role where my computer proficiency, documentation accuracy, and communication skills contribute to organizational success.';
+                document.getElementById('cv-edu').value = '• B.A. (Economics) — Savitribai Phule Pune University (First Class with Distinction)\n• H.S.C. — Maharashtra State Board (81.50%)\n• S.S.C. — Maharashtra State Board (86.20%)';
+                document.getElementById('cv-exp').value = '• 2 Years as Data Entry & Documentation Executive at Digital Seva Kendra.\n• Experienced in online form filling, MIS reporting, and customer support.';
+            } else {
+                document.getElementById('cv-name').value = 'SANKET RAJENDRA PATIL';
+                document.getElementById('cv-contact').value = 'Mob: 9876543210 | Email: sanket.patil@email.com | Nashik, Maharashtra';
+                document.getElementById('cv-obj').value = 'To work in a challenging and dynamic organization where I can utilize my accounting, IT, and management skills and grow professionally.';
+                document.getElementById('cv-edu').value = '• B.Com Graduate — Savitribai Phule Pune University (First Class)\n• H.S.C. — Maharashtra State Board (78%)\n• S.S.C. — Maharashtra State Board (84%)';
+                document.getElementById('cv-exp').value = '• 2 Years Experience as Accounts Assistant & Computer Operator.\n• Proficient in GST billing, Excel MIS, and client coordination.';
+            }
+            updateCvPreview();
+            showToast('सॅम्पल CV माहिती भरली गेली!');
+        }
+
+        function setCvTemplate(tpl) {
+            activeCvTemplate = tpl;
+            updateCvPreview();
+        }
 
         function renderCvSection(container) {
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
-                    <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
-                        <h3 class="text-sm font-black text-indigo-800">💼 जॉब रेझ्युमे / CV माहिती</h3>
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3 max-h-[84vh] overflow-y-auto">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-black text-indigo-800">💼 जॉब रेझ्युमे / CV स्टुडिओ</h3>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="loadCvSampleData('corporate')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold border border-indigo-200">Sample 1</button>
+                                <button type="button" onclick="loadCvSampleData('govt_clerk')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">Sample 2</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="font-bold text-slate-700">🎨 CV टेम्पलेट डिझाईन निवडा:</label>
+                            <select onchange="setCvTemplate(this.value)" class="mt-1 w-full px-3 py-2 rounded-xl border-2 border-indigo-300 bg-indigo-50/40 font-black text-slate-900">
+                                <option value="modern_banner" ${activeCvTemplate === 'modern_banner' ? 'selected' : ''}>१. Modern Indigo Banner CV (प्रोफेशनल)</option>
+                                <option value="classic_exec" ${activeCvTemplate === 'classic_exec' ? 'selected' : ''}>२. Classic Executive ATS CV (अधिकृत)</option>
+                                <option value="emerald_clean" ${activeCvTemplate === 'emerald_clean' ? 'selected' : ''}>३. Emerald Corporate Clean CV</option>
+                            </select>
+                        </div>
+
                         <div class="space-y-2">
                             <div><label class="font-bold">पूर्ण नाव</label><input type="text" id="cv-name" value="SANKET RAJENDRA PATIL" oninput="updateCvPreview()" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 font-bold"></div>
                             <div><label class="font-bold">मोबाईल, ईमेल व पत्ता</label><input type="text" id="cv-contact" value="Mob: 9876543210 | Email: sanket.patil@email.com | Nashik, Maharashtra" oninput="updateCvPreview()" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300"></div>
@@ -2176,10 +2474,10 @@
                     <div class="lg:col-span-7 space-y-2.5">
                         <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-slate-200 no-print">
                             <span class="font-bold text-slate-700">लाईव्ह CV प्रिव्ह्यू</span>
-                            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-extrabold">🖨️ Print CV</button>
+                            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-extrabold shadow">🖨️ Print CV</button>
                         </div>
                         <div class="bg-slate-200/70 p-3 sm:p-5 rounded-3xl flex justify-center">
-                            <div id="print-area" class="w-full max-w-[210mm] min-h-[297mm] bg-white p-8 sm:p-12 text-slate-900 shadow-xl"></div>
+                            <div id="print-area" class="w-full max-w-[210mm] min-h-[297mm] bg-white p-8 sm:p-11 text-slate-900 shadow-xl"></div>
                         </div>
                     </div>
                 </div>
@@ -2209,73 +2507,107 @@
         function updateCvPreview() {
             const area = document.getElementById('print-area');
             if (!area) return;
+            const nameVal = document.getElementById('cv-name')?.value || '';
+            const contactVal = document.getElementById('cv-contact')?.value || '';
+            const objVal = document.getElementById('cv-obj')?.value || '';
+            const eduVal = document.getElementById('cv-edu')?.value || '';
+            const expVal = document.getElementById('cv-exp')?.value || '';
+
+            let headerHtml = '';
+            let secHeadClass = 'text-sm font-black uppercase bg-slate-100 px-3 py-1.5 border-l-4 border-indigo-600 text-indigo-950';
+
+            if (activeCvTemplate === 'modern_banner') {
+                headerHtml = `
+                    <div class="rounded-2xl bg-indigo-950 text-white p-6">
+                        <h2 class="text-2xl font-black tracking-wide">${nameVal}</h2>
+                        <p class="text-xs text-indigo-200 font-semibold mt-1.5">${contactVal}</p>
+                    </div>
+                `;
+                secHeadClass = 'text-sm font-black uppercase bg-indigo-50 text-indigo-950 px-3 py-1.5 border-l-4 border-indigo-700';
+            } else if (activeCvTemplate === 'emerald_clean') {
+                headerHtml = `
+                    <div class="border-b-4 border-emerald-700 pb-4 bg-emerald-50/50 p-5 rounded-t-2xl">
+                        <h2 class="text-2xl font-black tracking-wide text-emerald-950">${nameVal}</h2>
+                        <p class="text-xs font-bold text-emerald-800 mt-1">${contactVal}</p>
+                    </div>
+                `;
+                secHeadClass = 'text-sm font-black uppercase bg-emerald-50 text-emerald-950 px-3 py-1.5 border-l-4 border-emerald-700';
+            } else {
+                headerHtml = `
+                    <div class="border-b-2 border-slate-900 pb-4">
+                        <h2 class="text-2xl font-black tracking-wide text-slate-900">${nameVal}</h2>
+                        <p class="text-xs font-semibold text-slate-600 mt-1">${contactVal}</p>
+                    </div>
+                `;
+                secHeadClass = 'text-sm font-black uppercase bg-slate-100 px-3 py-1.5 border-l-4 border-slate-900 text-slate-900';
+            }
+
             const customHtml = cvCustomFields.filter(x => x.label || x.value).map(x => `
                 <div class="mt-4">
-                    <h3 class="text-sm font-black uppercase bg-slate-100 px-3 py-1.5 border-l-4 border-indigo-600">${x.label}</h3>
-                    <p class="text-sm mt-2 px-1">${x.value}</p>
+                    <h3 class="${secHeadClass}">${x.label}</h3>
+                    <p class="text-sm mt-2 px-1 leading-relaxed">${x.value}</p>
                 </div>
             `).join('');
 
             area.innerHTML = `
-                <div class="border-b-2 border-slate-900 pb-4">
-                    <h2 class="text-2xl font-black tracking-wide text-slate-900">${document.getElementById('cv-name')?.value || ''}</h2>
-                    <p class="text-xs font-semibold text-slate-600 mt-1">${document.getElementById('cv-contact')?.value || ''}</p>
+                ${headerHtml}
+                <div class="mt-5">
+                    <h3 class="${secHeadClass}">Career Objective</h3>
+                    <p class="text-sm mt-2 px-1 leading-relaxed">${objVal}</p>
                 </div>
                 <div class="mt-5">
-                    <h3 class="text-sm font-black uppercase bg-slate-100 px-3 py-1.5 border-l-4 border-indigo-600">Career Objective</h3>
-                    <p class="text-sm mt-2 px-1">${document.getElementById('cv-obj')?.value || ''}</p>
+                    <h3 class="${secHeadClass}">Educational Qualification</h3>
+                    <pre class="text-sm mt-2 px-1 whitespace-pre-wrap font-sans leading-relaxed">${eduVal}</pre>
                 </div>
                 <div class="mt-5">
-                    <h3 class="text-sm font-black uppercase bg-slate-100 px-3 py-1.5 border-l-4 border-indigo-600">Educational Qualification</h3>
-                    <pre class="text-sm mt-2 px-1 whitespace-pre-wrap font-sans">${document.getElementById('cv-edu')?.value || ''}</pre>
-                </div>
-                <div class="mt-5">
-                    <h3 class="text-sm font-black uppercase bg-slate-100 px-3 py-1.5 border-l-4 border-indigo-600">Work Experience</h3>
-                    <pre class="text-sm mt-2 px-1 whitespace-pre-wrap font-sans">${document.getElementById('cv-exp')?.value || ''}</pre>
+                    <h3 class="${secHeadClass}">Work Experience</h3>
+                    <pre class="text-sm mt-2 px-1 whitespace-pre-wrap font-sans leading-relaxed">${expVal}</pre>
                 </div>
                 ${customHtml}
                 <div class="mt-12 pt-4 border-t border-slate-200 flex justify-between text-xs font-bold">
                     <span>Date: ${new Date().toLocaleDateString('en-GB')}</span>
-                    <span>Signature (${document.getElementById('cv-name')?.value || ''})</span>
+                    <span>Signature (${nameVal})</span>
                 </div>
             `;
         }
 
         // ================= 6. MULTI-CARD BATCH PVC & FULL-SIZE PRINT STUDIO =================
-        // Presets calibrated from sample PDFs:
-        // Ayushman NHA/BIS PDF: Front top-left (x:0.06, y:0.06, w:0.42, h:0.35), Back top-right (x:0.52, y:0.06, w:0.42, h:0.35)
-        // Protean e-PAN PDF: Bottom cut-out Front (x:0.06, y:0.69, w:0.41, h:0.25), Back (x:0.53, y:0.69, w:0.41, h:0.25)
-        // MahaSarathi & e-Aadhaar: Default bottom/standard PVC region + Full-Size A4 option for Aadhaar
+        // Calibrated exact coordinates for Indian Govt A4 PDFs (Ayushman, NSDL/Protean e-PAN, MahaSarathi, e-Aadhaar)
+        // Plus Interactive Visual Drag-Crop Overlay on Full PDF so you NEVER need to edit index.html again!
         const CARD_CROP_PRESETS = {
             ayushman: {
                 label: 'Ayushman Bharat Card (PM-JAY / MJPJAY)',
-                passHint: 'पासवर्ड नसतो (Direct PDF)',
-                front: { x: 0.055, y: 0.055, w: 0.425, h: 0.355 },
-                back:  { x: 0.520, y: 0.055, w: 0.425, h: 0.355 }
+                passHint: 'पासवर्ड नसतो (Direct PDF) — Landscape PDF मधून फक्त Front व Back अचूक क्रॉप',
+                front: { x: 0.132, y: 0.312, w: 0.362, h: 0.422 },
+                back:  { x: 0.525, y: 0.312, w: 0.362, h: 0.422 }
+            },
+            mahasarathi: {
+                label: 'महासारथी कार्ड (MahaSarathi — Portrait Top/Bottom)',
+                passHint: 'Password: नावाची पहिली ४ CAPITAL अक्षरे + जन्म वर्ष (AAAAYYYY, उदा. RAVI1998)',
+                front: { x: 0.060, y: 0.032, w: 0.815, h: 0.412 },
+                back:  { x: 0.060, y: 0.495, w: 0.815, h: 0.412 }
             },
             epan: {
                 label: 'e-PAN Card (NSDL Protean / UTI)',
-                passHint: 'Password: जन्मतारीख (DDMMYYYY, उदा. 01011990)',
-                front: { x: 0.058, y: 0.695, w: 0.412, h: 0.245 },
-                back:  { x: 0.530, y: 0.695, w: 0.412, h: 0.245 }
-            },
-            mahasarathi: {
-                label: 'महासारथी कार्ड (MahaSarathi)',
-                passHint: 'Password: नावाची पहिली ४ CAPITAL अक्षरे + जन्म वर्ष (AAAAYYYY, उदा. RAVI1998)',
-                front: { x: 0.055, y: 0.060, w: 0.425, h: 0.350 },
-                back:  { x: 0.520, y: 0.060, w: 0.425, h: 0.350 }
+                passHint: 'Password: जन्मतारीख (DDMMYYYY, उदा. 01011990) — खालच्या Cut रेषेखालील कार्ड',
+                front: { x: 0.145, y: 0.728, w: 0.395, h: 0.226 },
+                back:  { x: 0.556, y: 0.728, w: 0.395, h: 0.226 }
             },
             aadhaar: {
                 label: 'e-Aadhaar Card (PVC Size किंवा Full Size)',
                 passHint: 'Password: नावाची पहिली ४ CAPITAL अक्षरे + जन्म वर्ष (AAAAYYYY, उदा. RAVI1998)',
-                front: { x: 0.055, y: 0.680, w: 0.425, h: 0.265 },
-                back:  { x: 0.520, y: 0.680, w: 0.425, h: 0.265 }
+                front: { x: 0.048, y: 0.695, w: 0.440, h: 0.262 },
+                back:  { x: 0.512, y: 0.695, w: 0.440, h: 0.262 }
             }
         };
 
-        let batchCardItems = []; // { id, fileName, arrayBuffer, cardType, password, status, errorMsg, frontDataUrl, backDataUrl, fullPageDataUrl }
+        let batchCardItems = [];
         let activeCardPresetKey = 'ayushman';
-        let aadhaarPrintMode = 'pvc'; // 'pvc' | 'full'
+        let aadhaarPrintMode = 'pvc';
+        let activeCropState = {
+            front: { ...CARD_CROP_PRESETS.ayushman.front },
+            back:  { ...CARD_CROP_PRESETS.ayushman.back }
+        };
 
         function renderCardsSection(container) {
             container.innerHTML = `
@@ -2286,9 +2618,9 @@
                             <div class="md:col-span-4">
                                 <label class="font-extrabold text-slate-800">१. कार्ड प्रकार निवडा (Card Type)</label>
                                 <select id="card-preset-select" onchange="onCardPresetChanged()" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 font-black text-slate-900">
-                                    <option value="ayushman">🏥 Ayushman Bharat Card (PM-JAY)</option>
+                                    <option value="ayushman">🏥 Ayushman Bharat Card (PM-JAY / Landscape)</option>
+                                    <option value="mahasarathi">🏅 महासारथी कार्ड (MahaSarathi — Portrait Top/Bottom)</option>
                                     <option value="epan">🪪 e-PAN Card (NSDL / Protean)</option>
-                                    <option value="mahasarathi">🏅 महासारथी कार्ड (MahaSarathi)</option>
                                     <option value="aadhaar">🆔 e-Aadhaar Card (Full + PVC)</option>
                                 </select>
                             </div>
@@ -2312,15 +2644,14 @@
                                 ℹ️ पासवर्ड नसतो (Direct PDF) — एकाच वेळी १ ते १०+ PDF अपलोड करा.
                             </p>
 
-                            <!-- Aadhaar Full Size vs PVC Size Toggle -->
                             <div id="aadhaar-mode-wrap" class="hidden flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
                                 <button type="button" id="btn-aadhaar-pvc" onclick="setAadhaarPrintMode('pvc')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-extrabold">🪪 PVC Size (85.6×54mm)</button>
                                 <button type="button" id="btn-aadhaar-full" onclick="setAadhaarPrintMode('full')" class="px-3 py-1.5 rounded-lg text-slate-700 font-extrabold">📄 Full Size A4 Print</button>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="toggleFineTuneSliders()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold">
-                                    🎛️ Crop Fine-Tune
+                                <button type="button" onclick="toggleVisualCropCalibrator()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold border border-amber-300">
+                                    ✂️ Visual Crop Adjuster (माऊसने सेट करा)
                                 </button>
                                 <button type="button" onclick="clearBatchCardItems()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
                                     🗑️ सर्व काढा
@@ -2331,55 +2662,195 @@
                             </div>
                         </div>
 
-                        <!-- Fine-Tune Crop Sliders (Hidden by default, opens if user wants micro-adjustment) -->
-                        <div id="card-finetune-panel" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="font-black text-slate-800">🎛️ सूक्ष्म क्रॉप सेटिंग (Front & Back Coordinates %)</span>
-                                <button type="button" onclick="reprocessAllBatchCards()" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold">🔄 सर्व कार्ड्स पुन्हा क्रॉप करा</button>
+                        <!-- VISUAL INTERACTIVE CROP CALIBRATOR (DRAG GREEN/BLUE BOXES ON PDF PAGE) -->
+                        <div id="visual-crop-panel" class="hidden p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p class="font-black text-sm text-amber-300">✂️ Visual Crop Box — PDF वर हिरवा (Front) व निळा (Back) बॉक्स माऊसने ड्रॅग करा</p>
+                                    <p class="text-[11px] text-slate-300">बॉक्सच्या आतून पकडून हलवा किंवा खालच्या उजव्या कोपऱ्याने साईझ कमी-जास्त करा, आणि नंतर "सर्व कार्ड्सवर लागू करा" दाबा.</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="resetPresetCropCoords()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold">↺ Default Reset</button>
+                                    <button type="button" onclick="applyVisualCropToAllCards()" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">✅ सर्व कार्ड्सवर लागू करा</button>
+                                </div>
                             </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                <div><label class="font-bold">Front Top Y (%)</label><input type="number" step="0.5" id="ft-fy" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
-                                <div><label class="font-bold">Front Height (%)</label><input type="number" step="0.5" id="ft-fh" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
-                                <div><label class="font-bold">Front Left X (%)</label><input type="number" step="0.5" id="ft-fx" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
-                                <div><label class="font-bold">Back Left X (%)</label><input type="number" step="0.5" id="ft-bx" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
+
+                            <!-- Quick Sliders too -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-800 p-3 rounded-xl text-[11px]">
+                                <div>
+                                    <label class="font-bold text-emerald-300">वर-खाली (Top Y %): <span id="lbl-fy">30.5</span>%</label>
+                                    <input type="range" min="0" max="90" step="0.5" id="rng-fy" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-emerald-300">उंची (Height %): <span id="lbl-fh">31.5</span>%</label>
+                                    <input type="range" min="10" max="60" step="0.5" id="rng-fh" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-emerald-300">Front डावीकडून (X %): <span id="lbl-fx">5.2</span>%</label>
+                                    <input type="range" min="0" max="60" step="0.5" id="rng-fx" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                </div>
+                                <div>
+                                    <label class="font-bold text-sky-300">Back डावीकडून (X %): <span id="lbl-bx">51.3</span>%</label>
+                                    <input type="range" min="20" max="80" step="0.5" id="rng-bx" oninput="onCropSliderInput()" class="w-full accent-sky-400">
+                                </div>
+                            </div>
+
+                            <div class="flex justify-center overflow-auto max-h-[520px] bg-slate-950 p-3 rounded-xl">
+                                <div id="visual-crop-stage" class="relative inline-block select-none bg-white shadow-2xl" style="width: 460px;">
+                                    <img id="visual-crop-bg-img" class="w-full h-auto block pointer-events-none" alt="PDF Preview">
+                                    <!-- Green Front Crop Box -->
+                                    <div id="crop-box-front" class="absolute border-2 border-emerald-500 bg-emerald-500/20 cursor-move flex items-start justify-between p-1" style="left:5.2%; top:30.5%; width:43.5%; height:31.5%;">
+                                        <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">FRONT</span>
+                                        <div data-resize="front" class="w-3.5 h-3.5 bg-emerald-500 border border-white cursor-nwse-resize self-end"></div>
+                                    </div>
+                                    <!-- Blue Back Crop Box -->
+                                    <div id="crop-box-back" class="absolute border-2 border-sky-500 bg-sky-500/20 cursor-move flex items-start justify-between p-1" style="left:51.3%; top:30.5%; width:43.5%; height:31.5%;">
+                                        <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black">BACK</span>
+                                        <div data-resize="back" class="w-3.5 h-3.5 bg-sky-500 border border-white cursor-nwse-resize self-end"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Uploaded Files Queue (Individual Password Unlock if needed) -->
+                        <!-- Uploaded Files Queue -->
                         <div id="batch-cards-queue" class="space-y-2"></div>
                     </div>
 
-                    <!-- Ready-to-Print A4 Sheet Preview (5 PVC Cards per Page with Cutting Marks) -->
+                    <!-- Ready-to-Print A4 Sheet Preview -->
                     <div class="bg-slate-200/70 p-3 sm:p-6 rounded-3xl flex flex-col items-center">
                         <div id="print-area" class="w-full max-w-[210mm] space-y-6"></div>
                     </div>
                 </div>
             `;
+            initVisualCropDragHandlers();
             onCardPresetChanged();
             renderBatchCardSheetPreview();
         }
 
+        function syncCropBoxesToDom() {
+            const fBox = document.getElementById('crop-box-front');
+            const bBox = document.getElementById('crop-box-back');
+            if (fBox) {
+                fBox.style.left = (activeCropState.front.x * 100) + '%';
+                fBox.style.top = (activeCropState.front.y * 100) + '%';
+                fBox.style.width = (activeCropState.front.w * 100) + '%';
+                fBox.style.height = (activeCropState.front.h * 100) + '%';
+            }
+            if (bBox) {
+                bBox.style.left = (activeCropState.back.x * 100) + '%';
+                bBox.style.top = (activeCropState.back.y * 100) + '%';
+                bBox.style.width = (activeCropState.back.w * 100) + '%';
+                bBox.style.height = (activeCropState.back.h * 100) + '%';
+            }
+            const fy = document.getElementById('rng-fy');
+            const fh = document.getElementById('rng-fh');
+            const fx = document.getElementById('rng-fx');
+            const bx = document.getElementById('rng-bx');
+            if (fy) { fy.value = (activeCropState.front.y * 100).toFixed(1); document.getElementById('lbl-fy').textContent = fy.value; }
+            if (fh) { fh.value = (activeCropState.front.h * 100).toFixed(1); document.getElementById('lbl-fh').textContent = fh.value; }
+            if (fx) { fx.value = (activeCropState.front.x * 100).toFixed(1); document.getElementById('lbl-fx').textContent = fx.value; }
+            if (bx) { bx.value = (activeCropState.back.x * 100).toFixed(1); document.getElementById('lbl-bx').textContent = bx.value; }
+        }
+
+        function onCropSliderInput() {
+            const yVal = Number(document.getElementById('rng-fy').value) / 100;
+            const hVal = Number(document.getElementById('rng-fh').value) / 100;
+            const fxVal = Number(document.getElementById('rng-fx').value) / 100;
+            const bxVal = Number(document.getElementById('rng-bx').value) / 100;
+            activeCropState.front.y = yVal;
+            activeCropState.back.y = yVal;
+            activeCropState.front.h = hVal;
+            activeCropState.back.h = hVal;
+            activeCropState.front.x = fxVal;
+            activeCropState.back.x = bxVal;
+            syncCropBoxesToDom();
+        }
+
+        function initVisualCropDragHandlers() {
+            const stage = document.getElementById('visual-crop-stage');
+            const fBox = document.getElementById('crop-box-front');
+            const bBox = document.getElementById('crop-box-back');
+            if (!stage || !fBox || !bBox) return;
+
+            let dragMode = null; // 'move-front', 'move-back', 'resize-front', 'resize-back'
+            let startX = 0, startY = 0;
+            let origRect = null;
+
+            function onDown(e, side) {
+                e.preventDefault();
+                const isResize = e.target && e.target.getAttribute('data-resize') === side;
+                dragMode = (isResize ? 'resize-' : 'move-') + side;
+                const pt = e.touches ? e.touches[0] : e;
+                startX = pt.clientX;
+                startY = pt.clientY;
+                origRect = { ...activeCropState[side] };
+            }
+
+            function onMove(e) {
+                if (!dragMode) return;
+                const pt = e.touches ? e.touches[0] : e;
+                const rect = stage.getBoundingClientRect();
+                const dx = (pt.clientX - startX) / rect.width;
+                const dy = (pt.clientY - startY) / rect.height;
+                const side = dragMode.endsWith('front') ? 'front' : 'back';
+
+                if (dragMode.startsWith('move-')) {
+                    activeCropState[side].x = Math.max(0, Math.min(1 - origRect.w, origRect.x + dx));
+                    activeCropState[side].y = Math.max(0, Math.min(1 - origRect.h, origRect.y + dy));
+                } else {
+                    activeCropState[side].w = Math.max(0.12, Math.min(1 - origRect.x, origRect.w + dx));
+                    activeCropState[side].h = Math.max(0.10, Math.min(1 - origRect.y, origRect.h + dy));
+                }
+                syncCropBoxesToDom();
+            }
+
+            function onUp() { dragMode = null; }
+
+            fBox.addEventListener('mousedown', e => onDown(e, 'front'));
+            bBox.addEventListener('mousedown', e => onDown(e, 'back'));
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+
+            fBox.addEventListener('touchstart', e => onDown(e, 'front'), { passive: false });
+            bBox.addEventListener('touchstart', e => onDown(e, 'back'), { passive: false });
+            window.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onUp);
+        }
+
         function onCardPresetChanged() {
             activeCardPresetKey = document.getElementById('card-preset-select')?.value || 'ayushman';
-            const preset = CARD_CROP_PRESETS[activeCardPresetKey];
+            const preset = CARD_CROP_PRESETS[activeCardPresetKey] || CARD_CROP_PRESETS.ayushman;
+            activeCropState = {
+                front: { ...preset.front },
+                back:  { ...preset.back }
+            };
             const hintEl = document.getElementById('card-preset-hint');
             const aadhaarWrap = document.getElementById('aadhaar-mode-wrap');
-            if (hintEl && preset) hintEl.textContent = `ℹ️ ${preset.passHint}`;
+            if (hintEl) hintEl.textContent = `ℹ️ ${preset.passHint}`;
             if (aadhaarWrap) {
                 if (activeCardPresetKey === 'aadhaar') aadhaarWrap.classList.remove('hidden');
                 else aadhaarWrap.classList.add('hidden');
             }
-            // Populate fine-tune inputs
-            if (preset) {
-                const fy = document.getElementById('ft-fy');
-                const fh = document.getElementById('ft-fh');
-                const fx = document.getElementById('ft-fx');
-                const bx = document.getElementById('ft-bx');
-                if (fy) fy.value = (preset.front.y * 100).toFixed(1);
-                if (fh) fh.value = (preset.front.h * 100).toFixed(1);
-                if (fx) fx.value = (preset.front.x * 100).toFixed(1);
-                if (bx) bx.value = (preset.back.x * 100).toFixed(1);
+            syncCropBoxesToDom();
+        }
+
+        function resetPresetCropCoords() {
+            onCardPresetChanged();
+            applyVisualCropToAllCards();
+        }
+
+        function toggleVisualCropCalibrator() {
+            const panel = document.getElementById('visual-crop-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            const firstReady = batchCardItems.find(x => x.status === 'ready' && x.fullPageDataUrl);
+            const bgImg = document.getElementById('visual-crop-bg-img');
+            if (firstReady && bgImg) {
+                bgImg.src = firstReady.fullPageDataUrl;
+            } else if (!firstReady) {
+                showToast('आधी किमान १ PDF फाईल अपलोड करा म्हणजे तिचे पूर्ण पान इथे दिसेल!');
             }
+            syncCropBoxesToDom();
         }
 
         function setAadhaarPrintMode(mode) {
@@ -2393,27 +2864,6 @@
             renderBatchCardSheetPreview();
         }
 
-        function toggleFineTuneSliders() {
-            const panel = document.getElementById('card-finetune-panel');
-            if (panel) panel.classList.toggle('hidden');
-        }
-
-        function getActiveCropCoords(cardType) {
-            const base = CARD_CROP_PRESETS[cardType] || CARD_CROP_PRESETS.ayushman;
-            const fyEl = document.getElementById('ft-fy');
-            if (fyEl && cardType === activeCardPresetKey) {
-                const fy = Number(fyEl.value || base.front.y * 100) / 100;
-                const fh = Number(document.getElementById('ft-fh').value || base.front.h * 100) / 100;
-                const fx = Number(document.getElementById('ft-fx').value || base.front.x * 100) / 100;
-                const bx = Number(document.getElementById('ft-bx').value || base.back.x * 100) / 100;
-                return {
-                    front: { x: fx, y: fy, w: base.front.w, h: fh },
-                    back:  { x: bx, y: fy, w: base.back.w, h: fh }
-                };
-            }
-            return { front: base.front, back: base.back };
-        }
-
         async function processSingleCardPdfItem(item) {
             if (!window.pdfjsLib) return;
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -2424,7 +2874,7 @@
                 });
                 const pdf = await loadingTask.promise;
                 const page = await pdf.getPage(1);
-                const viewport = page.getViewport({ scale: 2.6 }); // Crisp 300-DPI-like clarity for PVC printing
+                const viewport = page.getViewport({ scale: 3.2 });
                 const fullCanvas = document.createElement('canvas');
                 fullCanvas.width = viewport.width;
                 fullCanvas.height = viewport.height;
@@ -2432,7 +2882,7 @@
 
                 item.fullPageDataUrl = fullCanvas.toDataURL('image/jpeg', 0.94);
 
-                const coords = getActiveCropCoords(item.cardType);
+                const coords = activeCropState;
                 // Crop Front
                 const fCanvas = document.createElement('canvas');
                 fCanvas.width = 1012;
@@ -2445,7 +2895,7 @@
                     fullCanvas.height * coords.front.h,
                     0, 0, 1012, 638
                 );
-                item.frontDataUrl = fCanvas.toDataURL('image/jpeg', 0.95);
+                item.frontDataUrl = fCanvas.toDataURL('image/png');
 
                 // Crop Back
                 const bCanvas = document.createElement('canvas');
@@ -2459,7 +2909,7 @@
                     fullCanvas.height * coords.back.h,
                     0, 0, 1012, 638
                 );
-                item.backDataUrl = bCanvas.toDataURL('image/jpeg', 0.95);
+                item.backDataUrl = bCanvas.toDataURL('image/png');
 
                 item.status = 'ready';
                 item.errorMsg = '';
@@ -2496,6 +2946,10 @@
                 batchCardItems.push(item);
             }
             ev.target.value = '';
+            const firstReady = batchCardItems.find(x => x.status === 'ready' && x.fullPageDataUrl);
+            const bgImg = document.getElementById('visual-crop-bg-img');
+            if (firstReady && bgImg) bgImg.src = firstReady.fullPageDataUrl;
+
             renderBatchCardsQueue();
             renderBatchCardSheetPreview();
             showToast('सर्व उपलब्ध कार्ड्स A4 शीटवर सेट झाली आहेत!');
@@ -2513,13 +2967,13 @@
             else showToast('चुकीचा पासवर्ड — पुन्हा तपासा!');
         }
 
-        async function reprocessAllBatchCards() {
+        async function applyVisualCropToAllCards() {
             for (const item of batchCardItems) {
                 await processSingleCardPdfItem(item);
             }
             renderBatchCardsQueue();
             renderBatchCardSheetPreview();
-            showToast('नवीन क्रॉप सेटिंगनुसार सर्व कार्ड्स अपडेट झाली!');
+            showToast('नवीन क्रॉप सेटिंग सर्व कार्ड्सवर लागू झाली!');
         }
 
         function removeBatchCardItem(itemId) {
@@ -2581,7 +3035,6 @@
                 return;
             }
 
-            // Full Size A4 Print Mode for Aadhaar
             if (activeCardPresetKey === 'aadhaar' && aadhaarPrintMode === 'full') {
                 area.innerHTML = readyCards.map((c, idx) => `
                     <div class="bg-white shadow-xl mx-auto p-4 ${idx < readyCards.length - 1 ? 'page-break-after' : ''}" style="width: 210mm; min-height: 296mm;">
@@ -2591,7 +3044,6 @@
                 return;
             }
 
-            // Batch PVC Mode: 5 Cards per A4 Sheet (85.6mm x 54mm Front + Back with scissor cut lines)
             const chunkSize = 5;
             const pages = [];
             for (let i = 0; i < readyCards.length; i += chunkSize) {
