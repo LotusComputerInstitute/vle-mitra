@@ -2,7 +2,7 @@
 <html lang="mr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>VLE MITRA — डिजिटल सेवा पोर्टल, CRM व दस्तावेज स्टुडिओ</title>
     <!-- Custom VLE MITRA SVG Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23bg)'/%3E%3Crect x='14' y='16' width='92' height='64' rx='12' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M42 94 H78 M60 80 V94' stroke='%23fbbf24' stroke-width='6' stroke-linecap='round'/%3E%3Ctext x='60' y='58' text-anchor='middle' fill='%23ffffff' font-size='32' font-weight='900' font-family='sans-serif'%3E%E0%A4%AE%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0%3C/text%3E%3Ccircle cx='96' cy='24' r='6' fill='%23fbbf24'/%3E%3C/svg%3E">
@@ -35,6 +35,26 @@
         }
         .soft-card:hover {
             transform: translateY(-2px);
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        img, svg, canvas, table, pre {
+            max-width: 100%;
+        }
+        /* Mobile Sidebar Responsive Behavior: Drawer on small screens (<768px), non-blocking column on desktop */
+        @media (max-width: 767px) {
+            #quick-nav-drawer:not(.hidden) {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                bottom: 0;
+                width: 272px;
+                max-width: 82vw;
+                z-index: 45;
+                box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+            }
         }
         @media print {
             body * { visibility: hidden !important; }
@@ -185,6 +205,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                             <h1 id="hdr-center-name" class="text-sm sm:text-base font-black text-white tracking-tight truncate">VLE MITRA डिजिटल सेवा केंद्र</h1>
+                            <img id="hdr-user-avatar" src="" alt="Avatar" class="hidden w-6 h-6 rounded-full object-cover border border-amber-300 shrink-0">
                             <span id="hdr-validity-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-black shrink-0">PRO</span>
                             <span class="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10px] font-bold shrink-0">
                                 आपले सरकार • CSC • DigiPay
@@ -533,6 +554,28 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                    <div class="flex items-center gap-3">
+                        <img id="set-profile-photo-preview" src="" alt="Profile Photo" class="hidden w-14 h-14 rounded-2xl object-cover border-2 border-emerald-600 shadow-xs">
+                        <div id="set-profile-photo-placeholder" class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-base border border-emerald-300">
+                            👤
+                        </div>
+                        <div>
+                            <p class="font-black text-slate-900 text-xs">केंद्र / VLE प्रोफाइल फोटो</p>
+                            <p class="text-[11px] text-slate-500">हेडर व प्रोफाइलवर दिसणारा फोटो निवडा</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer text-[11px]">
+                            📷 फोटो निवडा
+                            <input type="file" accept="image/*" onchange="onUserProfilePhotoUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="clearUserProfilePhoto()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">
+                            काढा
+                        </button>
+                    </div>
+                </div>
+
                 <div>
                     <label class="font-bold text-slate-700">केंद्राचे नाव</label>
                     <input type="text" id="set-center-name" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
@@ -562,6 +605,17 @@
                     <input type="text" id="set-dev-phone" placeholder="डेव्हलपर संपर्क नंबर" class="px-3 py-2 rounded-xl border border-slate-300">
                     <input type="email" id="set-dev-email" placeholder="डेव्हलपर ईमेल" class="px-3 py-2 rounded-xl border border-slate-300">
                     <input type="text" id="set-dev-brand" placeholder="संस्था / डेव्हलपर ब्रँड" class="px-3 py-2 rounded-xl border border-slate-300">
+                </div>
+            </div>
+
+            <div id="user-own-password-box" class="pt-3 border-t border-slate-100 space-y-2">
+                <p class="text-xs font-black text-emerald-900">🔑 स्वतःचा लॉगिन पासवर्ड बदला (Change User Password)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs items-center">
+                    <input type="password" id="set-user-old-pass" placeholder="सध्याचा पासवर्ड" class="px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+                    <input type="password" id="set-user-new-pass" placeholder="नवीन पासवर्ड" class="px-3 py-2 rounded-xl border border-emerald-400 font-bold">
+                    <button type="button" onclick="changeLoggedInVleUserPassword()" class="py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold">
+                        🔒 पासवर्ड बदला
+                    </button>
                 </div>
             </div>
 
@@ -644,6 +698,7 @@
         };
 
         window.cloudRegisteredUsers = [];
+        window.cloudAdminCreds = null;
         window.firestoreReady = false;
         window.firebaseLastError = "";
         let db = null;
@@ -712,7 +767,7 @@
                     setCloudSyncState(false, fetchErr?.message || "Firestore कनेक्शन त्रुटी");
                 }
 
-                // Real-time listener across all devices
+                // Real-time listener across all devices for VLE Users
                 onSnapshot(usersCol, (snapshot) => {
                     const list = [];
                     snapshot.forEach(d => list.push({ docId: d.id, ...d.data() }));
@@ -722,6 +777,20 @@
                 }, (err) => {
                     console.error("Firestore realtime listener error:", err);
                     setCloudSyncState(false, err?.message || "Realtime Sync Error");
+                });
+
+                // Real-time sync for Super Admin Credentials across all devices
+                const adminDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'admin_settings', 'super_admin');
+                onSnapshot(adminDocRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data && data.adminId && data.adminPass) {
+                            window.cloudAdminCreds = { adminId: data.adminId, adminPass: data.adminPass };
+                            localStorage.setItem('vle_mitra_admin_cred_v1', JSON.stringify(window.cloudAdminCreds));
+                        }
+                    }
+                }, (err) => {
+                    console.warn("Admin creds realtime listener warning:", err);
                 });
             } catch (e) {
                 console.error("Firebase init failed:", e);
@@ -738,6 +807,37 @@
             window.cloudRegisteredUsers = list;
             localStorage.setItem('vle_mitra_registered_users_cache', JSON.stringify(list));
             setCloudSyncState(true, "");
+        };
+
+        window.refreshCloudAdminCredsNow = async function() {
+            if (!db) return null;
+            const { getDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+            const adminDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'admin_settings', 'super_admin');
+            const snap = await getDoc(adminDocRef);
+            if (snap.exists()) {
+                const data = snap.data();
+                if (data && data.adminId && data.adminPass) {
+                    window.cloudAdminCreds = { adminId: data.adminId, adminPass: data.adminPass };
+                    localStorage.setItem('vle_mitra_admin_cred_v1', JSON.stringify(window.cloudAdminCreds));
+                    return window.cloudAdminCreds;
+                }
+            }
+            return null;
+        };
+
+        window.saveCloudAdminCreds = async function(credObj) {
+            localStorage.setItem('vle_mitra_admin_cred_v1', JSON.stringify(credObj));
+            window.cloudAdminCreds = credObj;
+            if (db) {
+                const adminDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'admin_settings', 'super_admin');
+                await setDoc(adminDocRef, {
+                    adminId: credObj.adminId,
+                    adminPass: credObj.adminPass,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } else {
+                throw new Error("Firestore DB उपलब्ध नाही — क्लाउडवर सेव्ह झाले नाही.");
+            }
         };
 
         window.saveCloudVleUser = async function(userObj) {
@@ -785,6 +885,7 @@
             phone: '7057163216',
             address: 'आपले सरकार सेवा केंद्र, महाराष्ट्र',
             cscId: 'CSC-MH-001',
+            profilePhoto: '',
             devName: 'रवि कन्नोर (Ravi Kannor)',
             devPhone: '7057163216',
             devEmail: 'lotuspan17@gmail.com',
@@ -805,13 +906,113 @@
             const hdrName = document.getElementById('hdr-center-name');
             const hdrSub = document.getElementById('hdr-center-sub');
             const banTitle = document.getElementById('banner-center-title');
+            const hdrAv = document.getElementById('hdr-user-avatar');
             if (hdrName) hdrName.textContent = p.centerName;
             if (hdrSub) hdrSub.textContent = `${p.address} • संपर्क: ${p.phone}`;
             if (banTitle) banTitle.textContent = `स्वागत आहे, ${p.centerName}!`;
+            if (hdrAv) {
+                if (p.profilePhoto) {
+                    hdrAv.src = p.profilePhoto;
+                    hdrAv.classList.remove('hidden');
+                } else {
+                    hdrAv.classList.add('hidden');
+                }
+            }
+        }
+
+        function syncModalProfilePhotoPreview(photoDataUrl) {
+            const img = document.getElementById('set-profile-photo-preview');
+            const ph = document.getElementById('set-profile-photo-placeholder');
+            if (!img || !ph) return;
+            if (photoDataUrl) {
+                img.src = photoDataUrl;
+                img.classList.remove('hidden');
+                ph.classList.add('hidden');
+            } else {
+                img.src = '';
+                img.classList.add('hidden');
+                ph.classList.remove('hidden');
+            }
+        }
+
+        function onUserProfilePhotoUpload(ev) {
+            const file = ev.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 240;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    const curr = getCenterProfile();
+                    curr.profilePhoto = compressedUrl;
+                    localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(curr));
+                    syncModalProfilePhotoPreview(compressedUrl);
+                    applyCenterProfileToUI();
+                    showToast('प्रोफाइल फोटो सेट झाला!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearUserProfilePhoto() {
+            const curr = getCenterProfile();
+            curr.profilePhoto = '';
+            localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(curr));
+            syncModalProfilePhotoPreview('');
+            applyCenterProfileToUI();
+            showToast('प्रोफाइल फोटो काढला.');
+        }
+
+        async function changeLoggedInVleUserPassword() {
+            const session = JSON.parse(sessionStorage.getItem(STORAGE_SESSION_KEY) || 'null');
+            if (!session || session.role !== 'user' || !session.userId) {
+                showToast('कृपया VLE User म्हणून लॉगिन करा (Super Admin साठी डाव्या पॅनेलचा वापर करा).');
+                return;
+            }
+            const oldPassInp = document.getElementById('set-user-old-pass')?.value.trim() || '';
+            const newPassInp = document.getElementById('set-user-new-pass')?.value.trim() || '';
+            if (!oldPassInp || !newPassInp) {
+                showToast('कृपया सध्याचा आणि नवीन पासवर्ड दोन्ही टाका!');
+                return;
+            }
+            if (typeof window.refreshCloudUsersNow === 'function') {
+                try { await window.refreshCloudUsersNow(); } catch (e) {}
+            }
+            const users = getAllRegisteredUsersList();
+            const uIdx = users.findIndex(u => (u.userId || '').toUpperCase() === session.userId.toUpperCase());
+            if (uIdx < 0) {
+                showToast('युजर रेकॉर्ड सापडले नाही!');
+                return;
+            }
+            if (users[uIdx].password !== oldPassInp) {
+                showToast('❌ सध्याचा पासवर्ड चुकीचा आहे!');
+                return;
+            }
+            const updatedUser = { ...users[uIdx], password: newPassInp };
+            try {
+                if (typeof window.saveCloudVleUser === 'function') {
+                    await window.saveCloudVleUser(updatedUser);
+                }
+                document.getElementById('set-user-old-pass').value = '';
+                document.getElementById('set-user-new-pass').value = '';
+                showToast('✅ तुमचा नवीन पासवर्ड यशस्वीरित्या बदलला गेला!');
+            } catch (err) {
+                showToast('⚠️ पासवर्ड बदलताना त्रुटी: ' + (err?.message || 'इंटरनेट तपासा'));
+            }
         }
 
         function openCenterModal() {
             const p = getCenterProfile();
+            syncModalProfilePhotoPreview(p.profilePhoto || '');
             document.getElementById('set-center-name').value = p.centerName || '';
             document.getElementById('set-vle-name').value = p.vleName || '';
             document.getElementById('set-center-phone').value = p.phone || '';
@@ -829,7 +1030,9 @@
         }
 
         function saveCenterProfile() {
+            const prevProf = getCenterProfile();
             const updated = {
+                profilePhoto: prevProf.profilePhoto || '',
                 centerName: document.getElementById('set-center-name').value.trim() || defaultProfile.centerName,
                 vleName: document.getElementById('set-vle-name').value.trim() || defaultProfile.vleName,
                 phone: document.getElementById('set-center-phone').value.trim() || defaultProfile.phone,
@@ -898,6 +1101,9 @@
         }
 
         function getAdminCreds() {
+            if (window.cloudAdminCreds && window.cloudAdminCreds.adminId && window.cloudAdminCreds.adminPass) {
+                return window.cloudAdminCreds;
+            }
             try {
                 const saved = JSON.parse(localStorage.getItem(STORAGE_ADMIN_CRED_KEY) || 'null');
                 return saved && saved.adminId ? saved : { adminId: 'admin', adminPass: '7057163216' };
@@ -924,9 +1130,12 @@
             }
         }
 
-        function handleSuperAdminLogin() {
+        async function handleSuperAdminLogin() {
             const idInput = document.getElementById('login-admin-id').value.trim();
             const passInput = document.getElementById('login-admin-pass').value.trim();
+            if (typeof window.refreshCloudAdminCredsNow === 'function') {
+                try { await window.refreshCloudAdminCredsNow(); } catch (e) {}
+            }
             const creds = getAdminCreds();
             if (idInput === creds.adminId && passInput === creds.adminPass) {
                 const session = { role: 'admin', userId: creds.adminId, name: 'Super Admin' };
@@ -935,7 +1144,7 @@
                 openSection('admin');
                 showToast('Super Admin Panel मध्ये स्वागत आहे!');
             } else {
-                showToast('चुकीचा Admin ID किंवा पासवर्ड!');
+                showToast('चुकीचा Admin ID किंवा पासवर्ड! (नवीनतम क्लाउड पासवर्ड तपासा)');
             }
         }
 
@@ -3559,12 +3768,20 @@
             document.getElementById('adm-u-valid').value = target;
         }
 
-        function updateSuperAdminCredentials() {
+        async function updateSuperAdminCredentials() {
             const adminId = document.getElementById('adm-own-id').value.trim();
             const adminPass = document.getElementById('adm-own-pass').value.trim();
             if (!adminId || !adminPass) { showToast('ID व पासवर्ड रिकामे ठेवू नका!'); return; }
-            localStorage.setItem(STORAGE_ADMIN_CRED_KEY, JSON.stringify({ adminId, adminPass }));
-            showToast('Super Admin पासवर्ड अपडेट झाला!');
+            try {
+                if (typeof window.saveCloudAdminCreds === 'function') {
+                    await window.saveCloudAdminCreds({ adminId, adminPass });
+                } else {
+                    localStorage.setItem(STORAGE_ADMIN_CRED_KEY, JSON.stringify({ adminId, adminPass }));
+                }
+                showToast('✅ Super Admin पासवर्ड क्लाउडवर सर्व डिव्हाइससाठी अपडेट झाला!');
+            } catch (err) {
+                showToast('⚠️ पासवर्ड सेव्ह त्रुटी: ' + (err?.message || 'Firestore तपासा'));
+            }
         }
 
         async function createOrUpdateVleUser() {
