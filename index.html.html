@@ -11,7 +11,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- PDF-Lib & PDF.js & SheetJS -->
@@ -21,12 +21,20 @@
 
     <style>
         body {
-            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, #f3f7fb 0%, #eef7f4 50%, #f6f4fb 100%);
             color: #0f172a;
         }
         .font-notoserif {
             font-family: 'Noto Serif Devanagari', Georgia, serif;
+        }
+        .soft-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .soft-card:hover {
+            transform: translateY(-2px);
         }
         @media print {
             body * { visibility: hidden !important; }
@@ -38,25 +46,27 @@
                 width: 100% !important;
                 box-shadow: none !important;
                 margin: 0 !important;
-                padding: 10mm !important;
+                padding: 6mm !important;
+                background: #ffffff !important;
             }
             .no-print { display: none !important; }
+            .page-break-after { page-break-after: always; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50">
+<body class="min-h-screen flex flex-col">
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-bold no-print">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
         <span id="toast-msg">संदेश</span>
     </div>
 
-    <!-- LOGIN GATE OVERLAY -->
-    <div id="auth-gate-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
+    <!-- CLEAN LOGIN GATE OVERLAY (NO DEVELOPER NAME ON LOGIN SCREEN) -->
+    <div id="auth-gate-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-900 via-teal-950 to-indigo-950 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white/95 backdrop-blur-xl rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-white/40 space-y-5">
             <div class="text-center space-y-1.5">
-                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-lg">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-lg">
                     <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M14 16L32 50L50 16H40.5L32 33.5L23.5 16H14Z" fill="white"/>
                         <circle cx="49" cy="15" r="5" fill="#FBBF24"/>
@@ -67,7 +77,7 @@
             </div>
 
             <!-- Login Mode Tabs -->
-            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 text-xs font-extrabold">
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 text-xs font-extrabold">
                 <button type="button" id="tab-login-vle" onclick="switchLoginTab('vle')" class="py-2.5 rounded-xl bg-white text-emerald-700 shadow-xs transition">
                     👤 VLE User लॉगिन
                 </button>
@@ -77,39 +87,38 @@
             </div>
 
             <!-- VLE User Login Form -->
-            <div id="form-login-vle" class="space-y-3 text-xs">
+            <div id="form-login-vle" class="space-y-3.5 text-xs">
                 <div>
                     <label class="font-bold text-slate-700">VLE User ID</label>
-                    <input type="text" id="login-vle-id" placeholder="उदा. VLE101" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold uppercase focus:border-emerald-600 outline-none">
+                    <input type="text" id="login-vle-id" placeholder="उदा. VLE101" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold uppercase focus:border-emerald-600 outline-none bg-slate-50/60">
                 </div>
                 <div>
                     <label class="font-bold text-slate-700">Password</label>
-                    <input type="password" id="login-vle-pass" placeholder="तुमचा पासवर्ड टाका" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:border-emerald-600 outline-none">
+                    <input type="password" id="login-vle-pass" placeholder="तुमचा पासवर्ड टाका" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:border-emerald-600 outline-none bg-slate-50/60">
                 </div>
                 <div id="login-vle-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs"></div>
-                <button type="button" onclick="handleVleUserLogin()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+                <button type="button" id="btn-vle-login" onclick="handleVleUserLogin()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-md transition">
                     🔐 पोर्टलमध्ये लॉगिन करा
                 </button>
-                <div class="pt-3 border-t border-slate-100 text-center text-[11px] text-slate-500 space-y-1">
-                    <p>नवीन User ID व Password मिळवण्यासाठी संपर्क करा:</p>
-                    <p class="font-extrabold text-slate-800">रवि कन्नोर (Ravi Kannor) • मो. 7057163216</p>
-                    <a href="https://wa.me/917057163216?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%B0%E0%A4%B5%E0%A5%80%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20VLE%20MITRA%20%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A4%B2%E0%A4%9A%E0%A4%BE%20%E0%A4%A8%E0%A4%B5%E0%A5%80%E0%A4%A8%20User%20ID%20%E0%A4%B5%20Password%20%E0%A4%B9%E0%A4%B5%E0%A4%BE%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold mt-1">
-                        💬 WhatsApp वर ID मागवा
+                <div class="pt-3 border-t border-slate-100 text-center text-[11px] text-slate-500 space-y-1.5">
+                    <p>नवीन User ID व Password मिळवण्यासाठी सपोर्ट टीमशी संपर्क करा</p>
+                    <a href="https://wa.me/917057163216?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20VLE%20MITRA%20%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A4%B2%E0%A4%9A%E0%A4%BE%20%E0%A4%A8%E0%A4%B5%E0%A5%80%E0%A4%A8%20User%20ID%20%E0%A4%B5%20Password%20%E0%A4%B9%E0%A4%B5%E0%A4%BE%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold border border-emerald-200 transition">
+                        💬 WhatsApp वर नवीन ID मागवा
                     </a>
                 </div>
             </div>
 
             <!-- Super Admin Login Form -->
-            <div id="form-login-admin" class="hidden space-y-3 text-xs">
+            <div id="form-login-admin" class="hidden space-y-3.5 text-xs">
                 <div>
                     <label class="font-bold text-slate-700">Admin ID</label>
-                    <input type="text" id="login-admin-id" placeholder="Admin ID टाका" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:border-indigo-600 outline-none">
+                    <input type="text" id="login-admin-id" placeholder="Admin ID टाका" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:border-indigo-600 outline-none bg-slate-50/60">
                 </div>
                 <div>
                     <label class="font-bold text-slate-700">Admin Password</label>
-                    <input type="password" id="login-admin-pass" placeholder="Admin पासवर्ड टाका" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:border-indigo-600 outline-none">
+                    <input type="password" id="login-admin-pass" placeholder="Admin पासवर्ड टाका" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:border-indigo-600 outline-none bg-slate-50/60">
                 </div>
-                <button type="button" onclick="handleSuperAdminLogin()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+                <button type="button" onclick="handleSuperAdminLogin()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm shadow-md transition">
                     🛡️ Super Admin Panel उघडा
                 </button>
             </div>
@@ -117,15 +126,14 @@
     </div>
 
     <!-- Top Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-lg border-b border-slate-200/80 shadow-2xs no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <!-- 3-Line Menu Button -->
-                <button type="button" onclick="toggleQuickNavDrawer()" title="सर्व विभाग मेनू" class="p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-800 border border-slate-200 transition">
+                <button type="button" onclick="toggleQuickNavDrawer()" title="सर्व विभाग मेनू" class="p-2.5 rounded-xl bg-slate-100/90 hover:bg-emerald-50 hover:text-emerald-700 text-slate-800 border border-slate-200/80 transition">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
                 <div onclick="goHome()" class="cursor-pointer flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shrink-0">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
                         <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M14 16L32 50L50 16H40.5L32 33.5L23.5 16H14Z" fill="white"/>
                             <circle cx="49" cy="15" r="5" fill="#FBBF24"/>
@@ -134,10 +142,10 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 id="hdr-center-name" class="text-sm sm:text-base font-black text-slate-900 tracking-tight">VLE MITRA डिजिटल सेवा केंद्र</h1>
-                            <span id="hdr-validity-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">PRO</span>
+                            <span id="hdr-validity-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">PRO</span>
                         </div>
                         <p id="hdr-center-sub" class="text-[11px] sm:text-xs text-slate-500 font-medium truncate max-w-[220px] sm:max-w-md">
-                            आपले सरकार सेवा केंद्र, महाराष्ट्र • संपर्क: 7057163216
+                            आपले सरकार सेवा केंद्र, महाराष्ट्र
                         </p>
                     </div>
                 </div>
@@ -151,7 +159,7 @@
                 <button type="button" onclick="goHome()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
                     <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-600"></i> Dashboard
                 </button>
-                <button type="button" onclick="openCenterModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+                <button type="button" onclick="openCenterModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold shadow-sm transition">
                     <i data-lucide="settings" class="w-4 h-4"></i>
                     <span class="hidden md:inline">माझे केंद्र & बॅकअप</span>
                 </button>
@@ -166,7 +174,7 @@
     <div id="quick-nav-drawer" class="fixed inset-0 z-50 hidden no-print">
         <div onclick="closeQuickNavDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
         <aside class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl border-r border-slate-200 flex flex-col overflow-y-auto">
-            <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-emerald-700 text-white">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-emerald-600 to-teal-700 text-white">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center font-black">V</div>
                     <div>
@@ -184,7 +192,6 @@
                     <i data-lucide="home" class="w-4 h-4 text-emerald-600"></i> मुख्य डॅशबोर्ड (Home)
                 </button>
 
-                <!-- 1. CRM -->
                 <div class="space-y-1">
                     <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">१. CRM व रोजचा हिशोब</p>
                     <button type="button" onclick="openSection('crm'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-slate-800 font-bold">
@@ -195,7 +202,6 @@
                     </button>
                 </div>
 
-                <!-- 2. Documents -->
                 <div class="space-y-1">
                     <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-amber-700">२. अर्ज, बायोडेटा व CV</p>
                     <button type="button" onclick="openSection('affidavit'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-amber-50 text-slate-800 font-bold">
@@ -209,37 +215,37 @@
                     </button>
                 </div>
 
-                <!-- 3. Cards & Photo -->
                 <div class="space-y-1">
-                    <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-blue-700">३. कार्ड प्रिंट व पासपोर्ट फोटो</p>
+                    <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-blue-700">३. स्मार्ट कार्ड प्रिंट व टूल्स</p>
                     <button type="button" onclick="openSection('cards'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-blue-50 text-slate-800 font-bold">
-                        <i data-lucide="credit-card" class="w-4 h-4 text-blue-600"></i> Mahasarathi, Ayushman, PAN, Aadhaar
+                        <i data-lucide="credit-card" class="w-4 h-4 text-blue-600"></i> Multi-Card Batch PVC & Aadhaar Print
                     </button>
                     <button type="button" onclick="openSection('passport'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-sky-50 text-slate-800 font-bold">
                         <i data-lucide="grid" class="w-4 h-4 text-sky-600"></i> पासपोर्ट फोटो शीट (A4 Print)
                     </button>
-                </div>
-
-                <!-- 4. Photo & PDF Tools -->
-                <div class="space-y-1">
-                    <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-purple-700">४. फोटो व PDF टूल्स</p>
                     <button type="button" onclick="openSection('resize'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-purple-50 text-slate-800 font-bold">
                         <i data-lucide="crop" class="w-4 h-4 text-purple-600"></i> Photo & Sign KB Resizer
                     </button>
                     <button type="button" onclick="openSection('nsdlcrop'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-orange-50 text-slate-800 font-bold">
-                        <i data-lucide="scissors" class="w-4 h-4 text-orange-600"></i> NSDL / UTI PDF Cropper
+                        <i data-lucide="scissors" class="w-4 h-4 text-orange-600"></i> NSDL / UTI PDF Photo & Sign Cropper
                     </button>
                     <button type="button" onclick="openSection('pdftools'); closeQuickNavDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-800 font-bold">
-                        <i data-lucide="layers" class="w-4 h-4 text-slate-600"></i> PDF Merge, Compress & B&W Scan
+                        <i data-lucide="layers" class="w-4 h-4 text-slate-600"></i> PDF Merge & B&W Scan PDF
                     </button>
                 </div>
 
-                <!-- Info & Admin -->
+                <div class="space-y-1 pt-2 border-t border-slate-100">
+                    <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-purple-700">४. इतर सुविधा पोर्टल</p>
+                    <a href="https://lotusiti-pi.vercel.app/" target="_blank" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold">
+                        <i data-lucide="external-link" class="w-4 h-4 text-amber-600"></i> Farmer ID & कामगार कार्ड पोर्टल ↗
+                    </a>
+                </div>
+
                 <div class="space-y-1 pt-2 border-t border-slate-100">
                     <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">माहिती व कंट्रोल</p>
                     <button type="button" id="drawer-admin-btn" onclick="openSection('admin'); closeQuickNavDrawer();" class="hidden w-full text-left px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 text-xs font-extrabold">🛡️ Super Admin Panel</button>
                     <button type="button" onclick="openInfoPage('about'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">About Us</button>
-                    <button type="button" onclick="openInfoPage('contact'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Contact Us (Developer)</button>
+                    <button type="button" onclick="openInfoPage('contact'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Contact Us</button>
                     <button type="button" onclick="openInfoPage('disclaimer'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Disclaimer & Privacy</button>
                     <button type="button" onclick="openInfoPage('sitemap'); closeQuickNavDrawer();" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700">Sitemap</button>
                     <button type="button" onclick="logoutCurrentSession(); closeQuickNavDrawer();" class="w-full text-left px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-extrabold mt-1">🚪 लॉगआउट करा (Logout)</button>
@@ -252,49 +258,49 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
         <!-- HOME DASHBOARD VIEW -->
-        <div id="home-view" class="space-y-7">
-            <!-- Green Welcome & Quick Stats Banner -->
-            <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-700 text-white p-5 sm:p-7 shadow-lg relative overflow-hidden">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                    <div class="space-y-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+        <div id="home-view" class="space-y-8">
+            <!-- Soft Colourful Hero Banner -->
+            <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold">
                             ⚡ महाराष्ट्र आपले सरकार व CSC डिजिटल सेवा स्टुडिओ
                         </span>
                         <h2 id="banner-center-title" class="text-xl sm:text-2xl font-black tracking-tight">
                             स्वागत आहे, VLE MITRA डिजिटल सेवा केंद्र!
                         </h2>
-                        <p class="text-xs sm:text-sm text-emerald-100 max-w-2xl">
-                            ग्राहक नोंदणी, एका क्लिकवर पावती (Print / PDF / WhatsApp), उधारी खतावणी, मराठी-इंग्रजी प्रतिज्ञापत्रे, बायोडेटा, CV आणि फोटो-PDF टूल्स एकाच ठिकाणी.
+                        <p class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl leading-relaxed">
+                            ग्राहक नोंदणी, एक-क्लिक पावती (Print / PDF / WhatsApp), उधारी खतावणी, मराठी-इंग्रजी प्रतिज्ञापत्रे, बायोडेटा, CV आणि Ayushman, e-PAN, महासारथी व e-Aadhaar ऑटो-क्रॉप PVC प्रिंट स्टुडिओ.
                         </p>
                     </div>
-                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-                        <div class="bg-white/15 backdrop-blur rounded-2xl p-3 text-center min-w-[90px]">
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 shrink-0">
+                        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 text-center min-w-[95px]">
                             <p class="text-[11px] text-emerald-100 font-semibold">एकूण ग्राहक</p>
-                            <p id="stat-total-customers" class="text-lg sm:text-xl font-black mt-0.5">0</p>
+                            <p id="stat-total-customers" class="text-lg sm:text-2xl font-black mt-0.5">0</p>
                         </div>
-                        <div class="bg-white/15 backdrop-blur rounded-2xl p-3 text-center min-w-[90px]">
+                        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 text-center min-w-[95px]">
                             <p class="text-[11px] text-emerald-100 font-semibold">आजची जमा</p>
-                            <p id="stat-today-credit" class="text-lg sm:text-xl font-black mt-0.5">₹0</p>
+                            <p id="stat-today-credit" class="text-lg sm:text-2xl font-black mt-0.5">₹0</p>
                         </div>
-                        <div class="bg-white/15 backdrop-blur rounded-2xl p-3 text-center min-w-[90px]">
+                        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 text-center min-w-[95px]">
                             <p class="text-[11px] text-emerald-100 font-semibold">बाकी उधारी</p>
-                            <p id="stat-total-due" class="text-lg sm:text-xl font-black text-amber-200 mt-0.5">₹0</p>
+                            <p id="stat-total-due" class="text-lg sm:text-2xl font-black text-amber-200 mt-0.5">₹0</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- PRIORITY #1: SMART VLE CRM & KHATA -->
-            <section class="space-y-3">
+            <!-- SECTION 1: SMART VLE CRM & KHATA -->
+            <section class="p-5 sm:p-6 rounded-3xl bg-emerald-50/60 border border-emerald-200/80 space-y-4">
                 <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-black">प्राधान्य #१</span>
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-[11px] font-black shadow-2xs">विभाग #१ • CRM</span>
                         <h3 class="text-base sm:text-lg font-black text-slate-900">ग्राहक व्यवस्थापन व रोजचा हिशोब (Smart VLE CRM)</h3>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div onclick="openSection('crm')" class="cursor-pointer group bg-white rounded-3xl p-5 border-2 border-emerald-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition flex items-start gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <div onclick="openSection('crm')" class="soft-card cursor-pointer group rounded-3xl p-5 border-2 border-emerald-200 hover:border-emerald-500 shadow-xs hover:shadow-md flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
                             <i data-lucide="users" class="w-7 h-7"></i>
                         </div>
                         <div class="space-y-1 flex-1">
@@ -308,8 +314,8 @@
                         </div>
                     </div>
 
-                    <div onclick="openSection('ledger')" class="cursor-pointer group bg-white rounded-3xl p-5 border border-slate-200 hover:border-teal-500 shadow-sm hover:shadow-md transition flex items-start gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <div onclick="openSection('ledger')" class="soft-card cursor-pointer group rounded-3xl p-5 border border-teal-200 hover:border-teal-500 shadow-xs hover:shadow-md flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-100 to-cyan-100 text-teal-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
                             <i data-lucide="book-open" class="w-7 h-7"></i>
                         </div>
                         <div class="space-y-1 flex-1">
@@ -326,83 +332,110 @@
             </section>
 
             <!-- SECTION 2: AFFIDAVITS, BIODATA & CV -->
-            <section class="space-y-3">
-                <h3 class="text-base sm:text-lg font-black text-slate-900">२. सरकारी अर्ज, लग्नाचा बायोडेटा व जॉब CV स्टुडिओ</h3>
+            <section class="p-5 sm:p-6 rounded-3xl bg-amber-50/50 border border-amber-200/80 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-xl bg-amber-500 text-white text-[11px] font-black shadow-2xs">विभाग #२ • दस्तऐवज</span>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">सरकारी अर्ज, लग्नाचा बायोडेटा व जॉब CV स्टुडिओ</h3>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div onclick="openSection('affidavit')" class="cursor-pointer group bg-white rounded-3xl p-5 border border-slate-200 hover:border-amber-500 shadow-sm hover:shadow-md transition space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
+                    <div onclick="openSection('affidavit')" class="soft-card cursor-pointer group rounded-3xl p-5 border border-amber-200 hover:border-amber-500 shadow-xs hover:shadow-md space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:scale-105 transition">
                             <i data-lucide="file-text" class="w-6 h-6"></i>
                         </div>
                         <div>
                             <h4 class="text-sm sm:text-base font-black text-slate-900">सरकारी प्रतिज्ञापत्रे व अर्ज</h4>
-                            <p class="text-xs text-slate-600 mt-1">मराठी + English मध्ये उत्पन्न, जात/NCL, वय/अधिवास, रेशन, बँक व इतर रेडीमेड फॉरमॅट्स (३६ जिल्हे व गावे लिस्टसह).</p>
+                            <p class="text-xs text-slate-600 mt-1">मराठी + English मध्ये उत्पन्न, जात/NCL, वय/अधिवास, रेशन व इतर रेडीमेड फॉरमॅट्स.</p>
                         </div>
                     </div>
 
-                    <div onclick="openSection('biodata')" class="cursor-pointer group bg-white rounded-3xl p-5 border border-slate-200 hover:border-rose-500 shadow-sm hover:shadow-md transition space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:scale-105 transition">
+                    <div onclick="openSection('biodata')" class="soft-card cursor-pointer group rounded-3xl p-5 border border-rose-200 hover:border-rose-500 shadow-xs hover:shadow-md space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center group-hover:scale-105 transition">
                             <i data-lucide="heart" class="w-6 h-6"></i>
                         </div>
                         <div>
                             <h4 class="text-sm sm:text-base font-black text-slate-900">मराठी लग्नाचा बायोडेटा</h4>
-                            <p class="text-xs text-slate-600 mt-1">पारंपरिक व आधुनिक बॉर्डर डिझाइन, फोटो अपलोड आणि हवे ते नवीन कस्टम फील्ड्स जोडण्याची सोय.</p>
+                            <p class="text-xs text-slate-600 mt-1">पारंपरिक बॉर्डर डिझाइन, फोटो अपलोड, कस्टम फील्ड्स जोडणे व वर-खाली क्रम बदलणे.</p>
                         </div>
                     </div>
 
-                    <div onclick="openSection('cv')" class="cursor-pointer group bg-white rounded-3xl p-5 border border-slate-200 hover:border-indigo-500 shadow-sm hover:shadow-md transition space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition">
+                    <div onclick="openSection('cv')" class="soft-card cursor-pointer group rounded-3xl p-5 border border-indigo-200 hover:border-indigo-500 shadow-xs hover:shadow-md space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center group-hover:scale-105 transition">
                             <i data-lucide="briefcase" class="w-6 h-6"></i>
                         </div>
                         <div>
                             <h4 class="text-sm sm:text-base font-black text-slate-900">जॉब रेझ्युमे / CV स्टुडिओ</h4>
-                            <p class="text-xs text-slate-600 mt-1">प्रोफेशनल CV टेम्पलेट्स, कस्टम फील्ड्स जोडण्याची सोय आणि थेट A4 प्रिंट/PDF एक्सपोर्ट.</p>
+                            <p class="text-xs text-slate-600 mt-1">प्रोफेशनल CV टेम्पलेट्स, कस्टम सेक्शन जोडण्याची सोय आणि थेट A4 प्रिंट एक्सपोर्ट.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SECTION 3: CARDS & PHOTO/PDF TOOLS -->
-            <section class="space-y-3">
-                <h3 class="text-base sm:text-lg font-black text-slate-900">३. स्मार्ट कार्ड प्रिंट, पासपोर्ट फोटो व PDF टूल्स</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-                    <div onclick="openSection('cards')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-500 shadow-xs hover:shadow-md transition text-center space-y-2">
-                        <div class="w-11 h-11 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <i data-lucide="credit-card" class="w-5 h-5"></i>
+            <!-- SECTION 3: MULTI-CARD BATCH PVC STUDIO & PHOTO/PDF TOOLS -->
+            <section class="p-5 sm:p-6 rounded-3xl bg-sky-50/60 border border-sky-200/80 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-xl bg-blue-600 text-white text-[11px] font-black shadow-2xs">विभाग #३ • स्मार्ट प्रिंट</span>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">स्मार्ट कार्ड प्रिंट स्टुडिओ, पासपोर्ट फोटो व PDF टूल्स</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                    <div onclick="openSection('cards')" class="soft-card cursor-pointer lg:col-span-2 rounded-2xl p-4 border-2 border-blue-300 hover:border-blue-600 shadow-xs hover:shadow-md flex items-center gap-3.5 bg-gradient-to-br from-white to-blue-50/70">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow">
+                            <i data-lucide="credit-card" class="w-6 h-6"></i>
                         </div>
-                        <h4 class="text-xs sm:text-sm font-black text-slate-900">ID कार्ड प्रिंट</h4>
-                        <p class="text-[11px] text-slate-500">Ayushman, PAN, Aadhaar, Mahasarathi</p>
+                        <div class="space-y-0.5">
+                            <div class="flex items-center gap-1.5">
+                                <h4 class="text-xs sm:text-sm font-black text-slate-900">Multi-Card Batch PVC & Aadhaar Print</h4>
+                                <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[9px] font-black">NEW</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600">Ayushman, e-PAN, महासारथी व e-Aadhaar (Full + PVC) — एका A4 शीटवर ५ कार्ड्स ऑटो क्रॉप!</p>
+                        </div>
                     </div>
 
-                    <div onclick="openSection('passport')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-sky-500 shadow-xs hover:shadow-md transition text-center space-y-2">
-                        <div class="w-11 h-11 mx-auto rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <div onclick="openSection('passport')" class="soft-card cursor-pointer rounded-2xl p-4 border border-sky-200 hover:border-sky-500 shadow-xs hover:shadow-md text-center space-y-1.5">
+                        <div class="w-10 h-10 mx-auto rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center">
                             <i data-lucide="grid" class="w-5 h-5"></i>
                         </div>
                         <h4 class="text-xs sm:text-sm font-black text-slate-900">पासपोर्ट फोटो शीट</h4>
                         <p class="text-[11px] text-slate-500">A4 शीटवर ६ ते ३० फोटो प्रिंट</p>
                     </div>
 
-                    <div onclick="openSection('resize')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-purple-500 shadow-xs hover:shadow-md transition text-center space-y-2">
-                        <div class="w-11 h-11 mx-auto rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                    <div onclick="openSection('resize')" class="soft-card cursor-pointer rounded-2xl p-4 border border-purple-200 hover:border-purple-500 shadow-xs hover:shadow-md text-center space-y-1.5">
+                        <div class="w-10 h-10 mx-auto rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
                             <i data-lucide="crop" class="w-5 h-5"></i>
                         </div>
                         <h4 class="text-xs sm:text-sm font-black text-slate-900">Photo & Sign KB</h4>
                         <p class="text-[11px] text-slate-500">फक्त Photo व Sign अचूक KB मध्ये</p>
                     </div>
 
-                    <div onclick="openSection('nsdlcrop')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-orange-500 shadow-xs hover:shadow-md transition text-center space-y-2">
-                        <div class="w-11 h-11 mx-auto rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                    <div onclick="openSection('nsdlcrop')" class="soft-card cursor-pointer rounded-2xl p-4 border border-orange-200 hover:border-orange-500 shadow-xs hover:shadow-md text-center space-y-1.5">
+                        <div class="w-10 h-10 mx-auto rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center">
                             <i data-lucide="scissors" class="w-5 h-5"></i>
                         </div>
-                        <h4 class="text-xs sm:text-sm font-black text-slate-900">NSDL / UTI PDF Crop</h4>
-                        <p class="text-[11px] text-slate-500">PDF मधून फोटो व सही क्रॉप करा</p>
+                        <h4 class="text-xs sm:text-sm font-black text-slate-900">NSDL / UTI & PDF</h4>
+                        <p class="text-[11px] text-slate-500">PAN Crop व PDF Merge / B&W</p>
                     </div>
+                </div>
+            </section>
 
-                    <div onclick="openSection('pdftools')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-slate-700 shadow-xs hover:shadow-md transition text-center space-y-2">
-                        <div class="w-11 h-11 mx-auto rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center">
-                            <i data-lucide="layers" class="w-5 h-5"></i>
+            <!-- SECTION 4: OTHER SERVICES / FARMER ID & KAMGAR PORTAL ADVERTISEMENT -->
+            <section class="rounded-3xl bg-gradient-to-r from-indigo-900 via-purple-900 to-fuchsia-900 text-white p-6 sm:p-7 shadow-xl border border-purple-400/30">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">🌟 आमच्या इतर खास VLE सुविधा</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-purple-100 text-[11px] font-bold">Fast Bulk Smart Card Portal</span>
                         </div>
-                        <h4 class="text-xs sm:text-sm font-black text-slate-900">PDF & Xerox Tools</h4>
-                        <p class="text-[11px] text-slate-500">Merge, Compress & Photo to B&W PDF</p>
+                        <h3 class="text-lg sm:text-xl font-black tracking-tight">
+                            🌾 Farmer ID कार्ड व 👷 बांधकाम कामगार (BOCW) स्मार्ट कार्ड प्रिंट पोर्टल
+                        </h3>
+                        <p class="text-xs sm:text-sm text-purple-100 max-w-2xl leading-relaxed">
+                            शेतकरी ओळखपत्र (Farmer ID), बांधकाम कामगार कल्याण मंडळ स्मार्ट कार्ड व महासारथी कार्ड एकाच क्लिकवर हाय-क्वालिटीमध्ये तयार व प्रिंट करण्यासाठी आमचे विशेष Bulk Print पोर्टल वापरा!
+                        </p>
+                    </div>
+                    <div class="shrink-0 flex flex-col sm:flex-row gap-3">
+                        <a href="https://lotusiti-pi.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
+                            <span>🚀 Farmer ID & कामगार पोर्टल उघडा</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -410,7 +443,7 @@
 
         <!-- ACTIVE TOOL / SECTION WORKSPACE -->
         <div id="workspace-view" class="hidden space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs no-print">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white/90 backdrop-blur p-3.5 rounded-2xl border border-slate-200 shadow-xs no-print">
                 <div class="flex items-center gap-3">
                     <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> मागे जा
@@ -420,6 +453,9 @@
                         <p id="ws-subtitle" class="text-xs text-slate-500">तपशील</p>
                     </div>
                 </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="openSection('pdftools')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">📑 PDF Merge & Xerox</button>
+                </div>
             </div>
 
             <div id="workspace-content"></div>
@@ -427,8 +463,8 @@
 
     </main>
 
-    <!-- Footer with About, Contact, Disclaimer & Sitemap -->
-    <footer class="bg-white border-t border-slate-200 mt-10 no-print">
+    <!-- Footer -->
+    <footer class="bg-white/80 backdrop-blur border-t border-slate-200 mt-10 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
             <div>
                 <p class="font-extrabold text-slate-900">© 2026 VLE MITRA डिजिटल सेवा पोर्टल • Developed by रवि कन्नोर (Ravi Kannor)</p>
@@ -501,7 +537,7 @@
         </div>
     </div>
 
-    <!-- RECEIPT MODAL (PRINT, PDF DOWNLOAD & WHATSAPP WITH/WITHOUT FEE) -->
+    <!-- RECEIPT MODAL -->
     <div id="receipt-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 no-print">
@@ -515,7 +551,6 @@
                 </div>
             </div>
 
-            <!-- Printable Receipt Area -->
             <div id="print-area" class="border-2 border-slate-800 rounded-2xl p-4 sm:p-5 bg-white text-slate-900 space-y-3 text-xs">
                 <div class="text-center border-b-2 border-dashed border-slate-400 pb-2.5">
                     <h4 id="rcpt-center-name" class="text-base font-black uppercase">VLE MITRA डिजिटल सेवा केंद्र</h4>
@@ -529,7 +564,6 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 no-print">
                 <button type="button" onclick="window.print()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                     🖨️ प्रिंट
@@ -547,32 +581,31 @@
         </div>
     </div>
 
-    <!-- Firebase Cloud Sync Module -->
+    <!-- FIREBASE REAL-TIME CLOUD SYNC MODULE (PRE-CONFIGURED FOR vle-mitra-pro) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // =========================================================================
-        // तुमचे स्वतःचे Firebase Config (Vercel वर लाईव्ह केल्यावर इथे तुमची Keys पेस्ट करा)
-        // =========================================================================
+        // Permanent Pre-Configured Firebase Config for project 'vle-mitra-pro'
         const CUSTOM_FIREBASE_CONFIG = {
-            apiKey: "",
-            authDomain: "",
-            projectId: "",
-            storageBucket: "",
-            messagingSenderId: "",
-            appId: ""
+            apiKey: "AIzaSyDl3U20L_nc9iy0hEgNb_qWFxPZwhbWgcs",
+            authDomain: "vle-mitra-pro.firebaseapp.com",
+            projectId: "vle-mitra-pro",
+            storageBucket: "vle-mitra-pro.firebasestorage.app",
+            messagingSenderId: "586066710723",
+            appId: "1:586066710723:web:662cbf07bf4be63a731276",
+            measurementId: "G-DYE6VCSQEV"
         };
 
         window.cloudRegisteredUsers = [];
         window.firestoreReady = false;
+        window.firebaseLastError = "";
         let db = null;
         let auth = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'vle-mitra-pro';
+        const appId = "vle-mitra-pro";
 
         function resolveActiveFirebaseConfig() {
-            // 1. Check if saved via Admin Panel UI
             try {
                 const savedJson = localStorage.getItem('vle_mitra_custom_fb_config_v1');
                 if (savedJson) {
@@ -580,49 +613,87 @@
                     if (parsed && parsed.apiKey && parsed.projectId) return parsed;
                 }
             } catch (e) {}
-            // 2. Check hardcoded CUSTOM_FIREBASE_CONFIG above
             if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
                 return CUSTOM_FIREBASE_CONFIG;
             }
-            // 3. Fallback to built-in environment config
             if (typeof __firebase_config !== 'undefined') {
                 return JSON.parse(__firebase_config);
             }
             return null;
         }
 
+        function setCloudSyncState(ready, errMsg = "") {
+            window.firestoreReady = ready;
+            window.firebaseLastError = errMsg;
+            if (typeof window.renderAdminUsersTable === 'function') {
+                window.renderAdminUsersTable();
+            }
+        }
+
         async function initCloudUserDirectory() {
             try {
                 const firebaseConfig = resolveActiveFirebaseConfig();
-                if (!firebaseConfig) return;
+                if (!firebaseConfig) {
+                    setCloudSyncState(false, "Firebase Config सापडले नाही");
+                    return;
+                }
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (authErr) {
+                    // Even if Anonymous Auth is disabled in console, Firestore open rules allow read/write
+                    console.warn("Anonymous auth skipped/disabled, trying direct Firestore:", authErr?.message);
                 }
-                if (!auth.currentUser) return;
-                window.firestoreReady = true;
 
                 const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'registered_vle_users');
+
+                // Initial fetch so login works immediately on any device
+                try {
+                    const initialSnap = await getDocs(usersCol);
+                    const initList = [];
+                    initialSnap.forEach(d => initList.push({ docId: d.id, ...d.data() }));
+                    window.cloudRegisteredUsers = initList;
+                    localStorage.setItem('vle_mitra_registered_users_cache', JSON.stringify(initList));
+                    setCloudSyncState(true, "");
+                } catch (fetchErr) {
+                    console.error("Initial Firestore fetch failed:", fetchErr);
+                    setCloudSyncState(false, fetchErr?.message || "Firestore कनेक्शन त्रुटी");
+                }
+
+                // Real-time listener across all devices
                 onSnapshot(usersCol, (snapshot) => {
                     const list = [];
                     snapshot.forEach(d => list.push({ docId: d.id, ...d.data() }));
                     window.cloudRegisteredUsers = list;
                     localStorage.setItem('vle_mitra_registered_users_cache', JSON.stringify(list));
-                    if (typeof window.renderAdminUsersTable === 'function') {
-                        window.renderAdminUsersTable();
-                    }
+                    setCloudSyncState(true, "");
                 }, (err) => {
-                    console.warn('Firestore sync warning:', err);
+                    console.error("Firestore realtime listener error:", err);
+                    setCloudSyncState(false, err?.message || "Realtime Sync Error");
                 });
             } catch (e) {
-                console.warn('Local fallback mode active:', e);
+                console.error("Firebase init failed:", e);
+                setCloudSyncState(false, e?.message || "Firebase Init Error");
             }
         }
+
+        window.refreshCloudUsersNow = async function() {
+            if (!db) return;
+            const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'registered_vle_users');
+            const snap = await getDocs(usersCol);
+            const list = [];
+            snap.forEach(d => list.push({ docId: d.id, ...d.data() }));
+            window.cloudRegisteredUsers = list;
+            localStorage.setItem('vle_mitra_registered_users_cache', JSON.stringify(list));
+            setCloudSyncState(true, "");
+        };
 
         window.saveCloudVleUser = async function(userObj) {
             const cache = JSON.parse(localStorage.getItem('vle_mitra_registered_users_cache') || '[]');
@@ -632,9 +703,12 @@
             localStorage.setItem('vle_mitra_registered_users_cache', JSON.stringify(cache));
             window.cloudRegisteredUsers = cache;
 
-            if (window.firestoreReady && db && auth?.currentUser) {
+            if (db) {
                 const ref = doc(db, 'artifacts', appId, 'public', 'data', 'registered_vle_users', userObj.userId);
-                await setDoc(ref, userObj);
+                await setDoc(ref, userObj, { merge: true });
+                setCloudSyncState(true, "");
+            } else {
+                throw new Error("Firestore DB उपलब्ध नाही.");
             }
         };
 
@@ -643,7 +717,7 @@
             localStorage.setItem('vle_mitra_registered_users_cache', JSON.stringify(cache));
             window.cloudRegisteredUsers = cache;
 
-            if (window.firestoreReady && db && auth?.currentUser) {
+            if (db) {
                 const ref = doc(db, 'artifacts', appId, 'public', 'data', 'registered_vle_users', userId);
                 await deleteDoc(ref);
             }
@@ -810,7 +884,7 @@
             const passInput = document.getElementById('login-admin-pass').value.trim();
             const creds = getAdminCreds();
             if (idInput === creds.adminId && passInput === creds.adminPass) {
-                const session = { role: 'admin', userId: creds.adminId, name: 'रवि कन्नोर (Super Admin)' };
+                const session = { role: 'admin', userId: creds.adminId, name: 'Super Admin' };
                 sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
                 unlockPortalForSession(session);
                 openSection('admin');
@@ -820,28 +894,47 @@
             }
         }
 
-        function handleVleUserLogin() {
+        async function handleVleUserLogin() {
             const uid = document.getElementById('login-vle-id').value.trim().toUpperCase();
             const pwd = document.getElementById('login-vle-pass').value.trim();
             const errBox = document.getElementById('login-vle-error');
+            const loginBtn = document.getElementById('btn-vle-login');
             errBox.classList.add('hidden');
+
+            if (!uid || !pwd) {
+                errBox.textContent = '⚠️ कृपया User ID आणि Password दोन्ही टाका.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            // Always sync fresh user list from Firestore before checking login!
+            if (typeof window.refreshCloudUsersNow === 'function') {
+                try {
+                    if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = '⏳ खाते तपासत आहे...'; }
+                    await window.refreshCloudUsersNow();
+                } catch (e) {
+                    console.warn('Cloud refresh during login:', e);
+                } finally {
+                    if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = '🔐 पोर्टलमध्ये लॉगिन करा'; }
+                }
+            }
 
             const users = getAllRegisteredUsersList();
             const found = users.find(u => (u.userId || '').toUpperCase() === uid && u.password === pwd);
 
             if (!found) {
-                errBox.textContent = '❌ चुकीचा User ID किंवा Password! कृपया तपासा किंवा Admin (रवि कन्नोर - 7057163216) यांच्याशी संपर्क साधा.';
+                errBox.textContent = '❌ चुकीचा User ID किंवा Password! कृपया तपासा किंवा सपोर्ट टीमशी संपर्क साधा.';
                 errBox.classList.remove('hidden');
                 return;
             }
             if (found.active === false) {
-                errBox.textContent = '⛔ तुमचे खाते तात्पुरते बंद (Blocked) केले आहे. कृपया Admin शी संपर्क साधा.';
+                errBox.textContent = '⛔ तुमचे खाते तात्पुरते बंद (Blocked) केले आहे. कृपया सपोर्ट टीमशी संपर्क साधा.';
                 errBox.classList.remove('hidden');
                 return;
             }
             const todayStr = new Date().toISOString().slice(0, 10);
             if (found.validUntil && found.validUntil < todayStr) {
-                errBox.textContent = `⚠️ तुमची सबस्क्रिप्शन Validity (${found.validUntil}) संपली आहे! नूतनीकरणासाठी रवी कन्नोर (7057163216) यांच्याशी संपर्क साधा.`;
+                errBox.textContent = `⚠️ तुमची सबस्क्रिप्शन Validity (${found.validUntil}) संपली आहे! नूतनीकरणासाठी संपर्क साधा.`;
                 errBox.classList.remove('hidden');
                 return;
             }
@@ -879,12 +972,12 @@
                 adminBtn.classList.remove('hidden');
                 drawerAdminBtn.classList.remove('hidden');
                 badge.textContent = 'SUPER ADMIN';
-                badge.className = 'px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold';
             } else {
                 adminBtn.classList.add('hidden');
                 drawerAdminBtn.classList.add('hidden');
                 badge.textContent = `Valid: ${session.validUntil}`;
-                badge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold';
             }
             if (window.lucide) lucide.createIcons();
         }
@@ -900,7 +993,7 @@
             const t = document.getElementById('toast');
             document.getElementById('toast-msg').textContent = msg;
             t.classList.remove('hidden');
-            setTimeout(() => t.classList.add('hidden'), 3200);
+            setTimeout(() => t.classList.add('hidden'), 3400);
         }
 
         function toggleQuickNavDrawer() {
@@ -935,7 +1028,7 @@
                 renderCrmSection(contentEl);
             } else if (sectionId === 'admin') {
                 titleEl.textContent = '🛡️ Super Admin Panel — Registered Users & Validity Control';
-                subEl.textContent = 'नवीन VLE युजर्सना User ID, Password व Validity द्या, मुदत वाढवा आणि WhatsApp वर लॉगिन पाठवा';
+                subEl.textContent = 'नवीन VLE युजर्सना User ID, Password व Validity द्या, रिअल-टाईम क्लाउडवर सेव्ह करा आणि WhatsApp वर पाठवा';
                 renderSuperAdminPanel(contentEl);
             } else if (sectionId === 'ledger') {
                 titleEl.textContent = 'Daily Transaction व उधारी तक्ता (Credit / Debit Khata)';
@@ -954,8 +1047,8 @@
                 subEl.textContent = 'कस्टम फील्ड्ससह आकर्षक बायोडेटा / CV तयार करा';
                 renderCvSection(contentEl);
             } else if (sectionId === 'cards') {
-                titleEl.textContent = 'स्मार्ट ID कार्ड प्रिंट स्टुडिओ (A4)';
-                subEl.textContent = 'Ayushman, PAN, Aadhaar व Mahasarathi कार्ड अचूक साईजमध्ये सेट करा';
+                titleEl.textContent = 'Multi-Card Batch PVC & Full-Size Print Studio (A4)';
+                subEl.textContent = 'Ayushman Bharat, e-PAN (Password), महासारथी (AAAAYYYY) व e-Aadhaar (Full + PVC) — एका A4 शीटवर ५ कार्ड्स';
                 renderCardsSection(contentEl);
             } else if (sectionId === 'passport') {
                 titleEl.textContent = 'पासपोर्ट फोटो शीट मेकर (A4)';
@@ -970,7 +1063,7 @@
                 subEl.textContent = 'PAN फॉर्म PDF अपलोड करून त्यातून थेट फोटो व सही क्रॉप करा';
                 renderNsdlCropSection(contentEl);
             } else if (sectionId === 'pdftools') {
-                titleEl.textContent = 'PDF Merge, Compress & Photo to B&W Xerox PDF';
+                titleEl.textContent = 'PDF Merge & Photo to B&W Xerox PDF';
                 subEl.textContent = 'सर्व PDF आणि झेरॉक्स स्कॅन टूल्स एकाच ठिकाणी';
                 renderPdfToolsSection(contentEl);
             }
@@ -1020,7 +1113,6 @@
         function renderCrmSection(container) {
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
-                    <!-- Left Form -->
                     <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3.5">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-black text-slate-900">➕ नवीन ग्राहक / कामाची नोंद</h3>
@@ -1044,7 +1136,6 @@
                             <input type="text" id="crm-village" placeholder="उदा. मुंगसे, ता. मालेगाव" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300">
                         </div>
 
-                        <!-- Multiple Services Builder -->
                         <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="font-extrabold text-slate-800">कामांचा तपशील (Services)</span>
@@ -1098,7 +1189,6 @@
                         </div>
                     </div>
 
-                    <!-- Right List -->
                     <div class="lg:col-span-7 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm font-black text-slate-900">📋 नोंदवलेले ग्राहक व कामे</h3>
@@ -1752,7 +1842,6 @@
                         </div>
                     </div>
 
-                    <!-- Live A4 Preview -->
                     <div class="lg:col-span-7 space-y-2.5">
                         <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-slate-200 no-print">
                             <span class="font-bold text-slate-700">लाईव्ह A4 प्रिव्ह्यू (कागदावर थेट क्लिक करूनही एडिट करू शकता)</span>
@@ -1823,10 +1912,10 @@
             if (affidavitLang === 'mr') {
                 const bodyMr = {
                     income: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, व्यवसाय <strong>${occ}</strong>, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील कायमचा रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, माझे व माझ्या कुटुंबाचे सर्व मार्गांनी मिळणारे वार्षिक उत्पन्न <strong>${income}</strong> इतके आहे.<br><br>सदर उत्पन्नाचा दाखला मला <strong>${reason}</strong> कामी सादर करणे आवश्यक आहे. वरील दिलेली सर्व माहिती सत्य व बिनचूक असून ती खोटी आढळल्यास मी भारतीय न्याय संहितेनुसार कायदेशीर कारवाईस पात्र राहीन.`,
-                    caste: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, व्यवसाय <strong>${occ}</strong>, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, मी हिंदू-मराठा / संबंधित मागास प्रवर्गातील असून माझे कुटुंबाचे वार्षिक उत्पन्न <strong>${income}</strong> इतके आहे व मी उन्नत आणि प्रगत गटात (Creamy Layer) मोडत नाही.<br><br>सदर प्रतिज्ञापत्र मला <strong>${reason}</strong> कामी सादर करावयाचे आहे.`,
-                    domicile: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, व्यवसाय <strong>${occ}</strong>, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील कायमचा रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, मी व माझे कुटुंब गेल्या १५ वर्षांपेक्षा अधिक काळापासून महाराष्ट्र राज्यातील उपरोक्त पत्त्यावर कायमस्वरूपी वास्तव्यास आहोत.<br><br>सदर रहिवासी व अधिवास दाखला मला <strong>${reason}</strong> कामी सादर करावयाचा आहे.`,
-                    gap: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, माझे मागील शिक्षण पूर्ण झाल्यानंतर कौटुंबिक व वैयक्तिक कारणांमुळे माझ्या शैक्षणिक वर्षात खंड (Educational Gap) पडला आहे. या खंडित कालावधीत मी कोणत्याही इतर महाविद्यालयात प्रवेश घेतलेला नाही व माझ्याविरुद्ध कोणताही गुन्हा नोंद नाही.`,
-                    namechange: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, व्यवसाय <strong>${occ}</strong>, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, माझ्या काही कागदपत्रांमध्ये नावाचा उल्लेख <strong>${income}</strong> असा झाला असून माझी दोन्ही नावे एकाच व्यक्तीची आहेत. सदर प्रतिज्ञापत्र <strong>${reason}</strong> कामी सादर करीत आहे.`
+                    caste: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, व्यवसाय <strong>${occ}</strong>, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, मी संबंधित मागास प्रवर्गातील असून माझे कुटुंबाचे वार्षिक उत्पन्न <strong>${income}</strong> इतके आहे व मी उन्नत आणि प्रगत गटात (Creamy Layer) मोडत नाही.<br><br>सदर प्रतिज्ञापत्र मला <strong>${reason}</strong> कामी सादर करावयाचे आहे.`,
+                    domicile: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, व्यवसाय <strong>${occ}</strong>, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील कायमचा रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, मी व माझे कुटुंब गेल्या १५ वर्षांपेक्षा अधिक काळापासून महाराष्ट्र राज्यातील उपरोक्त पत्त्यावर कायमस्वरूपी वास्तव्यास आहोत.<br><br>सदर रहिवासी व अधिवास दाखला मला <strong>${reason}</strong> कामी सादर करावयाचे आहे.`,
+                    gap: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, माझे मागील शिक्षण पूर्ण झाल्यानंतर कौटुंबिक व वैयक्तिक कारणांमुळे माझ्या शैक्षणिक वर्षात खंड (Educational Gap) पडला आहे.`,
+                    namechange: `मी खाली सही करणार <strong>${name}</strong>, वडील/पती <strong>${father}</strong>, वय <strong>${age}</strong> वर्षे, व्यवसाय <strong>${occ}</strong>, रा. <strong>${village}</strong>, ता. <strong>${tal}</strong>, जि. <strong>${dist}</strong> येथील रहिवासी असून सत्य प्रतिज्ञेवर घोषित करतो/करते की, माझ्या काही कागदपत्रांमध्ये नावाचा उल्लेख <strong>${income}</strong> असा झाला असून माझी दोन्ही नावे एकाच व्यक्तीची आहेत.`
                 };
                 sheet.innerHTML = `
                     ${stampHtml}
@@ -1851,10 +1940,10 @@
                 `;
             } else {
                 const bodyEn = {
-                    income: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, Occupation <strong>${occ}</strong>, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, Maharashtra, do hereby solemnly affirm and declare that my total annual family income from all sources is <strong>${income}</strong>.<br><br>This self-declaration is required to be submitted for <strong>${reason}</strong>. The information stated above is true and correct to the best of my knowledge and belief.`,
-                    caste: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, Occupation <strong>${occ}</strong>, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, do hereby solemnly affirm that I belong to the reserved category and my annual family income is <strong>${income}</strong>, and I do not fall under the Creamy Layer category.`,
+                    income: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, Occupation <strong>${occ}</strong>, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, Maharashtra, do hereby solemnly affirm and declare that my total annual family income from all sources is <strong>${income}</strong>.<br><br>This self-declaration is required to be submitted for <strong>${reason}</strong>.`,
+                    caste: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, Occupation <strong>${occ}</strong>, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, do hereby solemnly affirm that I belong to the reserved category and my annual family income is <strong>${income}</strong>.`,
                     domicile: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, Maharashtra, do hereby solemnly declare that I am a permanent resident of Maharashtra State for more than 15 years.`,
-                    gap: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, do hereby declare that there was an educational gap after my last qualification due to personal/family reasons, and I have not taken admission elsewhere during this period.`,
+                    gap: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, do hereby declare that there was an educational gap after my last qualification due to personal/family reasons.`,
                     namechange: `I, the undersigned <strong>${name}</strong>, Son/Daughter/Spouse of <strong>${father}</strong>, aged <strong>${age}</strong> years, residing at <strong>${village}</strong>, Taluka <strong>${tal}</strong>, District <strong>${dist}</strong>, do hereby solemnly affirm that my name has been recorded as <strong>${income}</strong> in certain documents and both names belong to one and the same person.`
                 };
                 sheet.innerHTML = `
@@ -1881,7 +1970,7 @@
             }
         }
 
-        // ================= 4. MARATHI MARRIAGE BIODATA (2 CATEGORIES + DRAG/REORDER) =================
+        // ================= 4. MARATHI MARRIAGE BIODATA =================
         let biodataPhotoUrl = '';
         let biodataDragState = { cat: null, index: null };
         let biodataPersonalFields = [
@@ -1892,15 +1981,15 @@
             { label: 'उंची व रक्तगट', value: '५ फूट ९ इंच | O+' },
             { label: 'गोत्र / देवक', value: 'काश्यप / पंचपल्लव' },
             { label: 'शिक्षण', value: 'B.E. (Computer Engineering)' },
-            { label: 'नोकरी / व्यवसाय', value: 'Software Engineer, TCS Pune (पॅकेज: ९.५ लाख)' }
+            { label: 'नोकरी / व्यवसाय', value: 'Software Engineer, Pune' }
         ];
         let biodataFamilyFields = [
             { label: 'वडिलांचे नाव', value: 'श्री. राजेंद्र बबनराव पाटील (प्रगतशील शेतकरी)' },
             { label: 'आईचे नाव', value: 'सौ. सुनीता राजेंद्र पाटील (गृहिणी)' },
-            { label: 'भाऊ / बहीण', value: '१ बहीण (विवाहित), १ लहान भाऊ (शिक्षण सुरू)' },
+            { label: 'भाऊ / बहीण', value: '१ बहीण (विवाहित), १ लहान भाऊ' },
             { label: 'मामाचे नाव', value: 'श्री. संदीपराव देशमुख (रा. नाशिक)' },
             { label: 'कायमचा पत्ता', value: 'मु. पो. मुंगसे, ता. मालेगाव, जि. नाशिक' },
-            { label: 'संपर्क मोबाईल', value: '9823000000 / 7057163216' }
+            { label: 'संपर्क मोबाईल', value: '9823000000' }
         ];
 
         function renderBiodataSection(container) {
@@ -1918,7 +2007,6 @@
                             </label>
                         </div>
 
-                        <!-- Category 1: Personal Details -->
                         <div class="p-3.5 rounded-2xl bg-rose-50/50 border border-rose-200 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <span class="font-black text-rose-900 text-xs">१. वैयक्तिक माहिती (Personal Details)</span>
@@ -1927,7 +2015,6 @@
                             <div id="bio-personal-list" class="space-y-2"></div>
                         </div>
 
-                        <!-- Category 2: Family Details -->
                         <div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <span class="font-black text-amber-950 text-xs">२. कौटुंबिक व संपर्क माहिती (Family Details)</span>
@@ -1985,9 +2072,7 @@
             updateBiodataPreview();
         }
 
-        function onBioDragStart(cat, idx) {
-            biodataDragState = { cat, index: idx };
-        }
+        function onBioDragStart(cat, idx) { biodataDragState = { cat, index: idx }; }
 
         function onBioDrop(cat, targetIdx) {
             if (biodataDragState.cat !== cat || biodataDragState.index === null || biodataDragState.index === targetIdx) return;
@@ -2009,9 +2094,9 @@
                     <span title="वर-खाली ड्रॅग करा" class="cursor-grab px-1 text-slate-400 font-black select-none">⋮⋮</span>
                     <input type="text" value="${item.label}" oninput="${cat === 'personal' ? 'biodataPersonalFields' : 'biodataFamilyFields'}[${i}].label=this.value; updateBiodataPreview();" placeholder="शीर्षक" class="w-[34%] px-2 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-800">
                     <input type="text" value="${item.value}" oninput="${cat === 'personal' ? 'biodataPersonalFields' : 'biodataFamilyFields'}[${i}].value=this.value; updateBiodataPreview();" placeholder="माहिती" class="flex-1 px-2 py-1.5 rounded-lg border border-slate-200 text-slate-900">
-                    <button type="button" onclick="moveBiodataField('${cat}', ${i}, -1)" title="वर घ्या" class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold">↑</button>
-                    <button type="button" onclick="moveBiodataField('${cat}', ${i}, 1)" title="खाली घ्या" class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold">↓</button>
-                    <button type="button" onclick="removeBiodataField('${cat}', ${i})" title="काढा" class="px-1.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">✕</button>
+                    <button type="button" onclick="moveBiodataField('${cat}', ${i}, -1)" class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold">↑</button>
+                    <button type="button" onclick="moveBiodataField('${cat}', ${i}, 1)" class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold">↓</button>
+                    <button type="button" onclick="removeBiodataField('${cat}', ${i})" class="px-1.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">✕</button>
                 </div>
             `).join('');
         }
@@ -2060,7 +2145,7 @@
             `;
         }
 
-        // ================= 5. JOB CV STUDIO (WITH CUSTOM FIELDS) =================
+        // ================= 5. JOB CV STUDIO =================
         let cvCustomFields = [
             { label: 'Technical Skills', value: 'MS-CIT, Tally Prime, Typing (Marathi & English), Digital Seva Portal' },
             { label: 'Languages Known', value: 'Marathi, Hindi, English' }
@@ -2156,48 +2241,382 @@
             `;
         }
 
-        // ================= 6. SMART ID CARDS & PASSPORT SHEET =================
+        // ================= 6. MULTI-CARD BATCH PVC & FULL-SIZE PRINT STUDIO =================
+        // Presets calibrated from sample PDFs:
+        // Ayushman NHA/BIS PDF: Front top-left (x:0.06, y:0.06, w:0.42, h:0.35), Back top-right (x:0.52, y:0.06, w:0.42, h:0.35)
+        // Protean e-PAN PDF: Bottom cut-out Front (x:0.06, y:0.69, w:0.41, h:0.25), Back (x:0.53, y:0.69, w:0.41, h:0.25)
+        // MahaSarathi & e-Aadhaar: Default bottom/standard PVC region + Full-Size A4 option for Aadhaar
+        const CARD_CROP_PRESETS = {
+            ayushman: {
+                label: 'Ayushman Bharat Card (PM-JAY / MJPJAY)',
+                passHint: 'पासवर्ड नसतो (Direct PDF)',
+                front: { x: 0.055, y: 0.055, w: 0.425, h: 0.355 },
+                back:  { x: 0.520, y: 0.055, w: 0.425, h: 0.355 }
+            },
+            epan: {
+                label: 'e-PAN Card (NSDL Protean / UTI)',
+                passHint: 'Password: जन्मतारीख (DDMMYYYY, उदा. 01011990)',
+                front: { x: 0.058, y: 0.695, w: 0.412, h: 0.245 },
+                back:  { x: 0.530, y: 0.695, w: 0.412, h: 0.245 }
+            },
+            mahasarathi: {
+                label: 'महासारथी कार्ड (MahaSarathi)',
+                passHint: 'Password: नावाची पहिली ४ CAPITAL अक्षरे + जन्म वर्ष (AAAAYYYY, उदा. RAVI1998)',
+                front: { x: 0.055, y: 0.060, w: 0.425, h: 0.350 },
+                back:  { x: 0.520, y: 0.060, w: 0.425, h: 0.350 }
+            },
+            aadhaar: {
+                label: 'e-Aadhaar Card (PVC Size किंवा Full Size)',
+                passHint: 'Password: नावाची पहिली ४ CAPITAL अक्षरे + जन्म वर्ष (AAAAYYYY, उदा. RAVI1998)',
+                front: { x: 0.055, y: 0.680, w: 0.425, h: 0.265 },
+                back:  { x: 0.520, y: 0.680, w: 0.425, h: 0.265 }
+            }
+        };
+
+        let batchCardItems = []; // { id, fileName, arrayBuffer, cardType, password, status, errorMsg, frontDataUrl, backDataUrl, fullPageDataUrl }
+        let activeCardPresetKey = 'ayushman';
+        let aadhaarPrintMode = 'pvc'; // 'pvc' | 'full'
+
         function renderCardsSection(container) {
             container.innerHTML = `
-                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4 text-xs">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end no-print">
-                        <div>
-                            <label class="font-bold">कार्डची पुढची बाजू (Front Image)</label>
-                            <input type="file" accept="image/*" onchange="previewCardSide(event, 'card-front-img')" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300">
+                <div class="space-y-5 text-xs">
+                    <!-- Top Controls Card -->
+                    <div class="bg-white rounded-3xl p-5 border border-blue-200 shadow-sm space-y-4 no-print">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+                            <div class="md:col-span-4">
+                                <label class="font-extrabold text-slate-800">१. कार्ड प्रकार निवडा (Card Type)</label>
+                                <select id="card-preset-select" onchange="onCardPresetChanged()" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 font-black text-slate-900">
+                                    <option value="ayushman">🏥 Ayushman Bharat Card (PM-JAY)</option>
+                                    <option value="epan">🪪 e-PAN Card (NSDL / Protean)</option>
+                                    <option value="mahasarathi">🏅 महासारथी कार्ड (MahaSarathi)</option>
+                                    <option value="aadhaar">🆔 e-Aadhaar Card (Full + PVC)</option>
+                                </select>
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="font-extrabold text-slate-800">२. पासवर्ड (गरज असल्यास)</label>
+                                <input type="text" id="card-batch-password" placeholder="उदा. 01011990 किंवा RAVI1998" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-black uppercase bg-slate-50">
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="font-extrabold text-slate-800">३. १ ते १०+ PDF फाईल्स निवडा</label>
+                                <label class="mt-1 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow">
+                                    <span>📂 PDF फाईल्स जोडा (Multi-Select)</span>
+                                    <input type="file" accept="application/pdf" multiple onchange="handleBatchCardPdfUpload(event)" class="hidden">
+                                </label>
+                            </div>
                         </div>
-                        <div>
-                            <label class="font-bold">कार्डची मागची बाजू (Back Image)</label>
-                            <input type="file" accept="image/*" onchange="previewCardSide(event, 'card-back-img')" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300">
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                            <p id="card-preset-hint" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-xl">
+                                ℹ️ पासवर्ड नसतो (Direct PDF) — एकाच वेळी १ ते १०+ PDF अपलोड करा.
+                            </p>
+
+                            <!-- Aadhaar Full Size vs PVC Size Toggle -->
+                            <div id="aadhaar-mode-wrap" class="hidden flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                                <button type="button" id="btn-aadhaar-pvc" onclick="setAadhaarPrintMode('pvc')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-extrabold">🪪 PVC Size (85.6×54mm)</button>
+                                <button type="button" id="btn-aadhaar-full" onclick="setAadhaarPrintMode('full')" class="px-3 py-1.5 rounded-lg text-slate-700 font-extrabold">📄 Full Size A4 Print</button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="toggleFineTuneSliders()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold">
+                                    🎛️ Crop Fine-Tune
+                                </button>
+                                <button type="button" onclick="clearBatchCardItems()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
+                                    🗑️ सर्व काढा
+                                </button>
+                                <button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">
+                                    🖨️ Ready to Print / Save PDF
+                                </button>
+                            </div>
                         </div>
-                        <button type="button" onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-blue-600 text-white font-extrabold">🖨️ A4 वर स्मार्ट कार्ड प्रिंट करा</button>
+
+                        <!-- Fine-Tune Crop Sliders (Hidden by default, opens if user wants micro-adjustment) -->
+                        <div id="card-finetune-panel" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-slate-800">🎛️ सूक्ष्म क्रॉप सेटिंग (Front & Back Coordinates %)</span>
+                                <button type="button" onclick="reprocessAllBatchCards()" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold">🔄 सर्व कार्ड्स पुन्हा क्रॉप करा</button>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div><label class="font-bold">Front Top Y (%)</label><input type="number" step="0.5" id="ft-fy" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
+                                <div><label class="font-bold">Front Height (%)</label><input type="number" step="0.5" id="ft-fh" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
+                                <div><label class="font-bold">Front Left X (%)</label><input type="number" step="0.5" id="ft-fx" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
+                                <div><label class="font-bold">Back Left X (%)</label><input type="number" step="0.5" id="ft-bx" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border font-bold"></div>
+                            </div>
+                        </div>
+
+                        <!-- Uploaded Files Queue (Individual Password Unlock if needed) -->
+                        <div id="batch-cards-queue" class="space-y-2"></div>
                     </div>
-                    <div id="print-area" class="p-6 bg-slate-50 rounded-2xl flex flex-wrap justify-center gap-6">
-                        <div class="w-[85.6mm] h-[54mm] border-2 border-slate-800 rounded-xl overflow-hidden bg-white flex items-center justify-center">
-                            <img id="card-front-img" class="w-full h-full object-fill hidden">
-                            <span class="text-slate-400 font-bold">Front Side (85.6mm × 54mm)</span>
-                        </div>
-                        <div class="w-[85.6mm] h-[54mm] border-2 border-slate-800 rounded-xl overflow-hidden bg-white flex items-center justify-center">
-                            <img id="card-back-img" class="w-full h-full object-fill hidden">
-                            <span class="text-slate-400 font-bold">Back Side (85.6mm × 54mm)</span>
-                        </div>
+
+                    <!-- Ready-to-Print A4 Sheet Preview (5 PVC Cards per Page with Cutting Marks) -->
+                    <div class="bg-slate-200/70 p-3 sm:p-6 rounded-3xl flex flex-col items-center">
+                        <div id="print-area" class="w-full max-w-[210mm] space-y-6"></div>
                     </div>
+                </div>
+            `;
+            onCardPresetChanged();
+            renderBatchCardSheetPreview();
+        }
+
+        function onCardPresetChanged() {
+            activeCardPresetKey = document.getElementById('card-preset-select')?.value || 'ayushman';
+            const preset = CARD_CROP_PRESETS[activeCardPresetKey];
+            const hintEl = document.getElementById('card-preset-hint');
+            const aadhaarWrap = document.getElementById('aadhaar-mode-wrap');
+            if (hintEl && preset) hintEl.textContent = `ℹ️ ${preset.passHint}`;
+            if (aadhaarWrap) {
+                if (activeCardPresetKey === 'aadhaar') aadhaarWrap.classList.remove('hidden');
+                else aadhaarWrap.classList.add('hidden');
+            }
+            // Populate fine-tune inputs
+            if (preset) {
+                const fy = document.getElementById('ft-fy');
+                const fh = document.getElementById('ft-fh');
+                const fx = document.getElementById('ft-fx');
+                const bx = document.getElementById('ft-bx');
+                if (fy) fy.value = (preset.front.y * 100).toFixed(1);
+                if (fh) fh.value = (preset.front.h * 100).toFixed(1);
+                if (fx) fx.value = (preset.front.x * 100).toFixed(1);
+                if (bx) bx.value = (preset.back.x * 100).toFixed(1);
+            }
+        }
+
+        function setAadhaarPrintMode(mode) {
+            aadhaarPrintMode = mode;
+            const pvcBtn = document.getElementById('btn-aadhaar-pvc');
+            const fullBtn = document.getElementById('btn-aadhaar-full');
+            if (pvcBtn && fullBtn) {
+                pvcBtn.className = mode === 'pvc' ? 'px-3 py-1.5 rounded-lg bg-blue-600 text-white font-extrabold' : 'px-3 py-1.5 rounded-lg text-slate-700 font-extrabold';
+                fullBtn.className = mode === 'full' ? 'px-3 py-1.5 rounded-lg bg-blue-600 text-white font-extrabold' : 'px-3 py-1.5 rounded-lg text-slate-700 font-extrabold';
+            }
+            renderBatchCardSheetPreview();
+        }
+
+        function toggleFineTuneSliders() {
+            const panel = document.getElementById('card-finetune-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function getActiveCropCoords(cardType) {
+            const base = CARD_CROP_PRESETS[cardType] || CARD_CROP_PRESETS.ayushman;
+            const fyEl = document.getElementById('ft-fy');
+            if (fyEl && cardType === activeCardPresetKey) {
+                const fy = Number(fyEl.value || base.front.y * 100) / 100;
+                const fh = Number(document.getElementById('ft-fh').value || base.front.h * 100) / 100;
+                const fx = Number(document.getElementById('ft-fx').value || base.front.x * 100) / 100;
+                const bx = Number(document.getElementById('ft-bx').value || base.back.x * 100) / 100;
+                return {
+                    front: { x: fx, y: fy, w: base.front.w, h: fh },
+                    back:  { x: bx, y: fy, w: base.back.w, h: fh }
+                };
+            }
+            return { front: base.front, back: base.back };
+        }
+
+        async function processSingleCardPdfItem(item) {
+            if (!window.pdfjsLib) return;
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            try {
+                const loadingTask = pdfjsLib.getDocument({
+                    data: item.arrayBuffer.slice(0),
+                    password: item.password || undefined
+                });
+                const pdf = await loadingTask.promise;
+                const page = await pdf.getPage(1);
+                const viewport = page.getViewport({ scale: 2.6 }); // Crisp 300-DPI-like clarity for PVC printing
+                const fullCanvas = document.createElement('canvas');
+                fullCanvas.width = viewport.width;
+                fullCanvas.height = viewport.height;
+                await page.render({ canvasContext: fullCanvas.getContext('2d'), viewport }).promise;
+
+                item.fullPageDataUrl = fullCanvas.toDataURL('image/jpeg', 0.94);
+
+                const coords = getActiveCropCoords(item.cardType);
+                // Crop Front
+                const fCanvas = document.createElement('canvas');
+                fCanvas.width = 1012;
+                fCanvas.height = 638;
+                fCanvas.getContext('2d').drawImage(
+                    fullCanvas,
+                    fullCanvas.width * coords.front.x,
+                    fullCanvas.height * coords.front.y,
+                    fullCanvas.width * coords.front.w,
+                    fullCanvas.height * coords.front.h,
+                    0, 0, 1012, 638
+                );
+                item.frontDataUrl = fCanvas.toDataURL('image/jpeg', 0.95);
+
+                // Crop Back
+                const bCanvas = document.createElement('canvas');
+                bCanvas.width = 1012;
+                bCanvas.height = 638;
+                bCanvas.getContext('2d').drawImage(
+                    fullCanvas,
+                    fullCanvas.width * coords.back.x,
+                    fullCanvas.height * coords.back.y,
+                    fullCanvas.width * coords.back.w,
+                    fullCanvas.height * coords.back.h,
+                    0, 0, 1012, 638
+                );
+                item.backDataUrl = bCanvas.toDataURL('image/jpeg', 0.95);
+
+                item.status = 'ready';
+                item.errorMsg = '';
+            } catch (err) {
+                item.status = 'locked';
+                item.errorMsg = (err && (err.name === 'PasswordException' || (err.message || '').toLowerCase().includes('password')))
+                    ? '🔒 पासवर्ड आवश्यक आहे (उदा. 01011990 किंवा RAVI1998)'
+                    : '⚠️ PDF उघडताना त्रुटी — पासवर्ड तपासा';
+            }
+        }
+
+        async function handleBatchCardPdfUpload(ev) {
+            const files = Array.from(ev.target.files || []);
+            if (!files.length) return;
+            const defaultPass = (document.getElementById('card-batch-password')?.value || '').trim();
+            const cardType = document.getElementById('card-preset-select')?.value || 'ayushman';
+
+            showToast(`${files.length} PDF फाईल्स प्रोसेस होत आहेत...`);
+            for (const f of files) {
+                const buf = await f.arrayBuffer();
+                const item = {
+                    id: 'CARD_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    fileName: f.name,
+                    arrayBuffer: buf,
+                    cardType,
+                    password: defaultPass,
+                    status: 'processing',
+                    errorMsg: '',
+                    frontDataUrl: '',
+                    backDataUrl: '',
+                    fullPageDataUrl: ''
+                };
+                await processSingleCardPdfItem(item);
+                batchCardItems.push(item);
+            }
+            ev.target.value = '';
+            renderBatchCardsQueue();
+            renderBatchCardSheetPreview();
+            showToast('सर्व उपलब्ध कार्ड्स A4 शीटवर सेट झाली आहेत!');
+        }
+
+        async function unlockIndividualCardItem(itemId) {
+            const item = batchCardItems.find(x => x.id === itemId);
+            const inp = document.getElementById('pwd_' + itemId);
+            if (!item || !inp) return;
+            item.password = inp.value.trim();
+            await processSingleCardPdfItem(item);
+            renderBatchCardsQueue();
+            renderBatchCardSheetPreview();
+            if (item.status === 'ready') showToast(`${item.fileName} अनलॉक झाले!`);
+            else showToast('चुकीचा पासवर्ड — पुन्हा तपासा!');
+        }
+
+        async function reprocessAllBatchCards() {
+            for (const item of batchCardItems) {
+                await processSingleCardPdfItem(item);
+            }
+            renderBatchCardsQueue();
+            renderBatchCardSheetPreview();
+            showToast('नवीन क्रॉप सेटिंगनुसार सर्व कार्ड्स अपडेट झाली!');
+        }
+
+        function removeBatchCardItem(itemId) {
+            batchCardItems = batchCardItems.filter(x => x.id !== itemId);
+            renderBatchCardsQueue();
+            renderBatchCardSheetPreview();
+        }
+
+        function clearBatchCardItems() {
+            batchCardItems = [];
+            renderBatchCardsQueue();
+            renderBatchCardSheetPreview();
+        }
+
+        function renderBatchCardsQueue() {
+            const qWrap = document.getElementById('batch-cards-queue');
+            if (!qWrap) return;
+            if (!batchCardItems.length) {
+                qWrap.innerHTML = '';
+                return;
+            }
+            qWrap.innerHTML = `
+                <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                    <p class="font-extrabold text-slate-700">अपलोड केलेल्या फाईल्स (${batchCardItems.length}):</p>
+                    ${batchCardItems.map((it, idx) => `
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl ${it.status === 'ready' ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
+                            <div class="flex items-center gap-2">
+                                <span class="font-black text-slate-800">${idx + 1}. ${it.fileName}</span>
+                                <span class="px-2 py-0.5 rounded bg-white text-[10px] font-bold uppercase text-slate-600">${it.cardType}</span>
+                                ${it.status === 'ready'
+                                    ? `<span class="text-emerald-700 font-extrabold">✅ Ready</span>`
+                                    : `<span class="text-rose-700 font-bold">${it.errorMsg}</span>`}
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                ${it.status !== 'ready' ? `
+                                    <input type="text" id="pwd_${it.id}" value="${it.password}" placeholder="Password टाका" class="px-2.5 py-1 rounded-lg border border-rose-300 bg-white font-bold w-32">
+                                    <button type="button" onclick="unlockIndividualCardItem('${it.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">🔓 Unlock</button>
+                                ` : ''}
+                                <button type="button" onclick="removeBatchCardItem('${it.id}')" class="px-2 py-1 rounded-lg bg-white text-rose-700 font-bold border border-rose-200">✕</button>
+                            </div>
+                        </div>
+                    `).join('')}
                 </div>
             `;
         }
 
-        function previewCardSide(ev, imgId) {
-            const f = ev.target.files?.[0];
-            if (!f) return;
-            const r = new FileReader();
-            r.onload = e => {
-                const img = document.getElementById(imgId);
-                img.src = e.target.result;
-                img.classList.remove('hidden');
-                if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden');
-            };
-            r.readAsDataURL(f);
+        function renderBatchCardSheetPreview() {
+            const area = document.getElementById('print-area');
+            if (!area) return;
+
+            const readyCards = batchCardItems.filter(x => x.status === 'ready');
+            if (!readyCards.length) {
+                area.innerHTML = `
+                    <div class="bg-white rounded-3xl p-10 text-center border-2 border-dashed border-slate-300 space-y-2">
+                        <p class="text-base font-black text-slate-700">इथे तुमची Ready-to-Print A4 शीट दिसेल</p>
+                        <p class="text-xs text-slate-500">वरच्या बटणावरून १ ते १०+ PDF फाईल्स निवडा — एका A4 पानावर ५ PVC कार्ड्स (Front डावीकडे, Back उजवीकडे, कटिंग मार्क्ससह) आपोआप तयार होतील.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Full Size A4 Print Mode for Aadhaar
+            if (activeCardPresetKey === 'aadhaar' && aadhaarPrintMode === 'full') {
+                area.innerHTML = readyCards.map((c, idx) => `
+                    <div class="bg-white shadow-xl mx-auto p-4 ${idx < readyCards.length - 1 ? 'page-break-after' : ''}" style="width: 210mm; min-height: 296mm;">
+                        <img src="${c.fullPageDataUrl}" class="w-full h-auto object-contain">
+                    </div>
+                `).join('');
+                return;
+            }
+
+            // Batch PVC Mode: 5 Cards per A4 Sheet (85.6mm x 54mm Front + Back with scissor cut lines)
+            const chunkSize = 5;
+            const pages = [];
+            for (let i = 0; i < readyCards.length; i += chunkSize) {
+                pages.push(readyCards.slice(i, i + chunkSize));
+            }
+
+            area.innerHTML = pages.map((pageCards, pIdx) => `
+                <div class="bg-white shadow-xl mx-auto flex flex-col justify-start items-center ${pIdx < pages.length - 1 ? 'page-break-after' : ''}"
+                     style="width: 210mm; min-height: 296mm; padding: 6mm 8mm; gap: 3.2mm;">
+                    ${pageCards.map(c => `
+                        <div class="flex items-center justify-center border border-dashed border-slate-400 p-[1.2mm] rounded-xs" style="gap: 4mm;">
+                            <div style="width: 85.6mm; height: 54mm;" class="border border-slate-700 overflow-hidden bg-white">
+                                <img src="${c.frontDataUrl}" style="width: 85.6mm; height: 54mm; object-fit: fill;">
+                            </div>
+                            <div class="h-[52mm] border-l border-dashed border-slate-400"></div>
+                            <div style="width: 85.6mm; height: 54mm;" class="border border-slate-700 overflow-hidden bg-white">
+                                <img src="${c.backDataUrl}" style="width: 85.6mm; height: 54mm; object-fit: fill;">
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
         }
 
+        // ================= 7. PASSPORT SHEET, KB RESIZER, NSDL CROP & PDF TOOLS =================
         let passportImgData = '';
         function renderPassportSection(container) {
             container.innerHTML = `
@@ -2235,7 +2654,6 @@
             `).join('');
         }
 
-        // ================= 7. PHOTO & SIGN ONLY KB RESIZER =================
         let resizeSourceImg = null;
         let resizeActiveMode = 'photo';
 
@@ -2345,9 +2763,7 @@
             showToast('इमेज अचूक KB साईजमध्ये डाउनलोड झाली!');
         }
 
-        // ================= 8. NSDL / UTI PDF CROPPER & OTHER PDF TOOLS =================
         let renderedPdfCanvas = null;
-
         function renderNsdlCropSection(container) {
             container.innerHTML = `
                 <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4 text-xs">
@@ -2382,7 +2798,7 @@
             const wrap = document.getElementById('nsdl-pdf-canvas-wrap');
             wrap.innerHTML = '';
             wrap.appendChild(canvas);
-            showToast('PDF पेज लोड झाले — आता वरच्या बटणाने फोटो किंवा सही क्रॉप करा!');
+            showToast('PDF पेज लोड झाले!');
         }
 
         function cropPresetFromPdf(preset) {
@@ -2475,7 +2891,7 @@
             showToast('स्वच्छ झेरॉक्स B&W PDF तयार झाली!');
         }
 
-        // ================= 9. ABOUT, CONTACT (DEVELOPER), DISCLAIMER & SITEMAP =================
+        // ================= 9. INFO PAGES =================
         function openInfoPage(pageType) {
             document.getElementById('home-view').classList.add('hidden');
             document.getElementById('workspace-view').classList.remove('hidden');
@@ -2491,7 +2907,7 @@
                     <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 text-sm text-slate-700 leading-relaxed">
                         <h3 class="text-lg font-black text-slate-900">आमच्याबद्दल (About VLE MITRA)</h3>
                         <p><strong>VLE MITRA</strong> हे महाराष्ट्रातील आपले सरकार सेवा केंद्र, महा ई-सेवा केंद्र, सेतू सुविधा केंद्र आणि CSC VLE चालकांचे दैनंदिन कामकाज जलद, अचूक आणि पेपरलेस करण्यासाठी तयार केलेले एक सर्वसमावेशक डिजिटल पोर्टल आहे.</p>
-                        <p>या पोर्टलद्वारे केंद्र चालक ग्राहकांची नोंदणी, पावती (Print / PDF / WhatsApp), उधारी खतावणी, मराठी-इंग्रजी प्रतिज्ञापत्रे, लग्नाचा बायोडेटा, जॉब CV आणि फोटो-PDF रिसाईझ टूल्स एकाच छताखाली वापरू शकतात.</p>
+                        <p>या पोर्टलद्वारे केंद्र चालक ग्राहकांची नोंदणी, पावती (Print / PDF / WhatsApp), उधारी खतावणी, मराठी-इंग्रजी प्रतिज्ञापत्रे, लग्नाचा बायोडेटा, जॉब CV, Multi-Card Batch PVC Print आणि फोटो-PDF रिसाईझ टूल्स एकाच छताखाली वापरू शकतात.</p>
                     </div>
                 `;
             } else if (pageType === 'contact') {
@@ -2549,7 +2965,7 @@
                         <div class="space-y-2">
                             <h4 class="font-black text-sm text-indigo-800">कार्ड, फोटो व PDF टूल्स</h4>
                             <ul class="space-y-1.5 font-bold text-slate-700">
-                                <li><button onclick="openSection('cards')" class="hover:underline">• स्मार्ट ID कार्ड प्रिंट (A4)</button></li>
+                                <li><button onclick="openSection('cards')" class="hover:underline">• Multi-Card Batch PVC & Aadhaar Print</button></li>
                                 <li><button onclick="openSection('passport')" class="hover:underline">• पासपोर्ट फोटो शीट मेकर</button></li>
                                 <li><button onclick="openSection('resize')" class="hover:underline">• Photo & Sign KB Resizer</button></li>
                                 <li><button onclick="openSection('nsdlcrop')" class="hover:underline">• NSDL / UTI PDF Photo & Sign Cropper</button></li>
@@ -2561,13 +2977,12 @@
             }
         }
 
-        // ================= 10. SUPER ADMIN PANEL (USER ID, PASSWORD & VALIDITY) =================
+        // ================= 10. SUPER ADMIN PANEL =================
         function renderSuperAdminPanel(container) {
             const creds = getAdminCreds();
             const defaultValidDate = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
             container.innerHTML = `
                 <div class="space-y-5 text-xs">
-                    <!-- Top Summary Cards -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200">
                             <p class="text-slate-500 font-bold">एकूण रजिस्टर युजर्स</p>
@@ -2583,12 +2998,12 @@
                         </div>
                         <div class="bg-indigo-950 text-white p-4 rounded-2xl">
                             <p class="text-indigo-200 font-bold">डेटाबेस सिंक स्थिती</p>
-                            <p class="text-sm font-black mt-1.5">${window.firestoreReady ? '🟢 Cloud Sync Active' : '🟡 Local Cache Mode'}</p>
+                            <p id="adm-sync-status-text" class="text-sm font-black mt-1.5">${window.firestoreReady ? '🟢 Cloud Sync Active' : '🟡 Connecting / Local Cache'}</p>
+                            ${window.firebaseLastError ? `<p class="text-[10px] text-amber-300 mt-1 truncate">${window.firebaseLastError}</p>` : ''}
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <!-- Create / Issue New User ID & Password -->
                         <div class="lg:col-span-4 space-y-4">
                             <div class="bg-white rounded-3xl p-5 border-2 border-indigo-200 shadow-sm space-y-3">
                                 <h3 class="text-sm font-black text-indigo-950">➕ नवीन VLE User ID व Password तयार करा</h3>
@@ -2617,12 +3032,11 @@
                                     </div>
                                 </div>
 
-                                <button type="button" onclick="createOrUpdateVleUser()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow">
-                                    ✅ User ID तयार करा व सेव्ह करा
+                                <button type="button" id="btn-create-vle-user" onclick="createOrUpdateVleUser()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow">
+                                    ✅ User ID तयार करा व क्लाउडवर सेव्ह करा
                                 </button>
                             </div>
 
-                            <!-- Change Super Admin Credentials -->
                             <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2.5">
                                 <h4 class="font-black text-slate-800">🔐 तुमचा Super Admin पासवर्ड बदला</h4>
                                 <div class="grid grid-cols-2 gap-2">
@@ -2633,23 +3047,15 @@
                                     Admin लॉगिन अपडेट करा
                                 </button>
                             </div>
-
-                            <!-- Custom Firebase Config Setup for Vercel Live -->
-                            <div class="bg-white rounded-3xl p-5 border border-emerald-200 shadow-sm space-y-2.5">
-                                <h4 class="font-black text-emerald-900">☁️ Firebase Cloud Config (Vercel साठी)</h4>
-                                <p class="text-[11px] text-slate-500">तुमच्या Firebase प्रोजेक्टचे <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> JSON खाली पेस्ट करा किंवा कोडमधील <code class="bg-slate-100 px-1 rounded">CUSTOM_FIREBASE_CONFIG</code> मध्ये टाका:</p>
-                                <textarea id="adm-fb-json" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full p-2.5 rounded-xl border border-slate-300 font-mono text-[11px]">${localStorage.getItem('vle_mitra_custom_fb_config_v1') || ''}</textarea>
-                                <button type="button" onclick="saveCustomFirebaseConfigFromAdmin()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
-                                    ☁️ Firebase Config सेव्ह करा व रिफ्रेश करा
-                                </button>
-                            </div>
                         </div>
 
-                        <!-- Registered Users List & Validity Management -->
                         <div class="lg:col-span-8 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-sm font-black text-slate-900">📋 सर्व रजिस्टर युजर्स व Validity यादी</h3>
-                                <input type="text" id="adm-search" oninput="window.renderAdminUsersTable()" placeholder="नाव, ID किंवा मोबाईलने शोधा..." class="px-3 py-1.5 rounded-xl border border-slate-300">
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="manualCloudSyncRefresh()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">🔄 Cloud Sync</button>
+                                    <input type="text" id="adm-search" oninput="window.renderAdminUsersTable()" placeholder="नाव, ID किंवा मोबाईलने शोधा..." class="px-3 py-1.5 rounded-xl border border-slate-300">
+                                </div>
                             </div>
                             <div id="adm-users-table-wrap" class="space-y-2.5 max-h-[560px] overflow-y-auto"></div>
                         </div>
@@ -2657,6 +3063,18 @@
                 </div>
             `;
             window.renderAdminUsersTable();
+        }
+
+        async function manualCloudSyncRefresh() {
+            if (typeof window.refreshCloudUsersNow === 'function') {
+                try {
+                    await window.refreshCloudUsersNow();
+                    window.renderAdminUsersTable();
+                    showToast('क्लाउड डेटा रिफ्रेश झाला!');
+                } catch (e) {
+                    showToast('Cloud Sync त्रुटी: ' + (e?.message || 'तपासा'));
+                }
+            }
         }
 
         function setAdminQuickValidity(days) {
@@ -2672,28 +3090,6 @@
             showToast('Super Admin पासवर्ड अपडेट झाला!');
         }
 
-        function saveCustomFirebaseConfigFromAdmin() {
-            const raw = document.getElementById('adm-fb-json').value.trim();
-            if (!raw) {
-                localStorage.removeItem('vle_mitra_custom_fb_config_v1');
-                showToast('Custom Firebase Config काढले — पेज रीलोड होत आहे...');
-                setTimeout(() => location.reload(), 900);
-                return;
-            }
-            try {
-                const parsed = JSON.parse(raw);
-                if (!parsed.apiKey || !parsed.projectId) {
-                    showToast('कृपया योग्य apiKey आणि projectId असलेला JSON पेस्ट करा!');
-                    return;
-                }
-                localStorage.setItem('vle_mitra_custom_fb_config_v1', JSON.stringify(parsed));
-                showToast('Firebase Config सेव्ह झाले! क्लाउड जोडले जात आहे...');
-                setTimeout(() => location.reload(), 1000);
-            } catch (e) {
-                showToast('चुकीचा JSON फॉरमॅट! कृपया { "apiKey": "..." } असा अचूक JSON टाका.');
-            }
-        }
-
         async function createOrUpdateVleUser() {
             const fullName = document.getElementById('adm-u-name').value.trim();
             const centerName = document.getElementById('adm-u-center').value.trim();
@@ -2701,6 +3097,7 @@
             const userId = document.getElementById('adm-u-id').value.trim().toUpperCase();
             const password = document.getElementById('adm-u-pass').value.trim();
             const validUntil = document.getElementById('adm-u-valid').value;
+            const saveBtn = document.getElementById('btn-create-vle-user');
 
             if (!fullName || !userId || !password || !validUntil) {
                 showToast('कृपया युजरचे नाव, User ID, Password आणि Validity तारीख भरा!');
@@ -2718,22 +3115,34 @@
                 createdAt: new Date().toISOString().slice(0, 10)
             };
 
-            if (typeof window.saveCloudVleUser === 'function') {
-                await window.saveCloudVleUser(newUser);
+            try {
+                if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '⏳ क्लाउडवर सेव्ह होत आहे...'; }
+                if (typeof window.saveCloudVleUser === 'function') {
+                    await window.saveCloudVleUser(newUser);
+                }
+                window.renderAdminUsersTable();
+                document.getElementById('adm-u-name').value = '';
+                document.getElementById('adm-u-center').value = '';
+                document.getElementById('adm-u-mobile').value = '';
+                document.getElementById('adm-u-id').value = 'VLE' + Math.floor(100 + Math.random()*900);
+                document.getElementById('adm-u-pass').value = 'PASS' + Math.floor(1000 + Math.random()*9000);
+                showToast(`✅ युजर ${userId} क्लाउडवर लाईव्ह सेव्ह झाला!`);
+            } catch (err) {
+                showToast('⚠️ क्लाउड सेव्ह एरर: ' + (err?.message || 'इंटरनेट तपासा'));
+            } finally {
+                if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '✅ User ID तयार करा व क्लाउडवर सेव्ह करा'; }
             }
-            window.renderAdminUsersTable();
-            document.getElementById('adm-u-name').value = '';
-            document.getElementById('adm-u-center').value = '';
-            document.getElementById('adm-u-mobile').value = '';
-            document.getElementById('adm-u-id').value = 'VLE' + Math.floor(100 + Math.random()*900);
-            document.getElementById('adm-u-pass').value = 'PASS' + Math.floor(1000 + Math.random()*9000);
-            showToast(`युजर ${userId} यशस्वीरित्या तयार झाला!`);
         }
 
         window.renderAdminUsersTable = function() {
             const wrap = document.getElementById('adm-users-table-wrap');
             const users = getAllRegisteredUsersList();
             const todayStr = new Date().toISOString().slice(0, 10);
+
+            const statusEl = document.getElementById('adm-sync-status-text');
+            if (statusEl) {
+                statusEl.textContent = window.firestoreReady ? '🟢 Cloud Sync Active' : '🟡 Connecting / Local Cache';
+            }
 
             let activeCnt = 0, expiredCnt = 0;
             users.forEach(u => {
