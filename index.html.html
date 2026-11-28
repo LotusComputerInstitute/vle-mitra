@@ -2873,7 +2873,7 @@
             `;
         }
 
-        // ================= 6. MULTI-CARD BATCH PVC & FULL-SIZE PRINT STUDIO (USER-FRIENDLY LIVE VISUAL CROP FOR ALL 4 CARDS) =================
+        // ================= 6. MULTI-CARD BATCH PVC & FULL-SIZE PRINT STUDIO (+ MAHAID / MAHASARTHI 4x6 & A4 PHOTOSHOP CROP STUDIO) =================
         const CARD_CROP_PRESETS = {
             ayushman: {
                 label: 'Ayushman Bharat Card (PM-JAY / MJPJAY)',
@@ -2882,7 +2882,7 @@
                 back:  { x: 0.525, y: 0.312, w: 0.362, h: 0.422 }
             },
             mahasarathi: {
-                label: 'महासारथी कार्ड (MahaSarathi — Portrait Top/Bottom)',
+                label: 'महासारथी / MahaID कार्ड (MahaSarathi — 4x6 & A4)',
                 passHint: 'Password: नावाची पहिली ४ CAPITAL अक्षरे + जन्म वर्ष (AAAAYYYY, उदा. RAVI1998)',
                 front: { x: 0.060, y: 0.032, w: 0.815, h: 0.412 },
                 back:  { x: 0.060, y: 0.495, w: 0.815, h: 0.412 }
@@ -2910,120 +2910,786 @@
         };
         let liveUpdateTimer = null;
 
+        // MahaSarthi / MahaID 4x6 & A4 Interactive Photoshop-Handle Engine State
+        const MAHA_A4_W = 2479, MAHA_A4_H = 3508;
+        const MAHA_4X6_W = 1200, MAHA_4X6_H = 1800;
+        const MAHA_CARD_W = 1012, MAHA_CARD_H = 653;
+        const MAHA_DEF_FRONT = { x: 125, y: 71, w: 1355, h: 875 };
+        const MAHA_DEF_BACK  = { x: 125, y: 1070, w: 1355, h: 875 };
+
+        let mahaLayoutMode = '4x6';
+        let mahaUploadedFiles = [];
+        let mahaQueue = [];
+        let mahaProcIdx = 0;
+        let mahaEditIdx = 0;
+        let mahaActiveTab = 'front';
+        let mahaDragging = false;
+        let mahaHandle = null;
+        let mahaStartX = 0, mahaStartY = 0;
+        let mahaInitBox = { x: 0, y: 0, w: 0, h: 0 };
+
         function renderCardsSection(container) {
             container.innerHTML = `
-                <div class="space-y-5 text-xs">
-                    <!-- Top Controls Card -->
-                    <div class="bg-white rounded-3xl p-5 border border-blue-200 shadow-sm space-y-4 no-print">
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
-                            <div class="md:col-span-4">
-                                <label class="font-extrabold text-slate-800">१. कार्ड प्रकार निवडा (Card Type)</label>
-                                <select id="card-preset-select" onchange="onCardPresetChanged()" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 font-black text-slate-900">
-                                    <option value="ayushman">🏥 Ayushman Bharat Card (PM-JAY / Landscape)</option>
-                                    <option value="mahasarathi">🏅 महासारथी कार्ड (MahaSarathi — Portrait Top/Bottom)</option>
-                                    <option value="epan">🪪 e-PAN Card (NSDL / Protean)</option>
-                                    <option value="aadhaar">🆔 e-Aadhaar Card (Full + PVC)</option>
-                                </select>
-                            </div>
-
-                            <div class="md:col-span-4">
-                                <label class="font-extrabold text-slate-800">२. पासवर्ड (गरज असल्यास)</label>
-                                <input type="text" id="card-batch-password" placeholder="उदा. 01011990 किंवा RAVI1998" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-black uppercase bg-slate-50">
-                            </div>
-
-                            <div class="md:col-span-4">
-                                <label class="font-extrabold text-slate-800">३. १ ते १०+ PDF फाईल्स निवडा</label>
-                                <label class="mt-1 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow">
-                                    <span>📂 PDF फाईल्स जोडा (Multi-Select)</span>
-                                    <input type="file" accept="application/pdf" multiple onchange="handleBatchCardPdfUpload(event)" class="hidden">
-                                </label>
-                            </div>
+                <div class="space-y-6 text-xs">
+                    <!-- Top Mode Switcher: MahaID / MahaSarathi (4x6 & A4 Photoshop Box) vs Multi-Card Batch PVC -->
+                    <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-3 no-print">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black">🪪 स्मार्ट कार्ड व महासारथी / MahaID प्रिंट स्टुडिओ</h3>
+                            <p class="text-[11px] text-indigo-200 mt-0.5">MahaID / महासारथी (४×६ रोटेटेड बॅक व A4 १–५ फाईल्स) किंवा Batch PVC स्टुडिओ निवडा</p>
                         </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                            <p id="card-preset-hint" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-xl">
-                                ℹ️ पासवर्ड नसतो (Direct PDF) — एकाच वेळी १ ते १०+ PDF अपलोड करा.
-                            </p>
-
-                            <div id="aadhaar-mode-wrap" class="hidden flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
-                                <button type="button" id="btn-aadhaar-pvc" onclick="setAadhaarPrintMode('pvc')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-extrabold">🪪 PVC Size (85.6×54mm)</button>
-                                <button type="button" id="btn-aadhaar-full" onclick="setAadhaarPrintMode('full')" class="px-3 py-1.5 rounded-lg text-slate-700 font-extrabold">📄 Full Size A4 Print</button>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="toggleVisualCropCalibrator()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold border border-amber-300">
-                                    ✂️ Visual Crop Box (सर्व कार्ड्ससाठी)
-                                </button>
-                                <button type="button" onclick="clearBatchCardItems()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
-                                    🗑️ सर्व काढा
-                                </button>
-                                <button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">
-                                    🖨️ Ready to Print / Save PDF
-                                </button>
-                            </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="btn-studio-mahaid" onclick="switchCardStudioTab('mahaid')" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black shadow">
+                                🏅 MahaID / महासारथी (4x6 & A4)
+                            </button>
+                            <button type="button" id="btn-studio-batch" onclick="switchCardStudioTab('batch')" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold">
+                                🖨️ Batch PVC (Ayushman / PAN / Aadhaar)
+                            </button>
                         </div>
-
-                        <!-- USER-FRIENDLY LIVE VISUAL CROP PANEL FOR ALL 4 CARDS -->
-                        <div id="visual-crop-panel" class="p-4 rounded-2xl bg-slate-900 text-white space-y-3 border border-slate-700">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <p class="font-black text-sm text-amber-300">✂️ Live Visual Crop Box — हिरवा (FRONT) व निळा (BACK) बॉक्स ओढून सेट करा</p>
-                                    <p class="text-[11px] text-slate-300">बॉक्स माऊसने ओढताच खालील PVC प्रिव्ह्यू आपोआप अपडेट होतो — कोणत्याही कार्डसाठी (Ayushman, महासारथी, PAN, Aadhaar) सोप्या पद्धतीने सेट करा.</p>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button type="button" onclick="resetPresetCropCoords()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold">↺ कार्डनुसार Default सेट करा</button>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-800/90 p-3 rounded-xl text-[11px]">
-                                <div>
-                                    <label class="font-bold text-emerald-300">Front Top Y: <span id="lbl-fy">31.2</span>%</label>
-                                    <input type="range" min="0" max="88" step="0.5" id="rng-fy" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
-                                </div>
-                                <div>
-                                    <label class="font-bold text-emerald-300">Front Left X: <span id="lbl-fx">13.2</span>% | W: <span id="lbl-fw">36.2</span>%</label>
-                                    <input type="range" min="0" max="75" step="0.5" id="rng-fx" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
-                                </div>
-                                <div>
-                                    <label class="font-bold text-sky-300">Back Top Y: <span id="lbl-by">31.2</span>% | H: <span id="lbl-bh">42.2</span>%</label>
-                                    <input type="range" min="0" max="88" step="0.5" id="rng-by" oninput="onCropSliderInput()" class="w-full accent-sky-400">
-                                </div>
-                                <div>
-                                    <label class="font-bold text-sky-300">Back Left X: <span id="lbl-bx">52.5</span>% | W: <span id="lbl-bw">36.2</span>%</label>
-                                    <input type="range" min="0" max="80" step="0.5" id="rng-bx" oninput="onCropSliderInput()" class="w-full accent-sky-400">
-                                </div>
-                            </div>
-
-                            <div class="flex justify-center overflow-auto max-h-[540px] bg-slate-950 p-4 rounded-xl">
-                                <div id="visual-crop-stage" class="relative inline-block select-none bg-white shadow-2xl rounded-md overflow-hidden" style="width: 520px; max-width: 100%;">
-                                    <img id="visual-crop-bg-img" class="w-full h-auto block pointer-events-none" alt="PDF Page Preview">
-                                    <div id="visual-crop-empty-placeholder" class="h-64 w-full flex flex-col items-center justify-center bg-slate-100 text-slate-600 p-4 text-center">
-                                        <p class="font-black text-sm text-slate-800">PDF अपलोड केल्यावर तिचे पूर्ण पान इथे दिसेल</p>
-                                        <p class="text-[11px] mt-1">तुम्ही आत्ताच हिरवा (FRONT) व निळा (BACK) बॉक्स ड्रॅग करू शकता किंवा PDF निवडून लगेच लाइव्ह क्रॉप पाहू शकता.</p>
-                                    </div>
-                                    <div id="crop-box-front" class="absolute border-2 border-emerald-500 bg-emerald-500/20 cursor-move flex items-start justify-between p-1" style="left:13.2%; top:31.2%; width:36.2%; height:42.2%;">
-                                        <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black shadow-2xs">FRONT</span>
-                                        <div data-resize="front" title="साईझ बदलण्यासाठी ओढा" class="w-4 h-4 bg-emerald-500 border-2 border-white rounded-xs cursor-nwse-resize self-end"></div>
-                                    </div>
-                                    <div id="crop-box-back" class="absolute border-2 border-sky-500 bg-sky-500/20 cursor-move flex items-start justify-between p-1" style="left:52.5%; top:31.2%; width:36.2%; height:42.2%;">
-                                        <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black shadow-2xs">BACK</span>
-                                        <div data-resize="back" title="साईझ बदलण्यासाठी ओढा" class="w-4 h-4 bg-sky-500 border-2 border-white rounded-xs cursor-nwse-resize self-end"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="batch-cards-queue" class="space-y-2"></div>
                     </div>
 
-                    <div class="bg-slate-200/70 p-3 sm:p-6 rounded-3xl flex flex-col items-center">
-                        <div id="print-area" class="w-full max-w-[210mm] space-y-6"></div>
+                    <!-- SUB-VIEW A: MAHAID / MAHASARTHI 4x6 & A4 PHOTOSHOP HANDLE ENGINE -->
+                    <div id="studio-pane-mahaid" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4 no-print">
+                            <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                <span class="font-black text-slate-800">पेपर लेआउट:</span>
+                                <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+                                    <input type="radio" name="mahaLayout" value="4x6" checked onchange="onMahaLayoutChange('4x6')" class="accent-indigo-600 w-4 h-4">
+                                    ४×६ (१ फाईल • बॅक १८०° रोटेटेड)
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+                                    <input type="radio" name="mahaLayout" value="a4" onchange="onMahaLayoutChange('a4')" class="accent-indigo-600 w-4 h-4">
+                                    A4 (१ ते ५ फाईल्स • सरळ)
+                                </label>
+                            </div>
+
+                            <div id="maha-file-wrapper" class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label id="maha-file-label" for="maha-pdf-input" class="font-black text-indigo-950 cursor-pointer">
+                                        📂 महासारथी / MahaID PDF फाईल निवडा (फक्त १ फाईल)
+                                    </label>
+                                    <button type="button" id="maha-clear-btn" onclick="resetMahaStudio()" class="hidden px-3 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold border border-rose-200">
+                                        🗑️ Clear
+                                    </button>
+                                </div>
+                                <input type="file" id="maha-pdf-input" accept="application/pdf" onchange="handleMahaFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+                                <p id="maha-file-list" class="hidden text-[11px] font-bold text-indigo-800"></p>
+                            </div>
+
+                            <div id="maha-pass-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+                                <p id="maha-pass-prompt" class="font-bold text-amber-900">🔒 PDF ला पासवर्ड आहे:</p>
+                                <div class="flex gap-2">
+                                    <input type="password" id="maha-pass-input" placeholder="पासवर्ड टाका (उदा. RAVI1998)" class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold">
+                                    <button type="button" onclick="submitMahaPassword()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold">अनलॉक करा</button>
+                                </div>
+                                <p id="maha-pass-err" class="hidden text-rose-600 font-bold"></p>
+                            </div>
+
+                            <div id="maha-status" class="p-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-center border border-slate-200">
+                                कृपया वरील बटणातून महासारथी / MahaID PDF फाईल निवडा.
+                            </div>
+
+                            <div class="border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 min-h-[340px] max-h-[460px] overflow-auto flex items-center justify-center relative p-2">
+                                <canvas id="maha-pdf-canvas" class="shadow-md max-w-full h-auto hidden" style="touch-action:none;"></canvas>
+                                <p id="maha-canvas-placeholder" class="text-slate-400 font-bold text-center p-4">📄 PDF अपलोड केल्यावर क्रॉप हँडल्ससह इथे दिसेल.</p>
+                            </div>
+
+                            <div id="maha-controls" class="hidden space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                <div id="maha-file-nav" class="hidden flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200">
+                                    <button type="button" id="maha-prev-btn" onclick="stepMahaFile(-1)" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold">◀ मागील फाईल</button>
+                                    <span id="maha-idx-label" class="font-black text-indigo-700">फाईल 1 / 1</span>
+                                    <button type="button" id="maha-next-btn" onclick="stepMahaFile(1)" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold">पुढची फाईल ▶</button>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button type="button" id="maha-tab-front" onclick="switchMahaTab('front')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white font-extrabold">🔲 वरचे कार्ड (Front Card)</button>
+                                    <button type="button" id="maha-tab-back" onclick="switchMahaTab('back')" class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-extrabold border border-slate-300">🔲 खालचे कार्ड (Back Card)</button>
+                                </div>
+
+                                <p class="text-[11px] font-bold text-indigo-800 bg-indigo-50 p-2 rounded-xl text-center">
+                                    💡 टीप: कोपरे किंवा कडा ओढून बॉक्स लहान-मोठा करा किंवा आतून ओढून सरकवा.
+                                </p>
+
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="resetMahaBoxes()" class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold">⚡ रिसेट</button>
+                                    <button type="button" onclick="generateMahaPrintLayout()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow">✨ प्रिंट-रेडी लेआउट बनवा</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+                            <div class="space-y-3">
+                                <h4 class="text-sm font-black text-slate-900 border-b pb-2">२. प्रिंट-रेडी पूर्वावलोकन (4x6 / A4)</h4>
+                                <div class="border border-slate-300 rounded-2xl bg-slate-100 p-3 flex items-center justify-center overflow-auto min-h-[380px] max-h-[480px]">
+                                    <canvas id="maha-output-preview" class="shadow-md max-h-[430px] w-auto bg-white rounded"></canvas>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 no-print">
+                                <button type="button" id="maha-download-btn" disabled onclick="downloadMahaPng()" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-black text-sm shadow">
+                                    ⬇️ डाउनलोड इमेज (PNG)
+                                </button>
+                                <button type="button" onclick="printMahaOutputCanvas()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">
+                                    🖨️ Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW B: MULTI-CARD BATCH PVC & FULL-SIZE STUDIO -->
+                    <div id="studio-pane-batch" class="hidden space-y-5">
+                        <div class="bg-white rounded-3xl p-5 border border-blue-200 shadow-sm space-y-4 no-print">
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+                                <div class="md:col-span-4">
+                                    <label class="font-extrabold text-slate-800">१. कार्ड प्रकार निवडा (Card Type)</label>
+                                    <select id="card-preset-select" onchange="onCardPresetChanged()" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 font-black text-slate-900">
+                                        <option value="ayushman">🏥 Ayushman Bharat Card (PM-JAY / Landscape)</option>
+                                        <option value="mahasarathi">🏅 महासारथी कार्ड (MahaSarathi — Portrait Top/Bottom)</option>
+                                        <option value="epan">🪪 e-PAN Card (NSDL / Protean)</option>
+                                        <option value="aadhaar">🆔 e-Aadhaar Card (Full + PVC)</option>
+                                    </select>
+                                </div>
+
+                                <div class="md:col-span-4">
+                                    <label class="font-extrabold text-slate-800">२. पासवर्ड (गरज असल्यास)</label>
+                                    <input type="text" id="card-batch-password" placeholder="उदा. 01011990 किंवा RAVI1998" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-black uppercase bg-slate-50">
+                                </div>
+
+                                <div class="md:col-span-4">
+                                    <label class="font-extrabold text-slate-800">३. १ ते १०+ PDF फाईल्स निवडा</label>
+                                    <label class="mt-1 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow">
+                                        <span>📂 PDF फाईल्स जोडा (Multi-Select)</span>
+                                        <input type="file" accept="application/pdf" multiple onchange="handleBatchCardPdfUpload(event)" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                                <p id="card-preset-hint" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-xl">
+                                    ℹ️ पासवर्ड नसतो (Direct PDF) — एकाच वेळी १ ते १०+ PDF अपलोड करा.
+                                </p>
+
+                                <div id="aadhaar-mode-wrap" class="hidden flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                                    <button type="button" id="btn-aadhaar-pvc" onclick="setAadhaarPrintMode('pvc')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-extrabold">🪪 PVC Size (85.6×54mm)</button>
+                                    <button type="button" id="btn-aadhaar-full" onclick="setAadhaarPrintMode('full')" class="px-3 py-1.5 rounded-lg text-slate-700 font-extrabold">📄 Full Size A4 Print</button>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" onclick="toggleVisualCropCalibrator()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold border border-amber-300">
+                                        ✂️ Visual Crop Box (सर्व कार्ड्ससाठी)
+                                    </button>
+                                    <button type="button" onclick="clearBatchCardItems()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
+                                        🗑️ सर्व काढा
+                                    </button>
+                                    <button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">
+                                        🖨️ Ready to Print / Save PDF
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="visual-crop-panel" class="p-4 rounded-2xl bg-slate-900 text-white space-y-3 border border-slate-700">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <p class="font-black text-sm text-amber-300">✂️ Live Visual Crop Box — हिरवा (FRONT) व निळा (BACK) बॉक्स ओढून सेट करा</p>
+                                        <p class="text-[11px] text-slate-300">बॉक्स माऊसने ओढताच खालील PVC प्रिव्ह्यू आपोआप अपडेट होतो.</p>
+                                    </div>
+                                    <button type="button" onclick="resetPresetCropCoords()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold">↺ कार्डनुसार Default सेट करा</button>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-800/90 p-3 rounded-xl text-[11px]">
+                                    <div>
+                                        <label class="font-bold text-emerald-300">Front Top Y: <span id="lbl-fy">31.2</span>%</label>
+                                        <input type="range" min="0" max="88" step="0.5" id="rng-fy" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                    </div>
+                                    <div>
+                                        <label class="font-bold text-emerald-300">Front Left X: <span id="lbl-fx">13.2</span>% | W: <span id="lbl-fw">36.2</span>%</label>
+                                        <input type="range" min="0" max="75" step="0.5" id="rng-fx" oninput="onCropSliderInput()" class="w-full accent-emerald-400">
+                                    </div>
+                                    <div>
+                                        <label class="font-bold text-sky-300">Back Top Y: <span id="lbl-by">31.2</span>% | H: <span id="lbl-bh">42.2</span>%</label>
+                                        <input type="range" min="0" max="88" step="0.5" id="rng-by" oninput="onCropSliderInput()" class="w-full accent-sky-400">
+                                    </div>
+                                    <div>
+                                        <label class="font-bold text-sky-300">Back Left X: <span id="lbl-bx">52.5</span>% | W: <span id="lbl-bw">36.2</span>%</label>
+                                        <input type="range" min="0" max="80" step="0.5" id="rng-bx" oninput="onCropSliderInput()" class="w-full accent-sky-400">
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-center overflow-auto max-h-[540px] bg-slate-950 p-4 rounded-xl">
+                                    <div id="visual-crop-stage" class="relative inline-block select-none bg-white shadow-2xl rounded-md overflow-hidden" style="width: 520px; max-width: 100%;">
+                                        <img id="visual-crop-bg-img" class="w-full h-auto block pointer-events-none" alt="PDF Page Preview">
+                                        <div id="visual-crop-empty-placeholder" class="h-64 w-full flex flex-col items-center justify-center bg-slate-100 text-slate-600 p-4 text-center">
+                                            <p class="font-black text-sm text-slate-800">PDF अपलोड केल्यावर तिचे पूर्ण पान इथे दिसेल</p>
+                                            <p class="text-[11px] mt-1">हिरवा (FRONT) व निळा (BACK) बॉक्स ड्रॅग करा.</p>
+                                        </div>
+                                        <div id="crop-box-front" class="absolute border-2 border-emerald-500 bg-emerald-500/20 cursor-move flex items-start justify-between p-1" style="left:13.2%; top:31.2%; width:36.2%; height:42.2%;">
+                                            <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black shadow-2xs">FRONT</span>
+                                            <div data-resize="front" title="साईझ बदलण्यासाठी ओढा" class="w-4 h-4 bg-emerald-500 border-2 border-white rounded-xs cursor-nwse-resize self-end"></div>
+                                        </div>
+                                        <div id="crop-box-back" class="absolute border-2 border-sky-500 bg-sky-500/20 cursor-move flex items-start justify-between p-1" style="left:52.5%; top:31.2%; width:36.2%; height:42.2%;">
+                                            <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black shadow-2xs">BACK</span>
+                                            <div data-resize="back" title="साईझ बदलण्यासाठी ओढा" class="w-4 h-4 bg-sky-500 border-2 border-white rounded-xs cursor-nwse-resize self-end"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="batch-cards-queue" class="space-y-2"></div>
+                        </div>
+
+                        <div class="bg-slate-200/70 p-3 sm:p-6 rounded-3xl flex flex-col items-center">
+                            <div id="print-area" class="w-full max-w-[210mm] space-y-6"></div>
+                        </div>
                     </div>
                 </div>
             `;
+
+            updateMahaFileInputState();
             initVisualCropDragHandlers();
             onCardPresetChanged();
             renderBatchCardSheetPreview();
+        }
+
+        function switchCardStudioTab(tab) {
+            const mahaPane = document.getElementById('studio-pane-mahaid');
+            const batchPane = document.getElementById('studio-pane-batch');
+            const mahaBtn = document.getElementById('btn-studio-mahaid');
+            const batchBtn = document.getElementById('btn-studio-batch');
+            if (!mahaPane || !batchPane || !mahaBtn || !batchBtn) return;
+
+            if (tab === 'mahaid') {
+                mahaPane.classList.remove('hidden');
+                batchPane.classList.add('hidden');
+                mahaBtn.className = 'px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black shadow';
+                batchBtn.className = 'px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold';
+            } else {
+                batchPane.classList.remove('hidden');
+                mahaPane.classList.add('hidden');
+                batchBtn.className = 'px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black shadow';
+                mahaBtn.className = 'px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold';
+            }
+        }
+
+        function onMahaLayoutChange(mode) {
+            mahaLayoutMode = mode;
+            resetMahaStudio();
+        }
+
+        function resetMahaStudio() {
+            mahaUploadedFiles = [];
+            mahaQueue = [];
+            mahaProcIdx = 0;
+            mahaEditIdx = 0;
+            const inp = document.getElementById('maha-pdf-input');
+            if (inp) inp.value = '';
+            document.getElementById('maha-file-list')?.classList.add('hidden');
+            document.getElementById('maha-controls')?.classList.add('hidden');
+            document.getElementById('maha-pass-box')?.classList.add('hidden');
+            const ph = document.getElementById('maha-canvas-placeholder');
+            const cv = document.getElementById('maha-pdf-canvas');
+            if (ph) ph.style.display = 'flex';
+            if (cv) cv.style.display = 'none';
+            const st = document.getElementById('maha-status');
+            if (st) st.textContent = 'कृपया वरील बटणातून महासारथी / MahaID PDF फाईल निवडा.';
+            const dl = document.getElementById('maha-download-btn');
+            if (dl) dl.disabled = true;
+            const outCv = document.getElementById('maha-output-preview');
+            if (outCv) outCv.getContext('2d').clearRect(0, 0, outCv.width, outCv.height);
+            updateMahaFileInputState();
+        }
+
+        function updateMahaFileInputState() {
+            const count = mahaUploadedFiles.length;
+            const clr = document.getElementById('maha-clear-btn');
+            const lbl = document.getElementById('maha-file-label');
+            const inp = document.getElementById('maha-pdf-input');
+            const wrap = document.getElementById('maha-file-wrapper');
+            if (!lbl || !inp) return;
+
+            if (clr) {
+                if (count > 0) clr.classList.remove('hidden');
+                else clr.classList.add('hidden');
+            }
+
+            if (mahaLayoutMode === '4x6') {
+                inp.removeAttribute('multiple');
+                if (count >= 1) {
+                    lbl.textContent = '✅ 4x6 साठी महासारथी / MahaID फाईल जोडली आहे.';
+                    inp.disabled = true;
+                    wrap?.classList.add('opacity-75');
+                } else {
+                    lbl.textContent = '📂 महासारथी / MahaID PDF फाईल निवडा (फक्त १ फाईल)';
+                    inp.disabled = false;
+                    wrap?.classList.remove('opacity-75');
+                }
+            } else {
+                inp.setAttribute('multiple', 'multiple');
+                if (count >= 5) {
+                    lbl.textContent = '✅ ५ फाईल्स पूर्ण झाल्या आहेत.';
+                    inp.disabled = true;
+                    wrap?.classList.add('opacity-75');
+                } else if (count > 0) {
+                    lbl.textContent = `➕ आणखी फाईल्स जोडा (${count}/5 पूर्ण)`;
+                    inp.disabled = false;
+                    wrap?.classList.remove('opacity-75');
+                } else {
+                    lbl.textContent = '📂 महासारथी / MahaID PDF फाईल्स निवडा (१ ते ५ फाईल्स)';
+                    inp.disabled = false;
+                    wrap?.classList.remove('opacity-75');
+                }
+            }
+        }
+
+        function handleMahaFileUpload(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const valid = files.filter(f => f.type === 'application/pdf');
+            if (valid.length !== files.length) {
+                showToast('कृपया फक्त PDF फाईल्स निवडा.');
+                e.target.value = '';
+                return;
+            }
+            const maxFiles = mahaLayoutMode === '4x6' ? 1 : 5;
+            if (mahaUploadedFiles.length + valid.length > maxFiles) {
+                showToast(`या लेआउटसाठी जास्तीत जास्त ${maxFiles} फाईल्स निवडता येतात.`);
+                e.target.value = '';
+                return;
+            }
+            mahaQueue = valid;
+            mahaProcIdx = 0;
+            document.getElementById('maha-pdf-input').disabled = true;
+            processNextMahaFile(null);
+        }
+
+        function processNextMahaFile(password) {
+            if (mahaProcIdx >= mahaQueue.length) {
+                document.getElementById('maha-pass-box')?.classList.add('hidden');
+                const namesEl = document.getElementById('maha-file-list');
+                if (namesEl) {
+                    namesEl.textContent = 'निवडलेल्या फाईल्स: ' + mahaUploadedFiles.map(x => x.fileName).join(', ');
+                    namesEl.classList.remove('hidden');
+                }
+                document.getElementById('maha-pdf-input').value = '';
+                updateMahaFileInputState();
+                mahaEditIdx = mahaUploadedFiles.length - mahaQueue.length;
+                setupMahaEditingCanvas();
+                return;
+            }
+
+            if (!window.pdfjsLib) { showToast('PDF.js लोड झाले नाही.'); return; }
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+            const curFile = mahaQueue[mahaProcIdx];
+            const st = document.getElementById('maha-status');
+            if (st) st.textContent = `फाईल वाचत आहे (${mahaUploadedFiles.length + 1}): ${curFile.name}`;
+
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const buf = ev.target.result.slice(0);
+                pdfjsLib.getDocument({ data: buf, password: password }).promise.then(function(pdfDoc) {
+                    document.getElementById('maha-pass-box')?.classList.add('hidden');
+                    document.getElementById('maha-pass-err')?.classList.add('hidden');
+                    pdfDoc.getPage(1).then(function(page) {
+                        const unscaled = page.getViewport({ scale: 1.0 });
+                        const scale = MAHA_A4_W / unscaled.width;
+                        const vp = page.getViewport({ scale });
+                        const offCanvas = document.createElement('canvas');
+                        offCanvas.width = vp.width;
+                        offCanvas.height = vp.height;
+                        page.render({ canvasContext: offCanvas.getContext('2d'), viewport: vp }).promise.then(function() {
+                            mahaUploadedFiles.push({
+                                fileName: curFile.name,
+                                canvas: offCanvas,
+                                frontBox: { ...MAHA_DEF_FRONT },
+                                backBox:  { ...MAHA_DEF_BACK }
+                            });
+                            mahaProcIdx++;
+                            processNextMahaFile(null);
+                        });
+                    });
+                }).catch(function(err) {
+                    if (err && err.name === 'PasswordException') {
+                        const pBox = document.getElementById('maha-pass-box');
+                        const pTxt = document.getElementById('maha-pass-prompt');
+                        const pErr = document.getElementById('maha-pass-err');
+                        const pInp = document.getElementById('maha-pass-input');
+                        if (pBox) pBox.classList.remove('hidden');
+                        if (pTxt) pTxt.textContent = `🔒 "${curFile.name}" ला पासवर्ड आहे (उदा. RAVI1998):`;
+                        if (pInp) pInp.value = '';
+                        if (password !== null && pErr) {
+                            pErr.textContent = 'चुकीचा पासवर्ड! पुन्हा प्रयत्न करा.';
+                            pErr.classList.remove('hidden');
+                        }
+                    } else {
+                        mahaProcIdx++;
+                        processNextMahaFile(null);
+                    }
+                });
+            };
+            reader.readAsArrayBuffer(curFile);
+        }
+
+        function submitMahaPassword() {
+            const pwd = document.getElementById('maha-pass-input')?.value;
+            if (!pwd) return;
+            processNextMahaFile(pwd);
+        }
+
+        function setupMahaEditingCanvas() {
+            if (!mahaUploadedFiles.length) return;
+            const ph = document.getElementById('maha-canvas-placeholder');
+            const cv = document.getElementById('maha-pdf-canvas');
+            const ctrl = document.getElementById('maha-controls');
+            if (ph) ph.style.display = 'none';
+            if (cv) cv.style.display = 'block';
+            if (ctrl) ctrl.classList.remove('hidden');
+
+            bindMahaPhotoshopHandles();
+            refreshMahaFileNavAndCanvas();
+            const st = document.getElementById('maha-status');
+            if (st) st.textContent = 'उत्तम! हवे असल्यास Front/Back बॉक्स हँडल्सने अ‍ॅडजस्ट करा किंवा लेआउट बनवा.';
+        }
+
+        function refreshMahaFileNavAndCanvas() {
+            const nav = document.getElementById('maha-file-nav');
+            const lbl = document.getElementById('maha-idx-label');
+            const prevB = document.getElementById('maha-prev-btn');
+            const nextB = document.getElementById('maha-next-btn');
+            if (mahaUploadedFiles.length > 1) {
+                nav?.classList.remove('hidden');
+                if (lbl) lbl.textContent = `फाईल ${mahaEditIdx + 1} / ${mahaUploadedFiles.length}`;
+                if (prevB) prevB.disabled = mahaEditIdx === 0;
+                if (nextB) nextB.disabled = mahaEditIdx === mahaUploadedFiles.length - 1;
+            } else {
+                nav?.classList.add('hidden');
+            }
+            switchMahaTab('front');
+        }
+
+        function stepMahaFile(delta) {
+            const next = mahaEditIdx + delta;
+            if (next >= 0 && next < mahaUploadedFiles.length) {
+                mahaEditIdx = next;
+                refreshMahaFileNavAndCanvas();
+            }
+        }
+
+        function switchMahaTab(tab) {
+            mahaActiveTab = tab;
+            const fBtn = document.getElementById('maha-tab-front');
+            const bBtn = document.getElementById('maha-tab-back');
+            if (fBtn && bBtn) {
+                if (tab === 'front') {
+                    fBtn.className = 'flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white font-extrabold';
+                    bBtn.className = 'flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-extrabold border border-slate-300';
+                } else {
+                    bBtn.className = 'flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white font-extrabold';
+                    fBtn.className = 'flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-extrabold border border-slate-300';
+                }
+            }
+            redrawMahaThumbnailCanvas();
+        }
+
+        function resetMahaBoxes() {
+            const cur = mahaUploadedFiles[mahaEditIdx];
+            if (!cur) return;
+            cur.frontBox = { ...MAHA_DEF_FRONT };
+            cur.backBox  = { ...MAHA_DEF_BACK };
+            redrawMahaThumbnailCanvas();
+            showToast('या फाईलचे क्रॉप बॉक्स रिसेट केले!');
+        }
+
+        function drawMahaHandles(ctx, box) {
+            const hs = 18;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.5;
+            const { x, y, w, h } = box;
+            const pts = [
+                [x, y], [x + w / 2, y], [x + w, y],
+                [x + w, y + h / 2], [x + w, y + h],
+                [x + w / 2, y + h], [x, y + h], [x, y + h / 2]
+            ];
+            pts.forEach(([hx, hy]) => {
+                ctx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+                ctx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
+            });
+        }
+
+        function redrawMahaThumbnailCanvas() {
+            const cur = mahaUploadedFiles[mahaEditIdx];
+            const cv = document.getElementById('maha-pdf-canvas');
+            if (!cur || !cv) return;
+            cv.width = cur.canvas.width;
+            cv.height = cur.canvas.height;
+            const ctx = cv.getContext('2d');
+            ctx.drawImage(cur.canvas, 0, 0);
+
+            // Front box
+            ctx.save();
+            if (mahaActiveTab === 'front') {
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(cur.frontBox.x, cur.frontBox.y, cur.frontBox.w, cur.frontBox.h);
+                drawMahaHandles(ctx, cur.frontBox);
+            } else {
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([10, 10]);
+                ctx.strokeRect(cur.frontBox.x, cur.frontBox.y, cur.frontBox.w, cur.frontBox.h);
+            }
+            ctx.fillStyle = mahaActiveTab === 'front' ? '#4f46e5' : '#94a3b8';
+            ctx.font = 'bold 36px sans-serif';
+            ctx.fillText('Front Card', cur.frontBox.x + 12, cur.frontBox.y + 46);
+            ctx.restore();
+
+            // Back box
+            ctx.save();
+            if (mahaActiveTab === 'back') {
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(cur.backBox.x, cur.backBox.y, cur.backBox.w, cur.backBox.h);
+                drawMahaHandles(ctx, cur.backBox);
+            } else {
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([10, 10]);
+                ctx.strokeRect(cur.backBox.x, cur.backBox.y, cur.backBox.w, cur.backBox.h);
+            }
+            ctx.fillStyle = mahaActiveTab === 'back' ? '#059669' : '#94a3b8';
+            ctx.font = 'bold 36px sans-serif';
+            ctx.fillText('Back Card', cur.backBox.x + 12, cur.backBox.y + 46);
+            ctx.restore();
+        }
+
+        function bindMahaPhotoshopHandles() {
+            const cv = document.getElementById('maha-pdf-canvas');
+            if (!cv) return;
+
+            function getCoords(clientX, clientY) {
+                const r = cv.getBoundingClientRect();
+                return {
+                    x: (clientX - r.left) * (cv.width / r.width),
+                    y: (clientY - r.top) * (cv.height / r.height)
+                };
+            }
+            function getBox() {
+                const cur = mahaUploadedFiles[mahaEditIdx];
+                if (!cur) return null;
+                return mahaActiveTab === 'front' ? cur.frontBox : cur.backBox;
+            }
+            function hitHandle(px, py, b) {
+                const hs = 34;
+                if (Math.abs(px - b.x) < hs && Math.abs(py - b.y) < hs) return 'nw';
+                if (Math.abs(px - (b.x + b.w)) < hs && Math.abs(py - b.y) < hs) return 'ne';
+                if (Math.abs(px - b.x) < hs && Math.abs(py - (b.y + b.h)) < hs) return 'sw';
+                if (Math.abs(px - (b.x + b.w)) < hs && Math.abs(py - (b.y + b.h)) < hs) return 'se';
+                if (Math.abs(py - b.y) < hs && px >= b.x && px <= b.x + b.w) return 'n';
+                if (Math.abs(py - (b.y + b.h)) < hs && px >= b.x && px <= b.x + b.w) return 's';
+                if (Math.abs(px - b.x) < hs && py >= b.y && py <= b.y + b.h) return 'w';
+                if (Math.abs(px - (b.x + b.w)) < hs && py >= b.y && py <= b.y + b.h) return 'e';
+                if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) return 'move';
+                return null;
+            }
+
+            cv.onmousedown = function(e) {
+                const b = getBox();
+                if (!b) return;
+                const pt = getCoords(e.clientX, e.clientY);
+                const h = hitHandle(pt.x, pt.y, b);
+                if (h) {
+                    mahaDragging = true;
+                    mahaHandle = h;
+                    mahaStartX = pt.x;
+                    mahaStartY = pt.y;
+                    mahaInitBox = { ...b };
+                }
+            };
+
+            cv.onmousemove = function(e) {
+                const b = getBox();
+                if (!b) return;
+                const pt = getCoords(e.clientX, e.clientY);
+                if (!mahaDragging) {
+                    const h = hitHandle(pt.x, pt.y, b);
+                    if (h === 'nw' || h === 'se') cv.style.cursor = 'nwse-resize';
+                    else if (h === 'ne' || h === 'sw') cv.style.cursor = 'nesw-resize';
+                    else if (h === 'n' || h === 's') cv.style.cursor = 'ns-resize';
+                    else if (h === 'w' || h === 'e') cv.style.cursor = 'ew-resize';
+                    else if (h === 'move') cv.style.cursor = 'move';
+                    else cv.style.cursor = 'crosshair';
+                    return;
+                }
+                const dx = pt.x - mahaStartX;
+                const dy = pt.y - mahaStartY;
+                if (mahaHandle === 'move') {
+                    b.x = mahaInitBox.x + dx;
+                    b.y = mahaInitBox.y + dy;
+                } else if (mahaHandle === 'nw') {
+                    b.w = Math.max(100, mahaInitBox.w - dx);
+                    b.h = Math.max(100, mahaInitBox.h - dy);
+                    b.x = mahaInitBox.x + (mahaInitBox.w - b.w);
+                    b.y = mahaInitBox.y + (mahaInitBox.h - b.h);
+                } else if (mahaHandle === 'ne') {
+                    b.w = Math.max(100, mahaInitBox.w + dx);
+                    b.h = Math.max(100, mahaInitBox.h - dy);
+                    b.y = mahaInitBox.y + (mahaInitBox.h - b.h);
+                } else if (mahaHandle === 'sw') {
+                    b.w = Math.max(100, mahaInitBox.w - dx);
+                    b.h = Math.max(100, mahaInitBox.h + dy);
+                    b.x = mahaInitBox.x + (mahaInitBox.w - b.w);
+                } else if (mahaHandle === 'se') {
+                    b.w = Math.max(100, mahaInitBox.w + dx);
+                    b.h = Math.max(100, mahaInitBox.h + dy);
+                } else if (mahaHandle === 'n') {
+                    b.h = Math.max(100, mahaInitBox.h - dy);
+                    b.y = mahaInitBox.y + (mahaInitBox.h - b.h);
+                } else if (mahaHandle === 's') {
+                    b.h = Math.max(100, mahaInitBox.h + dy);
+                } else if (mahaHandle === 'w') {
+                    b.w = Math.max(100, mahaInitBox.w - dx);
+                    b.x = mahaInitBox.x + (mahaInitBox.w - b.w);
+                } else if (mahaHandle === 'e') {
+                    b.w = Math.max(100, mahaInitBox.w + dx);
+                }
+                redrawMahaThumbnailCanvas();
+            };
+
+            cv.onmouseup = cv.onmouseleave = function() {
+                mahaDragging = false;
+                mahaHandle = null;
+            };
+
+            cv.ontouchstart = function(e) {
+                if (e.touches.length === 1) {
+                    const t = e.touches[0];
+                    cv.onmousedown({ clientX: t.clientX, clientY: t.clientY });
+                }
+            };
+            cv.ontouchmove = function(e) {
+                if (e.touches.length === 1 && mahaDragging) {
+                    const t = e.touches[0];
+                    cv.onmousemove({ clientX: t.clientX, clientY: t.clientY });
+                    e.preventDefault();
+                }
+            };
+            cv.ontouchend = function() {
+                mahaDragging = false;
+                mahaHandle = null;
+            };
+        }
+
+        function generateMahaPrintLayout() {
+            if (!mahaUploadedFiles.length) return;
+            const hiddenCv = document.getElementById('hiddenOutputCanvas');
+            const ctx = hiddenCv.getContext('2d');
+
+            function strokeCardBox(x, y, w, h) {
+                ctx.save();
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, y, w, h);
+                ctx.restore();
+            }
+            function strokeFold(x1, y1, x2, y2) {
+                ctx.save();
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([10, 10]);
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            if (mahaLayoutMode === '4x6') {
+                hiddenCv.width = MAHA_4X6_W;
+                hiddenCv.height = MAHA_4X6_H;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, MAHA_4X6_W, MAHA_4X6_H);
+
+                const data = mahaUploadedFiles[0];
+                const destX = Math.floor((MAHA_4X6_W - MAHA_CARD_W) / 2);
+                const frontY = 200;
+                const gap = 100;
+                const backY = frontY + MAHA_CARD_H + gap;
+
+                ctx.drawImage(data.canvas, data.frontBox.x, data.frontBox.y, data.frontBox.w, data.frontBox.h, destX, frontY, MAHA_CARD_W, MAHA_CARD_H);
+                strokeCardBox(destX, frontY, MAHA_CARD_W, MAHA_CARD_H);
+
+                // Back rotated 180 deg for 4x6 fold card
+                ctx.save();
+                ctx.translate(destX + MAHA_CARD_W / 2, backY + MAHA_CARD_H / 2);
+                ctx.rotate(Math.PI);
+                ctx.drawImage(data.canvas, data.backBox.x, data.backBox.y, data.backBox.w, data.backBox.h, -MAHA_CARD_W / 2, -MAHA_CARD_H / 2, MAHA_CARD_W, MAHA_CARD_H);
+                ctx.restore();
+                strokeCardBox(destX, backY, MAHA_CARD_W, MAHA_CARD_H);
+
+                const foldY = frontY + MAHA_CARD_H + gap / 2;
+                strokeFold(destX - 50, foldY, destX + MAHA_CARD_W + 50, foldY);
+            } else {
+                hiddenCv.width = MAHA_A4_W;
+                hiddenCv.height = MAHA_A4_H;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, MAHA_A4_W, MAHA_A4_H);
+
+                const startY = 100, gapY = 20, gapX = 50;
+                const startX = Math.floor((MAHA_A4_W - (MAHA_CARD_W * 2 + gapX)) / 2);
+
+                for (let i = 0; i < mahaUploadedFiles.length; i++) {
+                    const data = mahaUploadedFiles[i];
+                    const rowY = startY + i * (MAHA_CARD_H + gapY);
+                    const fX = startX;
+                    const bX = startX + MAHA_CARD_W + gapX;
+
+                    ctx.drawImage(data.canvas, data.frontBox.x, data.frontBox.y, data.frontBox.w, data.frontBox.h, fX, rowY, MAHA_CARD_W, MAHA_CARD_H);
+                    strokeCardBox(fX, rowY, MAHA_CARD_W, MAHA_CARD_H);
+
+                    ctx.drawImage(data.canvas, data.backBox.x, data.backBox.y, data.backBox.w, data.backBox.h, bX, rowY, MAHA_CARD_W, MAHA_CARD_H);
+                    strokeCardBox(bX, rowY, MAHA_CARD_W, MAHA_CARD_H);
+
+                    const foldX = fX + MAHA_CARD_W + gapX / 2;
+                    strokeFold(foldX, rowY - 5, foldX, rowY + MAHA_CARD_H + 5);
+                }
+            }
+
+            const prevCv = document.getElementById('maha-output-preview');
+            if (prevCv) {
+                const pCtx = prevCv.getContext('2d');
+                const h = 430;
+                const ratio = h / hiddenCv.height;
+                prevCv.width = Math.floor(hiddenCv.width * ratio);
+                prevCv.height = h;
+                pCtx.drawImage(hiddenCv, 0, 0, hiddenCv.width, hiddenCv.height, 0, 0, prevCv.width, prevCv.height);
+            }
+            const dlBtn = document.getElementById('maha-download-btn');
+            if (dlBtn) dlBtn.disabled = false;
+            const st = document.getElementById('maha-status');
+            if (st) st.textContent = '🎉 प्रिंट-रेडी लेआउट तयार झाला आहे!';
+            showToast('MahaID / महासारथी प्रिंट लेआउट तयार झाले!');
+        }
+
+        function downloadMahaPng() {
+            const hiddenCv = document.getElementById('hiddenOutputCanvas');
+            if (!hiddenCv || !hiddenCv.width) return;
+            const link = document.createElement('a');
+            link.download = mahaLayoutMode === 'a4'
+                ? `Mahasarthi_A4_${mahaUploadedFiles.length}Files.png`
+                : 'Mahasarthi_4x6_Single.png';
+            link.href = hiddenCv.toDataURL('image/png', 1.0);
+            link.click();
+        }
+
+        function printMahaOutputCanvas() {
+            const hiddenCv = document.getElementById('hiddenOutputCanvas');
+            if (!hiddenCv || !hiddenCv.width) {
+                showToast('आधी "प्रिंट-रेडी लेआउट बनवा" वर क्लिक करा!');
+                return;
+            }
+            const win = window.open('', '_blank');
+            if (win) {
+                win.document.write(`<html><body style="margin:0;display:flex;justify-content:center;"><img src="${hiddenCv.toDataURL('image/png')}" style="max-width:100%;height:auto;" onload="window.print();window.close();"></body></html>`);
+                win.document.close();
+            }
         }
 
         function syncCropBoxesToDom() {
