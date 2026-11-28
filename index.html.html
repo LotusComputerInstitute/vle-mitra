@@ -3179,7 +3179,7 @@
             mahaProcIdx = 0;
             mahaEditIdx = 0;
             const inp = document.getElementById('maha-pdf-input');
-            if (inp) inp.value = '';
+            if (inp) { inp.value = ''; inp.disabled = false; }
             document.getElementById('maha-file-list')?.classList.add('hidden');
             document.getElementById('maha-controls')?.classList.add('hidden');
             document.getElementById('maha-pass-box')?.classList.add('hidden');
@@ -3241,7 +3241,7 @@
         function handleMahaFileUpload(e) {
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
-            const valid = files.filter(f => f.type === 'application/pdf');
+            const valid = files.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
             if (valid.length !== files.length) {
                 showToast('कृपया फक्त PDF फाईल्स निवडा.');
                 e.target.value = '';
@@ -3255,7 +3255,8 @@
             }
             mahaQueue = valid;
             mahaProcIdx = 0;
-            document.getElementById('maha-pdf-input').disabled = true;
+            const inp = document.getElementById('maha-pdf-input');
+            if (inp) inp.disabled = true;
             processNextMahaFile(null);
         }
 
@@ -3267,14 +3268,20 @@
                     namesEl.textContent = 'निवडलेल्या फाईल्स: ' + mahaUploadedFiles.map(x => x.fileName).join(', ');
                     namesEl.classList.remove('hidden');
                 }
-                document.getElementById('maha-pdf-input').value = '';
+                const inp = document.getElementById('maha-pdf-input');
+                if (inp) inp.value = '';
                 updateMahaFileInputState();
-                mahaEditIdx = mahaUploadedFiles.length - mahaQueue.length;
+                mahaEditIdx = Math.max(0, mahaUploadedFiles.length - mahaQueue.length);
                 setupMahaEditingCanvas();
                 return;
             }
 
-            if (!window.pdfjsLib) { showToast('PDF.js लोड झाले नाही.'); return; }
+            if (!window.pdfjsLib) {
+                showToast('PDF.js लोड झाले नाही — पेज रिफ्रेश करा.');
+                const inp = document.getElementById('maha-pdf-input');
+                if (inp) inp.disabled = false;
+                return;
+            }
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
             const curFile = mahaQueue[mahaProcIdx];
@@ -3284,7 +3291,7 @@
             const reader = new FileReader();
             reader.onload = function(ev) {
                 const buf = ev.target.result.slice(0);
-                pdfjsLib.getDocument({ data: buf, password: password }).promise.then(function(pdfDoc) {
+                pdfjsLib.getDocument({ data: buf, password: password || undefined }).promise.then(function(pdfDoc) {
                     document.getElementById('maha-pass-box')?.classList.add('hidden');
                     document.getElementById('maha-pass-err')?.classList.add('hidden');
                     pdfDoc.getPage(1).then(function(page) {
@@ -3292,33 +3299,54 @@
                         const scale = MAHA_A4_W / unscaled.width;
                         const vp = page.getViewport({ scale });
                         const offCanvas = document.createElement('canvas');
-                        offCanvas.width = vp.width;
-                        offCanvas.height = vp.height;
-                        page.render({ canvasContext: offCanvas.getContext('2d'), viewport: vp }).promise.then(function() {
+                        offCanvas.width = Math.round(vp.width);
+                        offCanvas.height = Math.round(vp.height);
+                        const ctx = offCanvas.getContext('2d');
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, offCanvas.width, offCanvas.height);
+
+                        // Scale default front/back boxes proportionally if page height differs from 3508
+                        const hRatio = offCanvas.height / MAHA_A4_H;
+                        const wRatio = offCanvas.width / MAHA_A4_W;
+                        const fDef = {
+                            x: Math.round(MAHA_DEF_FRONT.x * wRatio),
+                            y: Math.round(MAHA_DEF_FRONT.y * hRatio),
+                            w: Math.round(MAHA_DEF_FRONT.w * wRatio),
+                            h: Math.round(MAHA_DEF_FRONT.h * hRatio)
+                        };
+                        const bDef = {
+                            x: Math.round(MAHA_DEF_BACK.x * wRatio),
+                            y: Math.round(MAHA_DEF_BACK.y * hRatio),
+                            w: Math.round(MAHA_DEF_BACK.w * wRatio),
+                            h: Math.round(MAHA_DEF_BACK.h * hRatio)
+                        };
+
+                        page.render({ canvasContext: ctx, viewport: vp }).promise.then(function() {
                             mahaUploadedFiles.push({
                                 fileName: curFile.name,
                                 canvas: offCanvas,
-                                frontBox: { ...MAHA_DEF_FRONT },
-                                backBox:  { ...MAHA_DEF_BACK }
+                                frontBox: fDef,
+                                backBox: bDef
                             });
                             mahaProcIdx++;
                             processNextMahaFile(null);
                         });
                     });
                 }).catch(function(err) {
-                    if (err && err.name === 'PasswordException') {
+                    if (err && (err.name === 'PasswordException' || (err.message || '').toLowerCase().includes('password'))) {
                         const pBox = document.getElementById('maha-pass-box');
                         const pTxt = document.getElementById('maha-pass-prompt');
                         const pErr = document.getElementById('maha-pass-err');
                         const pInp = document.getElementById('maha-pass-input');
                         if (pBox) pBox.classList.remove('hidden');
                         if (pTxt) pTxt.textContent = `🔒 "${curFile.name}" ला पासवर्ड आहे (उदा. RAVI1998):`;
-                        if (pInp) pInp.value = '';
+                        if (pInp) { pInp.value = ''; pInp.focus(); }
                         if (password !== null && pErr) {
                             pErr.textContent = 'चुकीचा पासवर्ड! पुन्हा प्रयत्न करा.';
                             pErr.classList.remove('hidden');
                         }
                     } else {
+                        showToast(`फाईल वाचताना एरर: ${curFile.name}`);
                         mahaProcIdx++;
                         processNextMahaFile(null);
                     }
@@ -3345,7 +3373,7 @@
             bindMahaPhotoshopHandles();
             refreshMahaFileNavAndCanvas();
             const st = document.getElementById('maha-status');
-            if (st) st.textContent = 'उत्तम! हवे असल्यास Front/Back बॉक्स हँडल्सने अ‍ॅडजस्ट करा किंवा लेआउट बनवा.';
+            if (st) st.textContent = 'फाईल लोड झाली! आता "✨ प्रिंट-रेडी लेआउट बनवा" दाबा किंवा बॉक्स अ‍ॅडजस्ट करा.';
         }
 
         function refreshMahaFileNavAndCanvas() {
@@ -3391,8 +3419,20 @@
         function resetMahaBoxes() {
             const cur = mahaUploadedFiles[mahaEditIdx];
             if (!cur) return;
-            cur.frontBox = { ...MAHA_DEF_FRONT };
-            cur.backBox  = { ...MAHA_DEF_BACK };
+            const hRatio = cur.canvas.height / MAHA_A4_H;
+            const wRatio = cur.canvas.width / MAHA_A4_W;
+            cur.frontBox = {
+                x: Math.round(MAHA_DEF_FRONT.x * wRatio),
+                y: Math.round(MAHA_DEF_FRONT.y * hRatio),
+                w: Math.round(MAHA_DEF_FRONT.w * wRatio),
+                h: Math.round(MAHA_DEF_FRONT.h * hRatio)
+            };
+            cur.backBox = {
+                x: Math.round(MAHA_DEF_BACK.x * wRatio),
+                y: Math.round(MAHA_DEF_BACK.y * hRatio),
+                w: Math.round(MAHA_DEF_BACK.w * wRatio),
+                h: Math.round(MAHA_DEF_BACK.h * hRatio)
+            };
             redrawMahaThumbnailCanvas();
             showToast('या फाईलचे क्रॉप बॉक्स रिसेट केले!');
         }
@@ -3466,6 +3506,7 @@
 
             function getCoords(clientX, clientY) {
                 const r = cv.getBoundingClientRect();
+                if (!r.width || !r.height) return { x: 0, y: 0 };
                 return {
                     x: (clientX - r.left) * (cv.width / r.width),
                     y: (clientY - r.top) * (cv.height / r.height)
@@ -3477,7 +3518,7 @@
                 return mahaActiveTab === 'front' ? cur.frontBox : cur.backBox;
             }
             function hitHandle(px, py, b) {
-                const hs = 34;
+                const hs = 36;
                 if (Math.abs(px - b.x) < hs && Math.abs(py - b.y) < hs) return 'nw';
                 if (Math.abs(px - (b.x + b.w)) < hs && Math.abs(py - b.y) < hs) return 'ne';
                 if (Math.abs(px - b.x) < hs && Math.abs(py - (b.y + b.h)) < hs) return 'sw';
@@ -3521,34 +3562,34 @@
                 const dx = pt.x - mahaStartX;
                 const dy = pt.y - mahaStartY;
                 if (mahaHandle === 'move') {
-                    b.x = mahaInitBox.x + dx;
-                    b.y = mahaInitBox.y + dy;
+                    b.x = Math.round(mahaInitBox.x + dx);
+                    b.y = Math.round(mahaInitBox.y + dy);
                 } else if (mahaHandle === 'nw') {
-                    b.w = Math.max(100, mahaInitBox.w - dx);
-                    b.h = Math.max(100, mahaInitBox.h - dy);
-                    b.x = mahaInitBox.x + (mahaInitBox.w - b.w);
-                    b.y = mahaInitBox.y + (mahaInitBox.h - b.h);
+                    b.w = Math.max(80, Math.round(mahaInitBox.w - dx));
+                    b.h = Math.max(60, Math.round(mahaInitBox.h - dy));
+                    b.x = Math.round(mahaInitBox.x + (mahaInitBox.w - b.w));
+                    b.y = Math.round(mahaInitBox.y + (mahaInitBox.h - b.h));
                 } else if (mahaHandle === 'ne') {
-                    b.w = Math.max(100, mahaInitBox.w + dx);
-                    b.h = Math.max(100, mahaInitBox.h - dy);
-                    b.y = mahaInitBox.y + (mahaInitBox.h - b.h);
+                    b.w = Math.max(80, Math.round(mahaInitBox.w + dx));
+                    b.h = Math.max(60, Math.round(mahaInitBox.h - dy));
+                    b.y = Math.round(mahaInitBox.y + (mahaInitBox.h - b.h));
                 } else if (mahaHandle === 'sw') {
-                    b.w = Math.max(100, mahaInitBox.w - dx);
-                    b.h = Math.max(100, mahaInitBox.h + dy);
-                    b.x = mahaInitBox.x + (mahaInitBox.w - b.w);
+                    b.w = Math.max(80, Math.round(mahaInitBox.w - dx));
+                    b.h = Math.max(60, Math.round(mahaInitBox.h + dy));
+                    b.x = Math.round(mahaInitBox.x + (mahaInitBox.w - b.w));
                 } else if (mahaHandle === 'se') {
-                    b.w = Math.max(100, mahaInitBox.w + dx);
-                    b.h = Math.max(100, mahaInitBox.h + dy);
+                    b.w = Math.max(80, Math.round(mahaInitBox.w + dx));
+                    b.h = Math.max(60, Math.round(mahaInitBox.h + dy));
                 } else if (mahaHandle === 'n') {
-                    b.h = Math.max(100, mahaInitBox.h - dy);
-                    b.y = mahaInitBox.y + (mahaInitBox.h - b.h);
+                    b.h = Math.max(60, Math.round(mahaInitBox.h - dy));
+                    b.y = Math.round(mahaInitBox.y + (mahaInitBox.h - b.h));
                 } else if (mahaHandle === 's') {
-                    b.h = Math.max(100, mahaInitBox.h + dy);
+                    b.h = Math.max(60, Math.round(mahaInitBox.h + dy));
                 } else if (mahaHandle === 'w') {
-                    b.w = Math.max(100, mahaInitBox.w - dx);
-                    b.x = mahaInitBox.x + (mahaInitBox.w - b.w);
+                    b.w = Math.max(80, Math.round(mahaInitBox.w - dx));
+                    b.x = Math.round(mahaInitBox.x + (mahaInitBox.w - b.w));
                 } else if (mahaHandle === 'e') {
-                    b.w = Math.max(100, mahaInitBox.w + dx);
+                    b.w = Math.max(80, Math.round(mahaInitBox.w + dx));
                 }
                 redrawMahaThumbnailCanvas();
             };
@@ -3577,23 +3618,41 @@
             };
         }
 
+        function clampCropBoxToCanvas(box, srcCanvas) {
+            const sx = Math.max(0, Math.min(srcCanvas.width - 10, Math.round(box.x || 0)));
+            const sy = Math.max(0, Math.min(srcCanvas.height - 10, Math.round(box.y || 0)));
+            const sw = Math.max(10, Math.min(srcCanvas.width - sx, Math.round(box.w || 100)));
+            const sh = Math.max(10, Math.min(srcCanvas.height - sy, Math.round(box.h || 100)));
+            return { sx, sy, sw, sh };
+        }
+
         function generateMahaPrintLayout() {
-            if (!mahaUploadedFiles.length) return;
-            const hiddenCv = document.getElementById('hiddenOutputCanvas');
+            if (!mahaUploadedFiles.length) {
+                showToast('कृपया आधी महासारथी / MahaID PDF फाईल निवडा!');
+                return;
+            }
+            let hiddenCv = document.getElementById('hiddenOutputCanvas');
+            if (!hiddenCv) {
+                hiddenCv = document.createElement('canvas');
+            }
             const ctx = hiddenCv.getContext('2d');
+            if (!ctx) {
+                showToast('कॅनव्हास सुरू करता आला नाही — कृपया पेज रिफ्रेश करा.');
+                return;
+            }
 
             function strokeCardBox(x, y, w, h) {
                 ctx.save();
-                ctx.strokeStyle = '#94a3b8';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 3;
                 ctx.strokeRect(x, y, w, h);
                 ctx.restore();
             }
             function strokeFold(x1, y1, x2, y2) {
                 ctx.save();
                 ctx.strokeStyle = '#ef4444';
-                ctx.lineWidth = 3;
-                ctx.setLineDash([10, 10]);
+                ctx.lineWidth = 4;
+                ctx.setLineDash([12, 10]);
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
                 ctx.lineTo(x2, y2);
@@ -3608,19 +3667,22 @@
                 ctx.fillRect(0, 0, MAHA_4X6_W, MAHA_4X6_H);
 
                 const data = mahaUploadedFiles[0];
+                const f = clampCropBoxToCanvas(data.frontBox, data.canvas);
+                const b = clampCropBoxToCanvas(data.backBox, data.canvas);
+
                 const destX = Math.floor((MAHA_4X6_W - MAHA_CARD_W) / 2);
                 const frontY = 200;
                 const gap = 100;
                 const backY = frontY + MAHA_CARD_H + gap;
 
-                ctx.drawImage(data.canvas, data.frontBox.x, data.frontBox.y, data.frontBox.w, data.frontBox.h, destX, frontY, MAHA_CARD_W, MAHA_CARD_H);
+                ctx.drawImage(data.canvas, f.sx, f.sy, f.sw, f.sh, destX, frontY, MAHA_CARD_W, MAHA_CARD_H);
                 strokeCardBox(destX, frontY, MAHA_CARD_W, MAHA_CARD_H);
 
                 // Back rotated 180 deg for 4x6 fold card
                 ctx.save();
                 ctx.translate(destX + MAHA_CARD_W / 2, backY + MAHA_CARD_H / 2);
                 ctx.rotate(Math.PI);
-                ctx.drawImage(data.canvas, data.backBox.x, data.backBox.y, data.backBox.w, data.backBox.h, -MAHA_CARD_W / 2, -MAHA_CARD_H / 2, MAHA_CARD_W, MAHA_CARD_H);
+                ctx.drawImage(data.canvas, b.sx, b.sy, b.sw, b.sh, -MAHA_CARD_W / 2, -MAHA_CARD_H / 2, MAHA_CARD_W, MAHA_CARD_H);
                 ctx.restore();
                 strokeCardBox(destX, backY, MAHA_CARD_W, MAHA_CARD_H);
 
@@ -3637,14 +3699,16 @@
 
                 for (let i = 0; i < mahaUploadedFiles.length; i++) {
                     const data = mahaUploadedFiles[i];
+                    const f = clampCropBoxToCanvas(data.frontBox, data.canvas);
+                    const b = clampCropBoxToCanvas(data.backBox, data.canvas);
                     const rowY = startY + i * (MAHA_CARD_H + gapY);
                     const fX = startX;
                     const bX = startX + MAHA_CARD_W + gapX;
 
-                    ctx.drawImage(data.canvas, data.frontBox.x, data.frontBox.y, data.frontBox.w, data.frontBox.h, fX, rowY, MAHA_CARD_W, MAHA_CARD_H);
+                    ctx.drawImage(data.canvas, f.sx, f.sy, f.sw, f.sh, fX, rowY, MAHA_CARD_W, MAHA_CARD_H);
                     strokeCardBox(fX, rowY, MAHA_CARD_W, MAHA_CARD_H);
 
-                    ctx.drawImage(data.canvas, data.backBox.x, data.backBox.y, data.backBox.w, data.backBox.h, bX, rowY, MAHA_CARD_W, MAHA_CARD_H);
+                    ctx.drawImage(data.canvas, b.sx, b.sy, b.sw, b.sh, bX, rowY, MAHA_CARD_W, MAHA_CARD_H);
                     strokeCardBox(bX, rowY, MAHA_CARD_W, MAHA_CARD_H);
 
                     const foldX = fX + MAHA_CARD_W + gapX / 2;
@@ -3653,19 +3717,21 @@
             }
 
             const prevCv = document.getElementById('maha-output-preview');
-            if (prevCv) {
-                const pCtx = prevCv.getContext('2d');
+            const pCtx = prevCv ? prevCv.getContext('2d') : null;
+            if (prevCv && pCtx && hiddenCv.height > 0) {
                 const h = 430;
                 const ratio = h / hiddenCv.height;
-                prevCv.width = Math.floor(hiddenCv.width * ratio);
+                prevCv.width = Math.max(100, Math.floor(hiddenCv.width * ratio));
                 prevCv.height = h;
+                pCtx.fillStyle = '#FFFFFF';
+                pCtx.fillRect(0, 0, prevCv.width, prevCv.height);
                 pCtx.drawImage(hiddenCv, 0, 0, hiddenCv.width, hiddenCv.height, 0, 0, prevCv.width, prevCv.height);
             }
             const dlBtn = document.getElementById('maha-download-btn');
             if (dlBtn) dlBtn.disabled = false;
             const st = document.getElementById('maha-status');
-            if (st) st.textContent = '🎉 प्रिंट-रेडी लेआउट तयार झाला आहे!';
-            showToast('MahaID / महासारथी प्रिंट लेआउट तयार झाले!');
+            if (st) st.textContent = '🎉 कार्ड क्रॉप होऊन प्रिंट-रेडी लेआउट तयार झाले आहे! (उजवीकडे प्रिव्ह्यू पहा)';
+            showToast('कार्ड क्रॉप होऊन प्रिंट-रेडी लेआउट तयार झाले!');
         }
 
         function downloadMahaPng() {
